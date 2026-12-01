@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -112,10 +111,11 @@ main::before {
     background: url('worship-bottom.jpg')
         center bottom / 100% auto no-repeat;
     opacity: .65;
+    -webkit-mask-image: linear-gradient(
+        to bottom, transparent 25%, black 85%
+    );
     mask-image: linear-gradient(
-        to bottom,
-        transparent 25%,
-        black 85%
+        to bottom, transparent 25%, black 85%
     );
 }
 
@@ -125,6 +125,7 @@ main::before {
     padding: 35px;
     background: rgba(4,35,43,.88);
     backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
     border: 1px solid #d8b36c66;
     border-radius: 20px;
     box-shadow: 0 20px 70px #0004;
@@ -223,7 +224,7 @@ input {
     padding: 12px 43px;
     color: white;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 16px;
     outline: none;
     transition: .3s;
 }
@@ -235,17 +236,21 @@ input:focus {
 
 input::placeholder {
     color: #91a9ab;
+    font-size: 13px;
 }
 
 .password-toggle {
     position: absolute;
     top: 50%;
-    right: 12px;
+    right: 8px;
     transform: translateY(-50%);
     background: transparent;
     border: none;
     color: var(--gold);
     cursor: pointer;
+    padding: 6px;
+    display: flex;
+    align-items: center;
 }
 
 .password-toggle svg {
@@ -265,7 +270,7 @@ input::placeholder {
 .forgot {
     display: block;
     text-align: right;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--gold);
     margin: -5px 0 22px;
     cursor: pointer;
@@ -285,7 +290,7 @@ input::placeholder {
     );
     color: var(--dark);
     font-family: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     transition: .3s;
@@ -379,6 +384,22 @@ input::placeholder {
     color: var(--gold);
 }
 
+.session-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 10px;
+    line-height: 1.8;
+    color: #a8c0c2;
+    margin-top: 18px;
+}
+
+.session-info svg {
+    width: 16px;
+    flex-shrink: 0;
+    color: var(--gold);
+}
+
 .message {
     display: none;
     padding: 14px;
@@ -386,6 +407,7 @@ input::placeholder {
     border-radius: 9px;
     font-size: 12px;
     line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
 .message.success {
@@ -468,6 +490,50 @@ footer {
     letter-spacing: 1px;
 }
 
+#sessionLoading {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    padding: 20px;
+}
+
+#sessionLoading[hidden] {
+    display: none;
+}
+
+#sessionLoading img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+#sessionLoading p {
+    font-size: 12px;
+    color: var(--gold);
+}
+
+.spinner {
+    width: 30px;
+    height: 30px;
+    border: 2px solid #ffffff20;
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 @media(max-width: 500px) {
 
     header {
@@ -508,10 +574,22 @@ footer {
     }
 }
 
+@media(prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
+
+<div id="sessionLoading">
+    <img src="logo.png" alt="Worship Team">
+    <div class="spinner"></div>
+    <p>Vérification de votre connexion...</p>
+</div>
 
 <header>
 
@@ -584,7 +662,9 @@ footer {
                 <input type="email"
                        id="loginEmail"
                        placeholder="Votre adresse e-mail"
-                       autocomplete="email"
+                       autocomplete="username"
+                       autocapitalize="none"
+                       spellcheck="false"
                        required>
 
             </div>
@@ -607,8 +687,8 @@ footer {
 
                 <button type="button"
                         class="password-toggle"
-                        aria-label="Afficher ou masquer le mot de passe"
-                        onclick="togglePassword('loginPassword')">
+                        aria-label="Afficher le mot de passe"
+                        onclick="togglePassword('loginPassword', this)">
 
                     <i data-lucide="eye"></i>
 
@@ -644,6 +724,18 @@ footer {
 
         </button>
 
+        <div class="session-info">
+
+            <i data-lucide="shield-check"></i>
+
+            <span>
+                Votre connexion sera conservée sur cet appareil.
+                Si vous utilisez un appareil partagé,
+                pensez à vous déconnecter après utilisation.
+            </span>
+
+        </div>
+
     </form>
 
     <!-- EMAIL CODE -->
@@ -655,8 +747,9 @@ footer {
             <i data-lucide="shield-check"></i>
 
             <span>
+                Vous avez oublié votre mot de passe ?
                 Recevez un code de connexion à 6 chiffres
-                par e-mail, sans utiliser votre mot de passe.
+                directement dans votre boîte e-mail.
             </span>
 
         </div>
@@ -673,6 +766,7 @@ footer {
                        id="otpEmail"
                        placeholder="Votre adresse e-mail"
                        autocomplete="email"
+                       autocapitalize="none"
                        required>
 
             </div>
@@ -817,6 +911,7 @@ footer {
                        id="registerEmail"
                        placeholder="Votre adresse e-mail"
                        autocomplete="email"
+                       autocapitalize="none"
                        required>
 
             </div>
@@ -840,8 +935,8 @@ footer {
 
                 <button type="button"
                         class="password-toggle"
-                        aria-label="Afficher ou masquer le mot de passe"
-                        onclick="togglePassword('registerPassword')">
+                        aria-label="Afficher le mot de passe"
+                        onclick="togglePassword('registerPassword', this)">
 
                     <i data-lucide="eye"></i>
 
@@ -868,6 +963,15 @@ footer {
                        minlength="8"
                        required>
 
+                <button type="button"
+                        class="password-toggle"
+                        aria-label="Afficher le mot de passe"
+                        onclick="togglePassword('confirmPassword', this)">
+
+                    <i data-lucide="eye"></i>
+
+                </button>
+
             </div>
 
         </div>
@@ -885,6 +989,18 @@ footer {
 
     <form id="forgotForm" class="form-section">
 
+        <div class="notice">
+
+            <i data-lucide="key-round"></i>
+
+            <span>
+                Entrez votre adresse e-mail.
+                Vous recevrez un lien pour créer
+                un nouveau mot de passe.
+            </span>
+
+        </div>
+
         <div class="field">
 
             <label for="forgotEmail">Adresse e-mail</label>
@@ -897,6 +1013,7 @@ footer {
                        id="forgotEmail"
                        placeholder="Votre adresse e-mail"
                        autocomplete="email"
+                       autocapitalize="none"
                        required>
 
             </div>
@@ -939,6 +1056,15 @@ footer {
                        placeholder="8 caractères minimum"
                        required>
 
+                <button type="button"
+                        class="password-toggle"
+                        aria-label="Afficher le mot de passe"
+                        onclick="togglePassword('newPassword', this)">
+
+                    <i data-lucide="eye"></i>
+
+                </button>
+
             </div>
 
         </div>
@@ -959,6 +1085,15 @@ footer {
                        placeholder="Confirmez votre mot de passe"
                        minlength="8"
                        required>
+
+                <button type="button"
+                        class="password-toggle"
+                        aria-label="Afficher le mot de passe"
+                        onclick="togglePassword('confirmNewPassword', this)">
+
+                    <i data-lucide="eye"></i>
+
+                </button>
 
             </div>
 
@@ -1007,18 +1142,38 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
     'sb_publishable_Soze6IRzsi5XNKH42uLnJA_sLRPx_wq';
 
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
 const SITE_URL =
     'https://gaethano-hub.github.io/gcog-worship-team/';
+
+const initialHash = new URLSearchParams(
+    window.location.hash.substring(1)
+);
+
+const initialQuery = new URLSearchParams(
+    window.location.search
+);
+
+const recoveryLink =
+    initialHash.get('type') === 'recovery' ||
+    initialQuery.get('type') === 'recovery';
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+        auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+        }
+    }
+);
 
 let recoveryMode = false;
 let otpEmail = '';
 let resendTimer = null;
 let resendUntil = 0;
+let redirecting = false;
 
 if (window.lucide) {
     lucide.createIcons();
@@ -1131,14 +1286,28 @@ function openOtpForm() {
     showForm('otp');
 }
 
-function togglePassword(id) {
+function togglePassword(id, button) {
 
     const input = document.getElementById(id);
 
-    input.type =
-        input.type === 'password'
-        ? 'text'
-        : 'password';
+    const visible = input.type === 'password';
+
+    input.type = visible ? 'text' : 'password';
+
+    button.innerHTML = visible
+        ? '<i data-lucide="eye-off"></i>'
+        : '<i data-lucide="eye"></i>';
+
+    button.setAttribute(
+        'aria-label',
+        visible
+            ? 'Masquer le mot de passe'
+            : 'Afficher le mot de passe'
+    );
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
 }
 
 function setLoading(form, loading) {
@@ -1166,16 +1335,22 @@ function translateError(error) {
 
     const message = String(error.message || '').toLowerCase();
 
-    if (message.includes('invalid login credentials')) {
-        return 'Adresse e-mail ou mot de passe incorrect.';
+    if (
+        error.code === 'invalid_credentials' ||
+        message.includes('invalid login credentials')
+    ) {
+        return 'Votre adresse e-mail ou votre mot de passe est incorrect. Vérifiez vos informations, cliquez sur « Mot de passe oublié ? » ou connectez-vous avec un code.';
     }
 
-    if (message.includes('email not confirmed')) {
-        return 'Veuillez confirmer votre adresse e-mail avant de vous connecter.';
+    if (
+        error.code === 'email_not_confirmed' ||
+        message.includes('email not confirmed')
+    ) {
+        return 'Veuillez confirmer votre adresse e-mail. Vérifiez votre boîte de réception et vos courriers indésirables.';
     }
 
     if (message.includes('already registered')) {
-        return 'Un compte existe déjà avec cette adresse e-mail.';
+        return 'Un compte existe déjà avec cette adresse e-mail. Essayez de vous connecter.';
     }
 
     if (
@@ -1201,6 +1376,17 @@ function translateError(error) {
         return 'Trop de tentatives. Veuillez patienter avant de réessayer.';
     }
 
+    if (
+        error.code === 'weak_password' ||
+        message.includes('password should')
+    ) {
+        return 'Choisissez un mot de passe plus sécurisé, avec au moins 8 caractères.';
+    }
+
+    if (error.code === 'same_password') {
+        return 'Choisissez un mot de passe différent de votre ancien mot de passe.';
+    }
+
     if (message.includes('database error')) {
         return 'Impossible de créer votre profil. Contactez un administrateur.';
     }
@@ -1209,12 +1395,23 @@ function translateError(error) {
         return 'Impossible d’envoyer l’e-mail. Veuillez réessayer plus tard.';
     }
 
+    if (
+        message.includes('failed to fetch') ||
+        message.includes('network')
+    ) {
+        return 'Vérifiez votre connexion Internet et réessayez.';
+    }
+
     return 'Une erreur est survenue. Veuillez réessayer.';
 }
 
 /* CHECK MEMBER APPROVAL */
 
 async function checkProfile(user) {
+
+    if (!user || redirecting || recoveryMode) {
+        return;
+    }
 
     const { data: profile, error: profileError } =
         await db
@@ -1225,10 +1422,10 @@ async function checkProfile(user) {
 
     if (profileError || !profile) {
 
-        await db.auth.signOut();
+        await db.auth.signOut({ scope: 'local' });
 
         showMessage(
-            'Votre profil est introuvable. Contactez un administrateur.'
+            'Impossible de vérifier votre profil. Réessayez ou contactez un administrateur.'
         );
 
         return;
@@ -1236,10 +1433,10 @@ async function checkProfile(user) {
 
     if (profile.status === 'pending') {
 
-        await db.auth.signOut();
+        await db.auth.signOut({ scope: 'local' });
 
         showMessage(
-            'Votre compte est en attente de validation par un administrateur.',
+            'Votre inscription a bien été reçue. Votre compte est en attente de validation par un administrateur.',
             'success'
         );
 
@@ -1248,16 +1445,16 @@ async function checkProfile(user) {
 
     if (profile.status !== 'approved') {
 
-        await db.auth.signOut();
+        await db.auth.signOut({ scope: 'local' });
 
         showMessage(
-            'Votre compte n’est pas autorisé à accéder à cet espace.'
+            'Votre compte n’est pas autorisé à accéder à cet espace. Contactez un administrateur.'
         );
 
         return;
     }
 
-    /* APPROVED MEMBER */
+    redirecting = true;
 
     showMessage(
         'Bienvenue, ' + profile.first_name +
@@ -1280,7 +1477,8 @@ document.getElementById('loginForm')
         try {
 
             const email =
-                document.getElementById('loginEmail').value.trim();
+                document.getElementById('loginEmail')
+                    .value.trim().toLowerCase();
 
             const password =
                 document.getElementById('loginPassword').value;
@@ -1292,6 +1490,8 @@ document.getElementById('loginForm')
                 });
 
             if (error) throw error;
+
+            document.getElementById('loginPassword').value = '';
 
             await checkProfile(data.user);
 
@@ -1317,7 +1517,8 @@ document.getElementById('otpForm')
         try {
 
             const email =
-                document.getElementById('otpEmail').value.trim();
+                document.getElementById('otpEmail')
+                    .value.trim().toLowerCase();
 
             const { error } = await db.auth.signInWithOtp({
 
@@ -1346,6 +1547,8 @@ document.getElementById('otpForm')
             );
 
             startResendTimer();
+
+            document.getElementById('otpCode').focus();
 
         } catch (error) {
 
@@ -1524,7 +1727,8 @@ document.getElementById('registerForm')
             document.getElementById('lastName').value.trim();
 
         const email =
-            document.getElementById('registerEmail').value.trim();
+            document.getElementById('registerEmail')
+                .value.trim().toLowerCase();
 
         const password =
             document.getElementById('registerPassword').value;
@@ -1536,6 +1740,15 @@ document.getElementById('registerForm')
 
             showMessage(
                 'Veuillez renseigner votre prénom et votre nom.'
+            );
+
+            return;
+        }
+
+        if (password.length < 8) {
+
+            showMessage(
+                'Votre mot de passe doit contenir au moins 8 caractères.'
             );
 
             return;
@@ -1554,7 +1767,7 @@ document.getElementById('registerForm')
 
         try {
 
-            const { error } = await db.auth.signUp({
+            const { data, error } = await db.auth.signUp({
 
                 email,
                 password,
@@ -1572,14 +1785,18 @@ document.getElementById('registerForm')
 
             if (error) throw error;
 
-            await db.auth.signOut();
+            if (data.session) {
+                await db.auth.signOut({ scope: 'local' });
+            }
 
             this.reset();
+
+            document.getElementById('loginEmail').value = email;
 
             showForm('login');
 
             showMessage(
-                'Si votre inscription a été acceptée, vérifiez votre boîte e-mail pour confirmer votre adresse. Votre compte devra ensuite être approuvé par un administrateur.',
+                'Vérifiez votre boîte e-mail pour confirmer votre adresse si nécessaire. Votre compte devra ensuite être approuvé par un administrateur. Si vous possédez déjà un compte, utilisez la connexion ou la récupération du mot de passe.',
                 'success'
             );
 
@@ -1605,7 +1822,8 @@ document.getElementById('forgotForm')
         try {
 
             const email =
-                document.getElementById('forgotEmail').value.trim();
+                document.getElementById('forgotEmail')
+                    .value.trim().toLowerCase();
 
             const { error } =
                 await db.auth.resetPasswordForEmail(email, {
@@ -1616,7 +1834,7 @@ document.getElementById('forgotForm')
             if (error) throw error;
 
             showMessage(
-                'Si un compte correspond à cette adresse, un lien de récupération vous sera envoyé.',
+                'Si un compte correspond à cette adresse, un lien vous sera envoyé. Ouvrez votre boîte e-mail et cliquez sur le lien pour créer un nouveau mot de passe. Pensez aussi à vérifier vos courriers indésirables.',
                 'success'
             );
 
@@ -1639,6 +1857,8 @@ db.auth.onAuthStateChange((event, session) => {
         recoveryMode = true;
 
         showForm('reset');
+
+        document.getElementById('sessionLoading').hidden = true;
     }
 });
 
@@ -1665,6 +1885,15 @@ document.getElementById('resetForm')
         const confirmation =
             document.getElementById('confirmNewPassword').value;
 
+        if (password.length < 8) {
+
+            showMessage(
+                'Votre mot de passe doit contenir au moins 8 caractères.'
+            );
+
+            return;
+        }
+
         if (password !== confirmation) {
 
             showMessage(
@@ -1678,7 +1907,7 @@ document.getElementById('resetForm')
 
         try {
 
-            const { error } =
+            const { data, error } =
                 await db.auth.updateUser({
                     password: password
                 });
@@ -1687,14 +1916,24 @@ document.getElementById('resetForm')
 
             recoveryMode = false;
 
-            await db.auth.signOut();
+            const email = data.user?.email || '';
+
+            await db.auth.signOut({ scope: 'local' });
+
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname
+            );
 
             this.reset();
+
+            document.getElementById('loginEmail').value = email;
 
             showForm('login');
 
             showMessage(
-                'Votre mot de passe a été modifié avec succès. Vous pouvez maintenant vous connecter.',
+                'Votre mot de passe a été modifié avec succès. Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.',
                 'success'
             );
 
@@ -1707,6 +1946,84 @@ document.getElementById('resetForm')
             setLoading(this, false);
         }
     });
+
+/* AUTOMATIC SESSION RESTORATION */
+
+async function restoreSession() {
+
+    try {
+
+        const { data, error } =
+            await db.auth.getSession();
+
+        if (
+            initialHash.has('error') ||
+            initialQuery.has('error')
+        ) {
+
+            showForm('login');
+
+            showMessage(
+                'Ce lien est invalide ou a expiré. Veuillez demander un nouveau lien si nécessaire.'
+            );
+
+            return;
+        }
+
+        if (recoveryMode) {
+
+            showForm('reset');
+
+            return;
+        }
+
+        if (recoveryLink) {
+
+            showForm('login');
+
+            showMessage(
+                'Ce lien de récupération est invalide ou a expiré. Veuillez demander un nouveau lien.'
+            );
+
+            return;
+        }
+
+        if (initialQuery.has('code')) {
+            return;
+        }
+
+        if (error || !data.session) {
+            return;
+        }
+
+        const {
+            data: { user },
+            error: userError
+        } = await db.auth.getUser();
+
+        if (userError || !user || recoveryMode) {
+            return;
+        }
+
+        document.getElementById('loginEmail').value =
+            user.email || '';
+
+        await checkProfile(user);
+
+    } catch (error) {
+
+        console.error('Session restoration:', error);
+
+    } finally {
+
+        if (!redirecting) {
+
+            document.getElementById('sessionLoading').hidden = true;
+        }
+    }
+}
+
+restoreSession();
 
 </script>
 
