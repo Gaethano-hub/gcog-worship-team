@@ -6,16 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Worship Team of GCOG</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
 <style>
+
 :root {
-    --burgundy: #49242e;
-    --wine: #653642;
-    --gold: #b99860;
-    --cream: #f5efe7;
-    --text: #30262a;
+    --burgundy: #48101d;
+    --wine: #702337;
+    --gold: #bd9651;
+    --cream: #f6e9da;
+    --dark: #352126;
 }
 
 * {
@@ -24,10 +26,14 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: var(--cream);
-    color: var(--text);
     font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
 }
 
 a {
@@ -35,32 +41,52 @@ a {
     color: inherit;
 }
 
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
 header {
     position: relative;
-    z-index: 10;
-    background: var(--burgundy);
-    color: white;
-    padding: 18px 5%;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 25px;
+    padding: 14px 4%;
+    background: linear-gradient(110deg,
+        #340b14, #591825, #340b14);
     border-bottom: 1px solid var(--gold);
+    color: white;
 }
 
 .brand {
     display: flex;
-    flex-direction: column;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
-    line-height: 1;
+    align-items: center;
+    gap: 12px;
 }
 
-.brand small {
-    font-size: 15px;
-    color: #dfc79d;
-    letter-spacing: 5px;
+.brand img {
+    width: 75px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.brand-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: .95;
+    white-space: nowrap;
+}
+
+.brand-text small {
+    display: block;
+    font-size: 18px;
+    font-style: italic;
     text-align: center;
-    margin-top: 6px;
+    color: #e6c88f;
+    margin-top: 5px;
 }
 
 nav {
@@ -70,95 +96,188 @@ nav {
 }
 
 nav a {
-    font-size: 12px;
-    transition: color .3s;
+    font-size: 13px;
+    padding: 10px 0;
+    transition: .3s;
 }
 
-nav a:hover {
-    color: #e2c58e;
+nav a:hover,
+nav a.active {
+    color: #e8c98d;
+}
+
+nav a.active {
+    border-bottom: 2px solid var(--gold);
 }
 
 .login {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     border: 1px solid var(--gold);
-    padding: 12px 23px;
     border-radius: 30px;
-    font-size: 12px;
+    padding: 11px 22px;
+    font-size: 13px;
+}
+
+.login svg {
+    width: 17px;
+    color: #e6c88f;
 }
 
 .menu-toggle {
     display: none;
-    background: none;
-    border: none;
     color: white;
-    font-size: 26px;
-    cursor: pointer;
+    border: none;
+    background: none;
 }
+
+.homepage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: calc(100svh - 89px);
+    background:
+        radial-gradient(ellipse at 50% 35%,
+        #fff8ee 0%, transparent 55%),
+        repeating-linear-gradient(145deg,
+        #d6b7a0 0%,
+        #f8e9d7 18%,
+        #fff4e7 24%,
+        #dfc0a7 40%,
+        #f4e3d0 60%);
+}
+
+/* Soft silk lighting */
+
+.silk-light {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(ellipse at 15% 10%,
+        rgba(255,255,255,.65), transparent 35%),
+        radial-gradient(ellipse at 90% 65%,
+        rgba(255,250,238,.9), transparent 45%);
+}
+
+/* Burgundy silk corners */
+
+.silk-top {
+    position: absolute;
+    z-index: -1;
+    width: 48%;
+    height: 230px;
+    top: -130px;
+    left: -13%;
+    transform: rotate(-25deg);
+    border-radius: 0 0 60% 60%;
+    background: linear-gradient(180deg,
+        #280811,
+        #651d30 35%,
+        #87394a 48%,
+        #3d0c19 65%,
+        #591626);
+    border-bottom: 3px solid #d3ad68;
+    box-shadow: 0 8px 35px #633d2930;
+}
+
+.silk-bottom {
+    position: absolute;
+    z-index: -1;
+    bottom: -180px;
+    left: -10%;
+    width: 120%;
+    height: 250px;
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(165deg,
+        #42101c,
+        #793145 30%,
+        #4d1424 55%,
+        #290811);
+    border-top: 3px solid #d3ad68;
+}
+
+/* Actual group photographs */
+
+.group-photo {
+    position: absolute;
+    z-index: -2;
+    width: 44%;
+    height: 560px;
+    top: 65px;
+    object-fit: cover;
+    object-position: center 35%;
+    opacity: .48;
+    filter: saturate(.65) blur(1.5px);
+    pointer-events: none;
+}
+
+.group-left {
+    left: -3%;
+    mask-image: radial-gradient(
+        ellipse at 40% 45%,
+        black 12%,
+        rgba(0,0,0,.8) 35%,
+        transparent 73%);
+}
+
+.group-right {
+    right: -3%;
+    mask-image: radial-gradient(
+        ellipse at 60% 45%,
+        black 12%,
+        rgba(0,0,0,.8) 35%,
+        transparent 73%);
+}
+
+/* Blurred cross */
+
+.cross {
+    position: absolute;
+    top: 35px;
+    left: 12%;
+    z-index: -3;
+    width: 20px;
+    height: 170px;
+    background: #886443;
+    opacity: .13;
+    filter: blur(7px);
+}
+
+.cross::before {
+    content: "";
+    position: absolute;
+    width: 105px;
+    height: 20px;
+    left: -42px;
+    top: 42px;
+    background: inherit;
+}
+
+/* Main homepage */
 
 .hero {
     position: relative;
-    min-height: 720px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 10% 20%,
-        #fffaf4, transparent 65%),
-        linear-gradient(135deg, #eee3d8, #d7c3b9);
-}
-
-.background-photo {
-    position: absolute;
-    inset: 0 0 0 35%;
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    animation: photoFade 24s infinite;
-    filter: saturate(.55);
-}
-
-.photo-one {
-    background-image: url('equipe-1.jpg');
-}
-
-.photo-two {
-    background-image: url('equipe-2.jpg');
-    background-position: center 35%;
-    animation-delay: 12s;
-}
-
-@keyframes photoFade {
-    0%, 100% { opacity: 0; }
-    12%, 40% { opacity: .48; }
-    50% { opacity: 0; }
-}
-
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(90deg,
-        #f5efe7 5%,
-        rgba(245,239,231,.96) 30%,
-        rgba(245,239,231,.65) 52%,
-        rgba(73,36,46,.08) 100%),
-        linear-gradient(0deg,
-        #f5efe7 0%,
-        transparent 35%);
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    width: 58%;
-    padding: 55px 5%;
     text-align: center;
-    animation: appear 1.4s ease;
+    max-width: 750px;
+    margin: auto;
+    padding: 35px 20px 25px;
+}
+
+.main-logo {
+    display: block;
+    width: min(420px, 78vw);
+    height: auto;
+    margin: 0 auto 18px;
+    filter: drop-shadow(0 7px 9px #59331e20);
+    animation: appear 1.2s ease;
 }
 
 @keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(12px);
     }
     to {
         opacity: 1;
@@ -166,181 +285,193 @@ nav a:hover {
     }
 }
 
-.logo {
-    width: 175px;
-    height: auto;
-    mix-blend-mode: multiply;
-    margin-bottom: 24px;
-}
-
-.eyebrow {
-    font-size: 11px;
-    letter-spacing: 5px;
-    color: var(--wine);
-    margin-bottom: 22px;
-    font-weight: 600;
-}
-
-h1 {
+.motto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(44px, 5vw, 80px);
-    font-weight: 600;
-    line-height: 1.05;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 5px;
     color: var(--burgundy);
 }
 
-h1 span {
-    display: block;
-    color: #96743e;
-    font-style: italic;
+.motto::before,
+.motto::after {
+    content: "";
+    height: 1px;
+    width: 65px;
+    background: linear-gradient(90deg,
+        transparent, var(--gold));
 }
 
-.gold-line {
-    width: 90px;
-    height: 2px;
-    background: linear-gradient(90deg,
-    transparent, var(--gold), transparent);
-    margin: 25px auto;
+.motto::after {
+    transform: rotate(180deg);
 }
 
 .description {
-    font-size: 14px;
-    line-height: 1.9;
-    max-width: 480px;
-    margin: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.35;
+    max-width: 560px;
+    margin: 14px auto 0;
 }
 
 .main-button {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 15px 32px;
-    background: var(--burgundy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 28px;
+    margin-top: 23px;
+    background: linear-gradient(145deg,
+        #732638, #410c19);
+    border: 1px solid var(--gold);
+    border-radius: 40px;
     color: white;
-    border-radius: 30px;
-    font-size: 13px;
+    font-size: 14px;
+    box-shadow: 0 5px 18px #48101d20;
     transition: .3s;
 }
 
 .main-button:hover {
-    background: var(--wine);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    background: #702337;
 }
 
-.scripture {
-    margin-top: 30px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 21px;
-    font-style: italic;
-    color: var(--wine);
+.main-button svg {
+    width: 18px;
+    color: #e5c78b;
 }
 
-.scripture small {
-    display: block;
-    font-family: 'Montserrat', sans-serif;
-    font-style: normal;
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-top: 10px;
-}
+/* Clear navigation panel */
 
 .quick-links {
     position: relative;
-    z-index: 3;
-    max-width: 1050px;
-    margin: -25px auto 0;
+    max-width: 1120px;
+    margin: 15px auto 0;
+    width: 90%;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: rgba(255,252,248,.96);
-    border: 1px solid #e1d3bf;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 23px 12px;
+    background: #fff8ef;
+    border: 1px solid #c5a16b;
     border-radius: 18px;
-    padding: 25px 10px;
-    box-shadow: 0 12px 40px rgba(73,36,46,.07);
+    box-shadow: 0 12px 35px #65412b18;
 }
 
 .quick-links a {
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-direction: column;
     gap: 12px;
-    padding: 12px;
-    border-right: 1px solid #e1d3bf;
+    padding: 8px 12px;
+    border-right: 1px solid #d9c2a1;
     transition: .3s;
 }
 
 .quick-links a:last-child {
-    border: none;
+    border-right: none;
 }
 
 .quick-links a:hover {
     color: var(--wine);
-    transform: translateY(-3px);
+    transform: translateY(-4px);
 }
 
 .quick-links svg {
-    width: 29px;
-    height: 29px;
-    stroke: #a3824c;
-    fill: none;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    width: 32px;
+    height: 32px;
+    stroke: var(--burgundy);
+    stroke-width: 1.6;
 }
 
 .quick-links span {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-weight: 600;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.1;
     text-align: center;
 }
 
-.mission {
+/* Scripture */
+
+.scripture {
     text-align: center;
-    padding: 65px 20px;
-    max-width: 750px;
-    margin: auto;
+    padding: 25px 20px 95px;
+    color: var(--burgundy);
+}
+
+.scripture blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.scripture small {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 12px;
+}
+
+.mission {
+    padding: 65px 24px;
+    text-align: center;
+    background: #fff8ef;
+    border-top: 1px solid var(--gold);
 }
 
 .mission h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
+    font-size: 40px;
     color: var(--burgundy);
     margin-bottom: 15px;
 }
 
 .mission p {
-    font-size: 14px;
+    max-width: 650px;
+    margin: auto;
     line-height: 1.9;
+    font-size: 14px;
 }
 
 footer {
-    background: var(--burgundy);
-    color: #e8d9c7;
-    padding: 28px 20px;
+    background: #340b14;
+    color: #dfc8a7;
     text-align: center;
+    padding: 24px;
     font-size: 11px;
+    letter-spacing: 2px;
     line-height: 2;
-    border-top: 2px solid var(--gold);
 }
 
+/* Temporary page dialog */
+
 dialog {
-    border: 1px solid var(--gold);
-    border-radius: 16px;
-    padding: 35px;
-    max-width: 90%;
-    width: 400px;
     margin: auto;
-    background: var(--cream);
-    color: var(--burgundy);
+    width: 420px;
+    max-width: 90%;
+    padding: 35px;
+    background: #fff8ef;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
     text-align: center;
+    color: var(--burgundy);
 }
 
 dialog::backdrop {
-    background: rgba(35,20,25,.6);
+    background: #250b16a0;
+    backdrop-filter: blur(5px);
 }
 
 dialog h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
+    font-size: 32px;
     margin-bottom: 15px;
 }
 
@@ -349,14 +480,49 @@ dialog p {
     line-height: 1.7;
 }
 
-dialog button {
-    border: none;
-    cursor: pointer;
+/* Mobile version */
+
+@media(max-width: 1100px) {
+    nav {
+        gap: 14px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .brand-text {
+        font-size: 21px;
+    }
 }
 
-@media (max-width: 900px) {
+@media(max-width: 850px) {
+
+    header {
+        padding: 12px 4%;
+        gap: 10px;
+    }
+
     .menu-toggle {
         display: block;
+    }
+
+    .brand img {
+        width: 48px;
+        height: 45px;
+    }
+
+    .brand-text {
+        font-size: 19px;
+    }
+
+    .brand-text small {
+        font-size: 14px;
+    }
+
+    .login {
+        font-size: 11px;
+        padding: 10px 12px;
     }
 
     nav {
@@ -365,84 +531,176 @@ dialog button {
         top: 100%;
         left: 0;
         right: 0;
-        background: var(--burgundy);
-        padding: 25px;
         flex-direction: column;
-        gap: 22px;
+        background: #48101d;
+        padding: 22px;
+        gap: 10px;
     }
 
     nav.open {
         display: flex;
     }
 
-    .brand {
-        font-size: 20px;
-    }
-
-    .brand small {
-        font-size: 11px;
-    }
-
-    .login {
-        padding: 10px 15px;
-        font-size: 11px;
+    nav a {
+        font-size: 14px;
     }
 
     .hero {
-        min-height: 760px;
-        align-items: flex-start;
+        padding: 45px 20px 25px;
     }
 
-    .background-photo {
-        inset: 0;
-        background-position: center top;
+    .main-logo {
+        width: min(320px, 80vw);
+        margin-bottom: 30px;
     }
 
-    .hero-overlay {
-        background: linear-gradient(
-        180deg,
-        rgba(245,239,231,.55),
-        rgba(245,239,231,.88) 35%,
-        #f5efe7 90%);
+    .group-photo {
+        width: 75%;
+        height: 360px;
+        top: 50px;
+        opacity: .23;
     }
 
-    .hero-content {
-        width: 100%;
-        padding: 65px 24px;
+    .group-left {
+        left: -25%;
     }
 
-    .logo {
-        width: 155px;
+    .group-right {
+        right: -25%;
+    }
+
+    .motto {
+        font-size: 17px;
+        letter-spacing: 3px;
+        gap: 8px;
+    }
+
+    .motto::before,
+    .motto::after {
+        width: 20px;
+    }
+
+    .description {
+        font-size: 22px;
     }
 
     .quick-links {
-        margin: -25px 16px 0;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px 0;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px 0;
+        padding: 20px 8px;
     }
 
-    .quick-links a:nth-child(2) {
+    .quick-links a:nth-child(3) {
         border: none;
     }
 
     .quick-links span {
-        font-size: 20px;
+        font-size: 19px;
+    }
+
+    .quick-links svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .scripture blockquote {
+        font-size: 26px;
+    }
+
+    .silk-top {
+        width: 65%;
+    }
+
+}
+
+@media(max-width: 380px) {
+    .brand img {
+        display: none;
+    }
+
+    .brand-text {
+        font-size: 17px;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .background-photo {
-        animation: none;
+@media(prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+    
+/* Group photos on the right side only */
+
+.group-photo {
+    top: 30px;
+    left: auto;
+    right: 0;
+    width: 48%;
+    height: 650px;
+    opacity: 0;
+    object-fit: cover;
+    object-position: center 35%;
+    filter: saturate(.65) blur(2px);
+
+    mask-image: radial-gradient(
+        ellipse at 65% 45%,
+        black 10%,
+        rgba(0,0,0,.8) 35%,
+        transparent 75%
+    );
+
+    animation: groupFade 24s infinite;
+}
+
+.group-left {
+    animation-delay: 0s;
+}
+
+.group-right {
+    animation-delay: -12s;
+}
+
+@keyframes groupFade {
+    0%, 50%, 100% {
+        opacity: 0;
     }
 
-    .photo-one {
+    10%, 40% {
         opacity: .48;
     }
+}
 
-    .hero-content {
-        animation: none;
+@media(max-width: 850px) {
+    .group-photo {
+        width: 90%;
+        height: 450px;
+        right: -20%;
+    }
+
+    @keyframes groupFade {
+        0%, 50%, 100% {
+            opacity: 0;
+        }
+
+        10%, 40% {
+            opacity: .25;
+        }
     }
 }
+
+@media(prefers-reduced-motion: reduce) {
+    .group-left {
+        opacity: .35;
+    }
+
+    .group-right {
+        opacity: 0;
+    }
+}
+
 </style>
 </head>
 
@@ -451,25 +709,31 @@ dialog button {
 <header>
 
     <button class="menu-toggle"
-        aria-label="Menu"
+        aria-label="Ouvrir le menu"
         aria-expanded="false"
-        onclick="toggleMenu(this)">☰</button>
+        onclick="toggleMenu(this)">
+        <i data-lucide="menu"></i>
+    </button>
 
     <a class="brand" href="index.html">
-        WORSHIP TEAM
-        <small>OF GCOG</small>
+        <img src="logo.png" alt="">
+        <div class="brand-text">
+            Worship Team
+            <small>Of GCOG</small>
+        </div>
     </a>
 
     <nav id="navigation">
-        <a href="index.html">Accueil</a>
+        <a class="active" href="index.html">Accueil</a>
         <a href="#mission">À propos</a>
-        <a href="#" data-page="Notre équipe">Équipe</a>
+        <a href="#" data-page="Notre équipe">Notre équipe</a>
         <a href="#" data-page="Calendrier">Calendrier</a>
-        <a href="#" data-page="Chants & Ressources">Ressources</a>
+        <a href="#" data-page="Ressources">Ressources</a>
         <a href="#" data-page="Galerie">Galerie</a>
     </nav>
 
     <a class="login" href="#" data-page="Connexion">
+        <i data-lucide="user-round"></i>
         Connexion
     </a>
 
@@ -477,28 +741,30 @@ dialog button {
 
 <main>
 
-<section class="hero">
+<section class="homepage">
 
-    <div class="background-photo photo-one"></div>
-    <div class="background-photo photo-two"></div>
-    <div class="hero-overlay"></div>
+    <div class="silk-light"></div>
+    <div class="silk-top"></div>
+    <div class="silk-bottom"></div>
+    <div class="cross"></div>
 
-    <div class="hero-content">
+    <img src="equipe-1.jpg"
+         class="group-photo group-left"
+         alt="">
+
+    <img src="equipe-2.jpg"
+         class="group-photo group-right"
+         alt="">
+
+    <div class="hero">
 
         <img src="logo.png"
-             class="logo"
+             class="main-logo"
              alt="Worship Team of GCOG">
 
-        <div class="eyebrow">
+        <h1 class="motto">
             LOUER · ADORER · SERVIR
-        </div>
-
-        <h1>
-            Bienvenue dans notre
-            <span>Worship Team</span>
         </h1>
-
-        <div class="gold-line"></div>
 
         <p class="description">
             Un espace dédié à la louange,
@@ -506,59 +772,53 @@ dialog button {
             de notre ministère.
         </p>
 
-        <a class="main-button"
-           href="#mission">
-            Découvrir notre ministère →
+        <a class="main-button" href="#mission">
+            Découvrir notre ministère
+            <i data-lucide="arrow-right"></i>
         </a>
-
-        <div class="scripture">
-            « Que tout ce qui respire loue l’Éternel ! »
-            <small>PSAUME 150:6</small>
-        </div>
 
     </div>
 
-</section>
+    <section class="quick-links"
+             aria-label="Accès rapide">
 
-<section class="quick-links">
+        <a href="#" data-page="Calendrier">
+            <i data-lucide="calendar-days"></i>
+            <span>Calendrier</span>
+        </a>
 
-    <a href="#" data-page="Calendrier">
-        <svg viewBox="0 0 24 24">
-            <rect x="3" y="5" width="18" height="16" rx="2"/>
-            <path d="M7 3v4M17 3v4M3 10h18M7 14h2M15 14h2M7 17h2M15 17h2"/>
-        </svg>
-        <span>Calendrier</span>
-    </a>
+        <a href="#" data-page="Chants & Ressources">
+            <i data-lucide="music"></i>
+            <span>Chants & Ressources</span>
+        </a>
 
-    <a href="#" data-page="Chants & Ressources">
-        <svg viewBox="0 0 24 24">
-            <path d="M9 18V5l12-3v13M9 9l12-3"/>
-            <ellipse cx="6" cy="18" rx="3" ry="2"/>
-            <ellipse cx="18" cy="15" rx="3" ry="2"/>
-        </svg>
-        <span>Chants & Ressources</span>
-    </a>
+        <a href="#" data-page="Notre équipe">
+            <i data-lucide="users-round"></i>
+            <span>Notre équipe</span>
+        </a>
 
-    <a href="#" data-page="Notre équipe">
-        <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="7" r="3"/>
-            <path d="M6 21v-3a6 6 0 0 1 12 0v3M3 10a3 3 0 0 1 2-5M21 10a3 3 0 0 0-2-5M2 19v-3a4 4 0 0 1 3-4M22 19v-3a4 4 0 0 0-3-4"/>
-        </svg>
-        <span>Notre équipe</span>
-    </a>
+        <a href="#" data-page="Documents">
+            <i data-lucide="folder-open"></i>
+            <span>Documents</span>
+        </a>
 
-    <a href="#" data-page="Documents">
-        <svg viewBox="0 0 24 24">
-            <path d="M3 7V5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-        </svg>
-        <span>Documents</span>
-    </a>
+        <a href="#" data-page="Galerie">
+            <i data-lucide="images"></i>
+            <span>Galerie</span>
+        </a>
+
+    </section>
+
+    <section class="scripture">
+        <blockquote>
+            « Que tout ce qui respire loue l’Éternel ! »
+        </blockquote>
+        <small>PSAUME 150:6</small>
+    </section>
 
 </section>
 
 <section class="mission" id="mission">
-
-    <div class="eyebrow">NOTRE RAISON D’ÊTRE</div>
 
     <h2>Plus qu’une équipe, un ministère.</h2>
 
@@ -575,12 +835,14 @@ dialog button {
 <footer>
     WORSHIP TEAM OF GCOG
     <br>
-    © <span id="year"></span> — Tous droits réservés.
+    © <span id="year"></span>
+    — Tous droits réservés.
 </footer>
 
 <dialog id="comingSoon">
     <h2 id="dialogTitle"></h2>
     <p>Cette section sera bientôt disponible.</p>
+
     <button class="main-button"
         onclick="document.getElementById('comingSoon').close()">
         Fermer
@@ -588,6 +850,11 @@ dialog button {
 </dialog>
 
 <script>
+
+if (window.lucide) {
+    lucide.createIcons();
+}
+
 function toggleMenu(button) {
     const menu = document.getElementById('navigation');
     const open = menu.classList.toggle('open');
@@ -605,8 +872,15 @@ document.querySelectorAll('[data-page]').forEach(link => {
             this.dataset.page;
 
         document.getElementById('comingSoon').showModal();
+
+        document.getElementById('navigation')
+            .classList.remove('open');
+
+        document.querySelector('.menu-toggle')
+            .setAttribute('aria-expanded', 'false');
     });
 });
+
 </script>
 
 </body>
