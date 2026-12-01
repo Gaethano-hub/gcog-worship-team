@@ -1036,6 +1036,40 @@ dialog p {
         opacity: 0;
     }
 }
+    /* NEW WORSHIP BACKGROUND */
+
+.about {
+    min-height: 350px;
+    padding: 65px 8% 110px;
+}
+
+.about::before {
+    background: url('worship-bottom.jpg')
+        center bottom / cover no-repeat;
+
+    opacity: 1;
+    filter: none;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 40%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 40%
+    );
+}
+
+.about::after {
+    background: linear-gradient(
+        to bottom,
+        rgba(3,30,40,.15),
+        transparent 70%
+    );
+}
 
 </style>
 </head>
