@@ -1033,7 +1033,6 @@ function showMessage(text, type = 'error') {
 
     message.textContent = text;
     message.className = 'message ' + type;
-
 }
 
 function clearMessage() {
@@ -1042,7 +1041,6 @@ function clearMessage() {
 
     message.textContent = '';
     message.className = 'message';
-
 }
 
 function showForm(type) {
@@ -1076,7 +1074,6 @@ function showForm(type) {
 
         document.getElementById('loginTab')
             .classList.add('active');
-
     }
 
     if (type === 'register') {
@@ -1088,7 +1085,6 @@ function showForm(type) {
 
         document.getElementById('registerTab')
             .classList.add('active');
-
     }
 
     if (type === 'otp') {
@@ -1097,7 +1093,6 @@ function showForm(type) {
 
         subtitle.textContent =
             'Accédez à votre espace membre sans mot de passe.';
-
     }
 
     if (type === 'verify') {
@@ -1106,7 +1101,6 @@ function showForm(type) {
 
         subtitle.textContent =
             'Saisissez le code à 6 chiffres reçu par e-mail.';
-
     }
 
     if (type === 'forgot') {
@@ -1118,7 +1112,6 @@ function showForm(type) {
 
         document.getElementById('forgotEmail').value =
             document.getElementById('loginEmail').value;
-
     }
 
     if (type === 'reset') {
@@ -1127,9 +1120,7 @@ function showForm(type) {
 
         subtitle.textContent =
             'Choisissez un nouveau mot de passe sécurisé.';
-
     }
-
 }
 
 function openOtpForm() {
@@ -1138,7 +1129,6 @@ function openOtpForm() {
         document.getElementById('loginEmail').value.trim();
 
     showForm('otp');
-
 }
 
 function togglePassword(id) {
@@ -1149,7 +1139,6 @@ function togglePassword(id) {
         input.type === 'password'
         ? 'text'
         : 'password';
-
 }
 
 function setLoading(form, loading) {
@@ -1170,9 +1159,7 @@ function setLoading(form, loading) {
         if (window.lucide) {
             lucide.createIcons();
         }
-
     }
-
 }
 
 function translateError(error) {
@@ -1223,7 +1210,6 @@ function translateError(error) {
     }
 
     return 'Une erreur est survenue. Veuillez réessayer.';
-
 }
 
 /* CHECK MEMBER APPROVAL */
@@ -1246,7 +1232,6 @@ async function checkProfile(user) {
         );
 
         return;
-
     }
 
     if (profile.status === 'pending') {
@@ -1259,7 +1244,6 @@ async function checkProfile(user) {
         );
 
         return;
-
     }
 
     if (profile.status !== 'approved') {
@@ -1271,20 +1255,17 @@ async function checkProfile(user) {
         );
 
         return;
-
     }
+
+    /* APPROVED MEMBER */
 
     showMessage(
         'Bienvenue, ' + profile.first_name +
-        ' ! Votre compte est approuvé. L’espace membre sera bientôt disponible.',
+        ' ! Redirection vers votre espace membre...',
         'success'
     );
 
-    // Dashboard redirect will be added
-    // when espace-membre.html is created.
-
-    await db.auth.signOut();
-
+    window.location.replace(SITE_URL + 'membre.html');
 }
 
 /* PASSWORD LOGIN */
@@ -1321,9 +1302,7 @@ document.getElementById('loginForm')
         } finally {
 
             setLoading(this, false);
-
         }
-
     });
 
 /* SEND LOGIN CODE */
@@ -1347,7 +1326,6 @@ document.getElementById('otpForm')
                 options: {
                     shouldCreateUser: false
                 }
-
             });
 
             if (error) throw error;
@@ -1376,9 +1354,7 @@ document.getElementById('otpForm')
         } finally {
 
             setLoading(this, false);
-
         }
-
     });
 
 /* RESEND TIMER */
@@ -1412,15 +1388,12 @@ function startResendTimer() {
 
             button.disabled = false;
             button.textContent = 'Renvoyer le code';
-
         }
-
     }
 
     updateTimer();
 
     resendTimer = setInterval(updateTimer, 1000);
-
 }
 
 /* RESEND CODE */
@@ -1446,7 +1419,6 @@ async function resendCode() {
             options: {
                 shouldCreateUser: false
             }
-
         });
 
         if (error) throw error;
@@ -1466,9 +1438,7 @@ async function resendCode() {
 
         button.disabled = false;
         button.textContent = 'Renvoyer le code';
-
     }
-
 }
 
 /* VERIFY LOGIN CODE */
@@ -1489,7 +1459,6 @@ document.getElementById('verifyForm')
             );
 
             return;
-
         }
 
         if (!otpEmail) {
@@ -1501,7 +1470,6 @@ document.getElementById('verifyForm')
             );
 
             return;
-
         }
 
         setLoading(this, true);
@@ -1514,7 +1482,6 @@ document.getElementById('verifyForm')
                     email: otpEmail,
                     token: token,
                     type: 'email'
-
                 });
 
             if (error) throw error;
@@ -1539,9 +1506,7 @@ document.getElementById('verifyForm')
         } finally {
 
             setLoading(this, false);
-
         }
-
     });
 
 /* REGISTRATION */
@@ -1574,7 +1539,6 @@ document.getElementById('registerForm')
             );
 
             return;
-
         }
 
         if (password !== confirmation) {
@@ -1584,7 +1548,6 @@ document.getElementById('registerForm')
             );
 
             return;
-
         }
 
         setLoading(this, true);
@@ -1604,9 +1567,7 @@ document.getElementById('registerForm')
                         first_name: firstName,
                         last_name: lastName
                     }
-
                 }
-
             });
 
             if (error) throw error;
@@ -1629,9 +1590,7 @@ document.getElementById('registerForm')
         } finally {
 
             setLoading(this, false);
-
         }
-
     });
 
 /* FORGOT PASSWORD */
@@ -1652,7 +1611,6 @@ document.getElementById('forgotForm')
                 await db.auth.resetPasswordForEmail(email, {
 
                     redirectTo: SITE_URL + 'connexion.html'
-
                 });
 
             if (error) throw error;
@@ -1669,9 +1627,7 @@ document.getElementById('forgotForm')
         } finally {
 
             setLoading(this, false);
-
         }
-
     });
 
 /* DETECT PASSWORD RECOVERY */
@@ -1683,9 +1639,7 @@ db.auth.onAuthStateChange((event, session) => {
         recoveryMode = true;
 
         showForm('reset');
-
     }
-
 });
 
 /* RESET PASSWORD */
@@ -1703,7 +1657,6 @@ document.getElementById('resetForm')
             );
 
             return;
-
         }
 
         const password =
@@ -1719,7 +1672,6 @@ document.getElementById('resetForm')
             );
 
             return;
-
         }
 
         setLoading(this, true);
@@ -1753,9 +1705,7 @@ document.getElementById('resetForm')
         } finally {
 
             setLoading(this, false);
-
         }
-
     });
 
 </script>
