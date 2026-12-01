@@ -183,11 +183,7 @@ h1 {
 }
 
 .tab.active {
-    background: linear-gradient(
-        120deg,
-        #c69a4c,
-        #f0d398
-    );
+    background: linear-gradient(120deg,#c69a4c,#f0d398);
     color: var(--dark);
     font-weight: 700;
 }
@@ -285,10 +281,7 @@ input::placeholder {
     border: none;
     border-radius: 30px;
     background: linear-gradient(
-        120deg,
-        #c69a4c,
-        #f5dca1,
-        #c69a4c
+        120deg,#c69a4c,#f5dca1,#c69a4c
     );
     color: var(--dark);
     font-family: inherit;
@@ -303,7 +296,8 @@ input::placeholder {
     box-shadow: 0 8px 25px #d8b36c25;
 }
 
-.gold-button:disabled {
+.gold-button:disabled,
+.otp-button:disabled {
     opacity: .6;
     cursor: wait;
     transform: none;
@@ -311,6 +305,58 @@ input::placeholder {
 
 .gold-button svg {
     width: 17px;
+}
+
+.otp-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #c2d5d6;
+    font-size: 11px;
+}
+
+.otp-divider::before,
+.otp-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ffffff25;
+}
+
+.otp-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.otp-button:hover {
+    background: #d8b36c15;
+}
+
+.otp-button svg {
+    width: 17px;
+}
+
+#otpCode {
+    text-align: center;
+    letter-spacing: 8px;
+    font-size: 25px;
+    padding: 12px;
+    height: 60px;
+    color: var(--gold);
 }
 
 .notice {
@@ -371,6 +417,22 @@ input::placeholder {
     color: var(--gold);
     font-size: 12px;
     cursor: pointer;
+}
+
+.resend {
+    display: block;
+    margin: 20px auto 0;
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.resend:disabled {
+    opacity: .5;
+    cursor: wait;
 }
 
 .verse {
@@ -465,350 +527,461 @@ footer {
     </a>
 
     <a class="back" href="index.html">
-
         <i data-lucide="arrow-left"></i>
         Retour à l’accueil
-
     </a>
 
 </header>
 
 <main>
 
-    <div class="auth-container">
+<div class="auth-container">
 
-        <img src="logo.png" class="logo" alt="Worship Team">
+    <img src="logo.png" class="logo" alt="Worship Team">
 
-        <div class="eyebrow">
-            ESPACE MEMBRE
-        </div>
+    <div class="eyebrow">ESPACE MEMBRE</div>
 
-        <h1 id="pageTitle">Bienvenue</h1>
+    <h1 id="pageTitle">Bienvenue</h1>
 
-        <p class="subtitle" id="pageSubtitle">
-            Connectez-vous pour accéder à votre espace
-            et rester en communion avec notre ministère.
-        </p>
+    <p class="subtitle" id="pageSubtitle">
+        Connectez-vous pour accéder à votre espace
+        et rester en communion avec notre ministère.
+    </p>
 
-        <div class="tabs" id="tabs">
+    <div class="tabs" id="tabs">
 
-            <button class="tab active"
-                    id="loginTab"
-                    onclick="showForm('login')">
-                Connexion
-            </button>
+        <button class="tab active"
+                id="loginTab"
+                onclick="showForm('login')">
+            Connexion
+        </button>
 
-            <button class="tab"
-                    id="registerTab"
-                    onclick="showForm('register')">
-                Inscription
-            </button>
-
-        </div>
-
-        <div class="message"
-             id="message"
-             role="status"
-             aria-live="polite"></div>
-
-        <!-- LOGIN -->
-
-        <form id="loginForm" class="form-section active">
-
-            <div class="field">
-
-                <label for="loginEmail">
-                    Adresse e-mail
-                </label>
-
-                <div class="input-wrap">
-
-                    <i data-lucide="mail"></i>
-
-                    <input type="email"
-                           id="loginEmail"
-                           placeholder="Votre adresse e-mail"
-                           autocomplete="email"
-                           required>
-
-                </div>
-
-            </div>
-
-            <div class="field">
-
-                <label for="loginPassword">
-                    Mot de passe
-                </label>
-
-                <div class="input-wrap">
-
-                    <i data-lucide="lock-keyhole"></i>
-
-                    <input type="password"
-                           id="loginPassword"
-                           placeholder="Votre mot de passe"
-                           autocomplete="current-password"
-                           required>
-
-                    <button type="button"
-                            class="password-toggle"
-                            aria-label="Afficher ou masquer le mot de passe"
-                            onclick="togglePassword('loginPassword')">
-
-                        <i data-lucide="eye"></i>
-
-                    </button>
-
-                </div>
-
-            </div>
-
-            <a class="forgot"
-               href="#"
-               onclick="event.preventDefault(); showForm('forgot')">
-
-                Mot de passe oublié ?
-
-            </a>
-
-            <button class="gold-button" type="submit">
-
-                Se connecter
-
-                <i data-lucide="arrow-right"></i>
-
-            </button>
-
-        </form>
-
-        <!-- REGISTRATION -->
-
-        <form id="registerForm" class="form-section">
-
-            <div class="notice">
-
-                <i data-lucide="shield-check"></i>
-
-                <span>
-                    Votre inscription devra être validée
-                    par un administrateur du ministère.
-                </span>
-
-            </div>
-
-            <div class="name-row">
-
-                <div class="field">
-
-                    <label for="firstName">Prénom</label>
-
-                    <input type="text"
-                           id="firstName"
-                           placeholder="Prénom"
-                           autocomplete="given-name"
-                           required>
-
-                </div>
-
-                <div class="field">
-
-                    <label for="lastName">Nom</label>
-
-                    <input type="text"
-                           id="lastName"
-                           placeholder="Nom"
-                           autocomplete="family-name"
-                           required>
-
-                </div>
-
-            </div>
-
-            <div class="field">
-
-                <label for="registerEmail">
-                    Adresse e-mail
-                </label>
-
-                <div class="input-wrap">
-
-                    <i data-lucide="mail"></i>
-
-                    <input type="email"
-                           id="registerEmail"
-                           placeholder="Votre adresse e-mail"
-                           autocomplete="email"
-                           required>
-
-                </div>
-
-            </div>
-
-            <div class="field">
-
-                <label for="registerPassword">
-                    Mot de passe
-                </label>
-
-                <div class="input-wrap">
-
-                    <i data-lucide="lock-keyhole"></i>
-
-                    <input type="password"
-                           id="registerPassword"
-                           placeholder="8 caractères minimum"
-                           autocomplete="new-password"
-                           minlength="8"
-                           required>
-
-                    <button type="button"
-                            class="password-toggle"
-                            aria-label="Afficher ou masquer le mot de passe"
-                            onclick="togglePassword('registerPassword')">
-
-                        <i data-lucide="eye"></i>
-
-                    </button>
-
-                </div>
-
-            </div>
-
-            <div class="field">
-
-                <label for="confirmPassword">
-                    Confirmer le mot de passe
-                </label>
-
-                <div class="input-wrap">
-
-                    <i data-lucide="lock-keyhole"></i>
-
-                    <input type="password"
-                           id="confirmPassword"
-                           placeholder="Confirmez votre mot de passe"
-                           autocomplete="new-password"
-                           minlength="8"
-                           required>
-
-                </div>
-
-            </div>
-
-            <button class="gold-button" type="submit">
-
-                Créer mon compte
-
-                <i data-lucide="user-plus"></i>
-
-            </button>
-
-        </form>
-
-        <!-- PASSWORD RECOVERY -->
-
-        <form id="forgotForm" class="form-section">
-
-            <div class="field">
-
-                <label for="forgotEmail">
-                    Adresse e-mail
-                </label>
-
-                <div class="input-wrap">
-
-                    <i data-lucide="mail"></i>
-
-                    <input type="email"
-                           id="forgotEmail"
-                           placeholder="Votre adresse e-mail"
-                           required>
-
-                </div>
-
-            </div>
-
-            <button class="gold-button" type="submit">
-
-                Envoyer le lien de récupération
-
-                <i data-lucide="send"></i>
-
-            </button>
-
-            <a class="return-login"
-               href="#"
-               onclick="event.preventDefault(); showForm('login')">
-
-                Retour à la connexion
-
-            </a>
-
-        </form>
-
-        <!-- NEW PASSWORD -->
-
-        <form id="resetForm" class="form-section">
-
-            <div class="field">
-
-                <label for="newPassword">
-                    Nouveau mot de passe
-                </label>
-
-                <div class="input-wrap">
-
-                    <i data-lucide="lock-keyhole"></i>
-
-                    <input type="password"
-                           id="newPassword"
-                           minlength="8"
-                           autocomplete="new-password"
-                           placeholder="8 caractères minimum"
-                           required>
-
-                </div>
-
-            </div>
-
-            <div class="field">
-
-                <label for="confirmNewPassword">
-                    Confirmer le mot de passe
-                </label>
-
-                <div class="input-wrap">
-
-                    <i data-lucide="lock-keyhole"></i>
-
-                    <input type="password"
-                           id="confirmNewPassword"
-                           minlength="8"
-                           autocomplete="new-password"
-                           required>
-
-                </div>
-
-            </div>
-
-            <button class="gold-button" type="submit">
-                Enregistrer le mot de passe
-            </button>
-
-        </form>
-
-        <div class="verse">
-
-            <p>
-                « Servez l’Éternel avec joie. »
-            </p>
-
-            <small>PSAUME 100:2</small>
-
-        </div>
+        <button class="tab"
+                id="registerTab"
+                onclick="showForm('register')">
+            Inscription
+        </button>
 
     </div>
+
+    <div class="message"
+         id="message"
+         role="status"
+         aria-live="polite"></div>
+
+    <!-- LOGIN -->
+
+    <form id="loginForm" class="form-section active">
+
+        <div class="field">
+
+            <label for="loginEmail">Adresse e-mail</label>
+
+            <div class="input-wrap">
+
+                <i data-lucide="mail"></i>
+
+                <input type="email"
+                       id="loginEmail"
+                       placeholder="Votre adresse e-mail"
+                       autocomplete="email"
+                       required>
+
+            </div>
+
+        </div>
+
+        <div class="field">
+
+            <label for="loginPassword">Mot de passe</label>
+
+            <div class="input-wrap">
+
+                <i data-lucide="lock-keyhole"></i>
+
+                <input type="password"
+                       id="loginPassword"
+                       placeholder="Votre mot de passe"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="button"
+                        class="password-toggle"
+                        aria-label="Afficher ou masquer le mot de passe"
+                        onclick="togglePassword('loginPassword')">
+
+                    <i data-lucide="eye"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <a class="forgot"
+           href="#"
+           onclick="event.preventDefault(); showForm('forgot')">
+
+            Mot de passe oublié ?
+
+        </a>
+
+        <button class="gold-button" type="submit">
+
+            Se connecter
+            <i data-lucide="arrow-right"></i>
+
+        </button>
+
+        <div class="otp-divider">OU</div>
+
+        <button type="button"
+                class="otp-button"
+                onclick="openOtpForm()">
+
+            <i data-lucide="mail"></i>
+            Se connecter avec un code
+
+        </button>
+
+    </form>
+
+    <!-- EMAIL CODE -->
+
+    <form id="otpForm" class="form-section">
+
+        <div class="notice">
+
+            <i data-lucide="shield-check"></i>
+
+            <span>
+                Recevez un code de connexion à 6 chiffres
+                par e-mail, sans utiliser votre mot de passe.
+            </span>
+
+        </div>
+
+        <div class="field">
+
+            <label for="otpEmail">Adresse e-mail</label>
+
+            <div class="input-wrap">
+
+                <i data-lucide="mail"></i>
+
+                <input type="email"
+                       id="otpEmail"
+                       placeholder="Votre adresse e-mail"
+                       autocomplete="email"
+                       required>
+
+            </div>
+
+        </div>
+
+        <button class="gold-button" type="submit">
+
+            Envoyer mon code
+            <i data-lucide="send"></i>
+
+        </button>
+
+        <a class="return-login"
+           href="#"
+           onclick="event.preventDefault(); showForm('login')">
+
+            Retour à la connexion
+
+        </a>
+
+    </form>
+
+    <!-- VERIFY CODE -->
+
+    <form id="verifyForm" class="form-section">
+
+        <div class="notice">
+
+            <i data-lucide="mail-check"></i>
+
+            <span id="otpDestination">
+                Consultez votre boîte e-mail pour retrouver
+                votre code de connexion.
+            </span>
+
+        </div>
+
+        <div class="field">
+
+            <label for="otpCode">Code de vérification</label>
+
+            <input type="text"
+                   id="otpCode"
+                   placeholder="000000"
+                   inputmode="numeric"
+                   autocomplete="one-time-code"
+                   maxlength="6"
+                   minlength="6"
+                   pattern="[0-9]{6}"
+                   oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+                   required>
+
+        </div>
+
+        <button class="gold-button" type="submit">
+
+            Vérifier et se connecter
+            <i data-lucide="shield-check"></i>
+
+        </button>
+
+        <button type="button"
+                class="resend"
+                id="resendButton"
+                onclick="resendCode()">
+
+            Renvoyer le code
+
+        </button>
+
+        <a class="return-login"
+           href="#"
+           onclick="event.preventDefault(); showForm('otp')">
+
+            Modifier mon adresse e-mail
+
+        </a>
+
+        <a class="return-login"
+           href="#"
+           onclick="event.preventDefault(); showForm('login')">
+
+            Retour à la connexion
+
+        </a>
+
+    </form>
+
+    <!-- REGISTRATION -->
+
+    <form id="registerForm" class="form-section">
+
+        <div class="notice">
+
+            <i data-lucide="shield-check"></i>
+
+            <span>
+                Votre inscription devra être validée
+                par un administrateur du ministère.
+            </span>
+
+        </div>
+
+        <div class="name-row">
+
+            <div class="field">
+
+                <label for="firstName">Prénom</label>
+
+                <input type="text"
+                       id="firstName"
+                       placeholder="Prénom"
+                       autocomplete="given-name"
+                       required>
+
+            </div>
+
+            <div class="field">
+
+                <label for="lastName">Nom</label>
+
+                <input type="text"
+                       id="lastName"
+                       placeholder="Nom"
+                       autocomplete="family-name"
+                       required>
+
+            </div>
+
+        </div>
+
+        <div class="field">
+
+            <label for="registerEmail">Adresse e-mail</label>
+
+            <div class="input-wrap">
+
+                <i data-lucide="mail"></i>
+
+                <input type="email"
+                       id="registerEmail"
+                       placeholder="Votre adresse e-mail"
+                       autocomplete="email"
+                       required>
+
+            </div>
+
+        </div>
+
+        <div class="field">
+
+            <label for="registerPassword">Mot de passe</label>
+
+            <div class="input-wrap">
+
+                <i data-lucide="lock-keyhole"></i>
+
+                <input type="password"
+                       id="registerPassword"
+                       placeholder="8 caractères minimum"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+
+                <button type="button"
+                        class="password-toggle"
+                        aria-label="Afficher ou masquer le mot de passe"
+                        onclick="togglePassword('registerPassword')">
+
+                    <i data-lucide="eye"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="field">
+
+            <label for="confirmPassword">
+                Confirmer le mot de passe
+            </label>
+
+            <div class="input-wrap">
+
+                <i data-lucide="lock-keyhole"></i>
+
+                <input type="password"
+                       id="confirmPassword"
+                       placeholder="Confirmez votre mot de passe"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+
+            </div>
+
+        </div>
+
+        <button class="gold-button" type="submit">
+
+            Créer mon compte
+            <i data-lucide="user-plus"></i>
+
+        </button>
+
+    </form>
+
+    <!-- PASSWORD RECOVERY -->
+
+    <form id="forgotForm" class="form-section">
+
+        <div class="field">
+
+            <label for="forgotEmail">Adresse e-mail</label>
+
+            <div class="input-wrap">
+
+                <i data-lucide="mail"></i>
+
+                <input type="email"
+                       id="forgotEmail"
+                       placeholder="Votre adresse e-mail"
+                       autocomplete="email"
+                       required>
+
+            </div>
+
+        </div>
+
+        <button class="gold-button" type="submit">
+
+            Envoyer le lien de récupération
+            <i data-lucide="send"></i>
+
+        </button>
+
+        <a class="return-login"
+           href="#"
+           onclick="event.preventDefault(); showForm('login')">
+
+            Retour à la connexion
+
+        </a>
+
+    </form>
+
+    <!-- NEW PASSWORD -->
+
+    <form id="resetForm" class="form-section">
+
+        <div class="field">
+
+            <label for="newPassword">Nouveau mot de passe</label>
+
+            <div class="input-wrap">
+
+                <i data-lucide="lock-keyhole"></i>
+
+                <input type="password"
+                       id="newPassword"
+                       minlength="8"
+                       autocomplete="new-password"
+                       placeholder="8 caractères minimum"
+                       required>
+
+            </div>
+
+        </div>
+
+        <div class="field">
+
+            <label for="confirmNewPassword">
+                Confirmer le mot de passe
+            </label>
+
+            <div class="input-wrap">
+
+                <i data-lucide="lock-keyhole"></i>
+
+                <input type="password"
+                       id="confirmNewPassword"
+                       autocomplete="new-password"
+                       placeholder="Confirmez votre mot de passe"
+                       minlength="8"
+                       required>
+
+            </div>
+
+        </div>
+
+        <button class="gold-button" type="submit">
+
+            Enregistrer le mot de passe
+            <i data-lucide="check"></i>
+
+        </button>
+
+    </form>
+
+    <div class="verse">
+
+        <p>« Servez l’Éternel avec joie. »</p>
+
+        <small>PSAUME 100:2</small>
+
+    </div>
+
+</div>
 
 </main>
 
@@ -843,6 +1016,9 @@ const SITE_URL =
     'https://gaethano-hub.github.io/gcog-worship-team/';
 
 let recoveryMode = false;
+let otpEmail = '';
+let resendTimer = null;
+let resendUntil = 0;
 
 if (window.lucide) {
     lucide.createIcons();
@@ -887,7 +1063,7 @@ function showForm(type) {
     const tabs = document.getElementById('tabs');
 
     tabs.style.display =
-        ['forgot', 'reset'].includes(type)
+        ['forgot','reset','otp','verify'].includes(type)
         ? 'none'
         : 'flex';
 
@@ -915,12 +1091,33 @@ function showForm(type) {
 
     }
 
+    if (type === 'otp') {
+
+        title.textContent = 'Connexion par code';
+
+        subtitle.textContent =
+            'Accédez à votre espace membre sans mot de passe.';
+
+    }
+
+    if (type === 'verify') {
+
+        title.textContent = 'Vérification';
+
+        subtitle.textContent =
+            'Saisissez le code à 6 chiffres reçu par e-mail.';
+
+    }
+
     if (type === 'forgot') {
 
         title.textContent = 'Mot de passe oublié';
 
         subtitle.textContent =
             'Recevez un lien pour réinitialiser votre mot de passe.';
+
+        document.getElementById('forgotEmail').value =
+            document.getElementById('loginEmail').value;
 
     }
 
@@ -932,6 +1129,15 @@ function showForm(type) {
             'Choisissez un nouveau mot de passe sécurisé.';
 
     }
+
+}
+
+function openOtpForm() {
+
+    document.getElementById('otpEmail').value =
+        document.getElementById('loginEmail').value.trim();
+
+    showForm('otp');
 
 }
 
@@ -971,7 +1177,7 @@ function setLoading(form, loading) {
 
 function translateError(error) {
 
-    const message = error.message.toLowerCase();
+    const message = String(error.message || '').toLowerCase();
 
     if (message.includes('invalid login credentials')) {
         return 'Adresse e-mail ou mot de passe incorrect.';
@@ -985,19 +1191,103 @@ function translateError(error) {
         return 'Un compte existe déjà avec cette adresse e-mail.';
     }
 
-    if (message.includes('rate limit')) {
-        return 'Trop de tentatives. Veuillez réessayer plus tard.';
+    if (
+        error.code === 'otp_expired' ||
+        message.includes('token has expired') ||
+        message.includes('invalid token')
+    ) {
+        return 'Code incorrect ou expiré. Demandez un nouveau code.';
+    }
+
+    if (
+        error.code === 'otp_disabled' ||
+        message.includes('signups not allowed')
+    ) {
+        return 'Impossible d’envoyer un code. Vérifiez votre adresse ou inscrivez-vous.';
+    }
+
+    if (
+        message.includes('rate limit') ||
+        message.includes('seconds') ||
+        error.status === 429
+    ) {
+        return 'Trop de tentatives. Veuillez patienter avant de réessayer.';
     }
 
     if (message.includes('database error')) {
         return 'Impossible de créer votre profil. Contactez un administrateur.';
     }
 
+    if (message.includes('sending') && message.includes('email')) {
+        return 'Impossible d’envoyer l’e-mail. Veuillez réessayer plus tard.';
+    }
+
     return 'Une erreur est survenue. Veuillez réessayer.';
 
 }
 
-/* LOGIN */
+/* CHECK MEMBER APPROVAL */
+
+async function checkProfile(user) {
+
+    const { data: profile, error: profileError } =
+        await db
+            .from('profiles')
+            .select('first_name, role, status')
+            .eq('id', user.id)
+            .single();
+
+    if (profileError || !profile) {
+
+        await db.auth.signOut();
+
+        showMessage(
+            'Votre profil est introuvable. Contactez un administrateur.'
+        );
+
+        return;
+
+    }
+
+    if (profile.status === 'pending') {
+
+        await db.auth.signOut();
+
+        showMessage(
+            'Votre compte est en attente de validation par un administrateur.',
+            'success'
+        );
+
+        return;
+
+    }
+
+    if (profile.status !== 'approved') {
+
+        await db.auth.signOut();
+
+        showMessage(
+            'Votre compte n’est pas autorisé à accéder à cet espace.'
+        );
+
+        return;
+
+    }
+
+    showMessage(
+        'Bienvenue, ' + profile.first_name +
+        ' ! Votre compte est approuvé. L’espace membre sera bientôt disponible.',
+        'success'
+    );
+
+    // Dashboard redirect will be added
+    // when espace-membre.html is created.
+
+    await db.auth.signOut();
+
+}
+
+/* PASSWORD LOGIN */
 
 document.getElementById('loginForm')
     .addEventListener('submit', async function(event) {
@@ -1022,60 +1312,225 @@ document.getElementById('loginForm')
 
             if (error) throw error;
 
-            const { data: profile, error: profileError } =
-                await db
-                    .from('profiles')
-                    .select('first_name, role, status')
-                    .eq('id', data.user.id)
-                    .single();
+            await checkProfile(data.user);
 
-            if (profileError || !profile) {
+        } catch (error) {
 
-                await db.auth.signOut();
+            showMessage(translateError(error));
 
-                showMessage(
-                    'Votre profil est introuvable. Contactez un administrateur.'
-                );
+        } finally {
 
-                return;
+            setLoading(this, false);
 
-            }
+        }
 
-            if (profile.status === 'pending') {
+    });
 
-                await db.auth.signOut();
+/* SEND LOGIN CODE */
 
-                showMessage(
-                    'Votre compte est en attente de validation par un administrateur.',
-                    'success'
-                );
+document.getElementById('otpForm')
+    .addEventListener('submit', async function(event) {
 
-                return;
+        event.preventDefault();
+        clearMessage();
+        setLoading(this, true);
 
-            }
+        try {
 
-            if (profile.status !== 'approved') {
+            const email =
+                document.getElementById('otpEmail').value.trim();
 
-                await db.auth.signOut();
+            const { error } = await db.auth.signInWithOtp({
 
-                showMessage(
-                    'Votre compte n’est pas autorisé à accéder à cet espace.'
-                );
+                email,
 
-                return;
+                options: {
+                    shouldCreateUser: false
+                }
 
-            }
+            });
+
+            if (error) throw error;
+
+            otpEmail = email;
+
+            document.getElementById('otpCode').value = '';
+
+            document.getElementById('otpDestination').textContent =
+                'Un code de connexion a été demandé pour ' +
+                email + '. Vérifiez votre boîte e-mail.';
+
+            showForm('verify');
 
             showMessage(
-                'Bienvenue, ' + profile.first_name +
-                ' ! Votre compte est approuvé. L’espace membre sera bientôt disponible.',
+                'Vérifiez votre boîte e-mail et vos courriers indésirables.',
                 'success'
             );
 
-            // Dashboard redirect will be added
-            // when espace-membre.html is created.
+            startResendTimer();
 
-            await db.auth.signOut();
+        } catch (error) {
+
+            showMessage(translateError(error));
+
+        } finally {
+
+            setLoading(this, false);
+
+        }
+
+    });
+
+/* RESEND TIMER */
+
+function startResendTimer() {
+
+    clearInterval(resendTimer);
+
+    resendUntil = Date.now() + 60000;
+
+    const button =
+        document.getElementById('resendButton');
+
+    function updateTimer() {
+
+        const seconds = Math.max(
+            0,
+            Math.ceil((resendUntil - Date.now()) / 1000)
+        );
+
+        if (seconds > 0) {
+
+            button.disabled = true;
+
+            button.textContent =
+                'Renvoyer le code dans ' + seconds + ' s';
+
+        } else {
+
+            clearInterval(resendTimer);
+
+            button.disabled = false;
+            button.textContent = 'Renvoyer le code';
+
+        }
+
+    }
+
+    updateTimer();
+
+    resendTimer = setInterval(updateTimer, 1000);
+
+}
+
+/* RESEND CODE */
+
+async function resendCode() {
+
+    if (!otpEmail || Date.now() < resendUntil) return;
+
+    const button =
+        document.getElementById('resendButton');
+
+    button.disabled = true;
+    button.textContent = 'Envoi en cours...';
+
+    clearMessage();
+
+    try {
+
+        const { error } = await db.auth.signInWithOtp({
+
+            email: otpEmail,
+
+            options: {
+                shouldCreateUser: false
+            }
+
+        });
+
+        if (error) throw error;
+
+        document.getElementById('otpCode').value = '';
+
+        showMessage(
+            'Un nouveau code vous a été envoyé.',
+            'success'
+        );
+
+        startResendTimer();
+
+    } catch (error) {
+
+        showMessage(translateError(error));
+
+        button.disabled = false;
+        button.textContent = 'Renvoyer le code';
+
+    }
+
+}
+
+/* VERIFY LOGIN CODE */
+
+document.getElementById('verifyForm')
+    .addEventListener('submit', async function(event) {
+
+        event.preventDefault();
+        clearMessage();
+
+        const token =
+            document.getElementById('otpCode').value.trim();
+
+        if (!/^[0-9]{6}$/.test(token)) {
+
+            showMessage(
+                'Veuillez saisir un code valide à 6 chiffres.'
+            );
+
+            return;
+
+        }
+
+        if (!otpEmail) {
+
+            showForm('otp');
+
+            showMessage(
+                'Veuillez demander un nouveau code de connexion.'
+            );
+
+            return;
+
+        }
+
+        setLoading(this, true);
+
+        try {
+
+            const { data, error } =
+                await db.auth.verifyOtp({
+
+                    email: otpEmail,
+                    token: token,
+                    type: 'email'
+
+                });
+
+            if (error) throw error;
+
+            clearInterval(resendTimer);
+
+            this.reset();
+
+            document.getElementById('loginEmail').value =
+                otpEmail;
+
+            otpEmail = '';
+
+            showForm('login');
+
+            await checkProfile(data.user);
 
         } catch (error) {
 
@@ -1114,14 +1569,20 @@ document.getElementById('registerForm')
 
         if (!firstName || !lastName) {
 
-            showMessage('Veuillez renseigner votre prénom et votre nom.');
+            showMessage(
+                'Veuillez renseigner votre prénom et votre nom.'
+            );
+
             return;
 
         }
 
         if (password !== confirmation) {
 
-            showMessage('Les mots de passe ne correspondent pas.');
+            showMessage(
+                'Les mots de passe ne correspondent pas.'
+            );
+
             return;
 
         }
@@ -1237,7 +1698,10 @@ document.getElementById('resetForm')
 
         if (!recoveryMode) {
 
-            showMessage('Veuillez utiliser un lien de récupération valide.');
+            showMessage(
+                'Veuillez utiliser un lien de récupération valide.'
+            );
+
             return;
 
         }
@@ -1250,7 +1714,10 @@ document.getElementById('resetForm')
 
         if (password !== confirmation) {
 
-            showMessage('Les mots de passe ne correspondent pas.');
+            showMessage(
+                'Les mots de passe ne correspondent pas.'
+            );
+
             return;
 
         }
