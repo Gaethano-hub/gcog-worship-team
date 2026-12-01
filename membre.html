@@ -456,6 +456,65 @@ dialog button {
     transition: none;
   }
 }
+  
+/* SOFT GROUP PHOTO BACKGROUND */
+
+.photo {
+  filter: blur(1.5px) saturate(.65);
+  transition: opacity 2s ease-in-out;
+}
+
+.photo.active {
+  opacity: .48;
+}
+
+.overlay {
+  background:
+    linear-gradient(
+      90deg,
+      #103b40 0%,
+      rgba(16,59,64,.98) 18%,
+      rgba(16,59,64,.85) 35%,
+      rgba(16,59,64,.45) 65%,
+      rgba(16,59,64,.25) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #08292e 0%,
+      rgba(8,41,46,.65) 15%,
+      transparent 50%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16,59,64,.35) 0%,
+      transparent 30%
+    );
+}
+
+@media(max-width: 800px) {
+
+  .photo.active {
+    opacity: .42;
+  }
+
+  .overlay {
+    background: linear-gradient(
+      0deg,
+      #08292e 0%,
+      #103b40 25%,
+      rgba(16,59,64,.95) 40%,
+      rgba(16,59,64,.55) 65%,
+      rgba(16,59,64,.20) 100%
+    );
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
+  }
+}
+
 </style>
 </head>
 
