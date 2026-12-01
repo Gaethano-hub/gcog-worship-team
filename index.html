@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Worship Team of GCOG</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,12 +14,12 @@
 <style>
 
 :root {
-    --teal: #103D43;
     --dark: #031e28;
-    --gold: #C6A05B;
-    --ivory: #F8F3E9;
+    --teal: #103d43;
+    --gold: #d8b36c;
+    --light-gold: #f1d398;
+    --ivory: #f8f3e9;
     --white: #fffdf8;
-    --text: #17363b;
 }
 
 * {
@@ -32,8 +33,8 @@ html {
 }
 
 body {
-    background: var(--ivory);
-    color: var(--text);
+    background: var(--dark);
+    color: var(--white);
     font-family: 'Montserrat', sans-serif;
 }
 
@@ -47,68 +48,71 @@ button {
     cursor: pointer;
 }
 
-/* HEADER */
+/* IVORY HEADER */
 
 header {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
+    position: relative;
     z-index: 100;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 5%;
     gap: 25px;
-    color: white;
-    background: rgba(3, 22, 29, .35);
-    backdrop-filter: blur(12px);
+    padding: 10px 5%;
+    background: linear-gradient(
+        110deg,
+        #eadbc2,
+        #fffaf0 50%,
+        #eadbc2
+    );
+    color: var(--teal);
+    border-bottom: 2px solid var(--gold);
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .brand img {
-    width: 65px;
-    height: 65px;
+    width: 55px;
+    height: 55px;
     object-fit: contain;
 }
 
 .brand-name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 700;
-    line-height: 1;
+    line-height: .95;
     white-space: nowrap;
 }
 
 .brand-name small {
     display: block;
     text-align: center;
-    font-style: italic;
-    color: #e5c68b;
+    color: #9a7536;
     font-size: 19px;
-    margin-top: 4px;
+    font-style: italic;
+    margin-top: 5px;
 }
 
 nav {
     display: flex;
     align-items: center;
-    gap: 27px;
+    gap: 26px;
 }
 
 nav a {
-    font-size: 13px;
-    padding: 12px 0;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 13px 0;
     transition: .3s;
 }
 
 nav a:hover,
 nav a.active {
-    color: #e8c88e;
+    color: #a47b32;
 }
 
 nav a.active {
@@ -118,125 +122,128 @@ nav a.active {
 .login {
     display: flex;
     align-items: center;
-    gap: 9px;
-    border: 1px solid var(--gold);
-    padding: 11px 20px;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid #b48c49;
     border-radius: 30px;
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .login svg {
-    width: 18px;
-    color: var(--gold);
+    width: 17px;
+    color: #a47b32;
 }
 
 .menu-button {
     display: none;
     background: transparent;
     border: none;
-    color: white;
+    color: var(--teal);
 }
 
-/* CINEMATIC HOMEPAGE */
+/* CONTINUOUS CINEMATIC BACKGROUND */
 
-.hero {
+main {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    min-height: 680px;
-    padding: 125px 6% 90px;
-    display: flex;
-    align-items: center;
     background:
-        linear-gradient(
-            90deg,
-            rgba(2,22,30,.40),
-            rgba(3,30,40,.08)
+        radial-gradient(
+            ellipse at 70% 15%,
+            #23636b 0%,
+            transparent 48%
         ),
-        url('worship-bg.jpg') center / cover no-repeat;
-    background-color: var(--dark);
+        radial-gradient(
+            ellipse at 5% 60%,
+            #164e58,
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #031c25,
+            #103d43 50%,
+            #031e28
+        );
 }
 
-.hero::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 100px;
-    background: linear-gradient(
-        transparent,
-        rgba(3,30,40,.75)
-    );
-    z-index: -1;
-}
-
-/* ORIGINAL GROUP PHOTOGRAPHS */
+/* FULL WIDTH GROUP PHOTOGRAPHS */
 
 .photo-container {
     position: absolute;
-    right: 0;
-    top: 100px;
-    bottom: 20px;
-    width: 55%;
-    z-index: -1;
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: 850px;
+    overflow: hidden;
     pointer-events: none;
+    z-index: -1;
 }
 
 .team-photo {
     position: absolute;
+    top: 0;
+    right: 0;
     width: 100%;
     height: 100%;
-    inset: 0;
     object-fit: cover;
-    object-position: center 35%;
+    object-position: right 32%;
 
-    /* Keep faces clear */
-    filter: saturate(.85);
+    /* Faces remain clear */
 
-    /* Fade only the edges */
-    -webkit-mask-image: radial-gradient(
-        ellipse at 60% 45%,
-        black 25%,
-        black 40%,
-        rgba(0,0,0,.65) 55%,
-        transparent 78%
-    );
+    filter: saturate(.72) contrast(.95);
 
-    mask-image: radial-gradient(
-        ellipse at 60% 45%,
-        black 25%,
-        black 40%,
-        rgba(0,0,0,.65) 55%,
-        transparent 78%
-    );
+    /* Gradual horizontal and vertical fade */
+
+    -webkit-mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            rgba(0,0,0,.12) 25%,
+            rgba(0,0,0,.5) 48%,
+            black 85%
+        ),
+        linear-gradient(
+            to bottom,
+            black 0%,
+            black 35%,
+            rgba(0,0,0,.5) 65%,
+            transparent 100%
+        );
+
+    -webkit-mask-composite: source-in;
+
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            rgba(0,0,0,.12) 25%,
+            rgba(0,0,0,.5) 48%,
+            black 85%
+        ),
+        linear-gradient(
+            to bottom,
+            black 0%,
+            black 35%,
+            rgba(0,0,0,.5) 65%,
+            transparent 100%
+        );
+
+    mask-composite: intersect;
 }
 
 .photo-one {
-    opacity: .9;
+    opacity: .62;
+    animation: firstPhoto 20s infinite;
 }
 
 .photo-two {
-    animation: photoFade 18s infinite;
-}
-
-@keyframes photoFade {
-    0%, 40%, 100% {
-        opacity: 0;
-    }
-
-    50%, 90% {
-        opacity: 1;
-    }
-}
-
-.photo-one {
-    animation: firstPhoto 18s infinite;
+    opacity: 0;
+    animation: secondPhoto 20s infinite;
 }
 
 @keyframes firstPhoto {
     0%, 40%, 100% {
-        opacity: .9;
+        opacity: .62;
     }
 
     50%, 90% {
@@ -244,40 +251,98 @@ nav a.active {
     }
 }
 
-/* HERO CONTENT */
+@keyframes secondPhoto {
+    0%, 40%, 100% {
+        opacity: 0;
+    }
+
+    50%, 90% {
+        opacity: .62;
+    }
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 490px;
+    padding: 40px 6% 45px;
+    display: flex;
+    align-items: center;
+}
+
+/* FADED CROSS */
+
+.cross {
+    position: absolute;
+    top: 9%;
+    left: 48%;
+    width: 110px;
+    height: 175px;
+    opacity: .22;
+    filter: blur(5px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.cross::before {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 100%;
+    left: 44px;
+    background: #a6e5eb;
+    box-shadow: 0 0 45px #a6e5eb;
+}
+
+.cross::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 22px;
+    top: 45px;
+    background: #a6e5eb;
+    box-shadow: 0 0 45px #a6e5eb;
+}
+
+/* HERO TEXT AND LOGO */
 
 .hero-content {
-    width: 48%;
+    width: 47%;
     max-width: 650px;
     text-align: center;
-    color: white;
+    position: relative;
+    z-index: 2;
 }
 
 .main-logo {
     display: block;
     width: 100%;
-    max-width: 460px;
-    max-height: 320px;
+    max-width: 390px;
+    max-height: 270px;
     object-fit: contain;
-    margin: 0 auto 22px;
+    margin: 0 auto 16px;
     filter: drop-shadow(0 5px 18px #0005);
 }
 
 .motto {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 5px;
-    color: #efd39d;
-    margin-bottom: 22px;
+    color: var(--light-gold);
+    margin-bottom: 18px;
 }
 
 .hero-description {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 29px;
+    font-size: 27px;
     line-height: 1.25;
     font-weight: 500;
-    max-width: 510px;
+    max-width: 490px;
     margin: auto;
+    color: #fffdf8;
+    text-shadow: 0 2px 12px #031e28;
 }
 
 .gold-button {
@@ -285,90 +350,88 @@ nav a.active {
     align-items: center;
     justify-content: center;
     gap: 12px;
+    padding: 13px 25px;
+    margin-top: 22px;
     background: linear-gradient(
         120deg,
-        #c6a05b,
-        #efd49e,
-        #c6a05b
+        #d0a24e,
+        #f8dfa0,
+        #d0a24e
     );
     color: #102d34;
-    padding: 15px 25px;
     border: none;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 600;
-    margin-top: 27px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
     transition: .3s;
 }
 
 .gold-button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px #d8b47130;
+    box-shadow: 0 8px 30px #d8b47140;
 }
 
 .gold-button svg {
-    width: 18px;
+    width: 17px;
 }
 
-/* IVORY CONTENT SECTION */
+/* MAIN CONTENT */
 
 .content {
     position: relative;
-    background: var(--ivory);
-    padding: 0 4% 65px;
+    padding: 0 5%;
 }
 
-/* QUICK ACCESS CARDS */
+/* TRANSPARENT NAVIGATION CARDS */
 
 .quick-links {
     position: relative;
     z-index: 5;
     max-width: 1500px;
     margin: auto;
-    transform: translateY(-35px);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
 }
 
 .quick-card {
+    position: relative;
     display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 23px 15px;
-    min-height: 125px;
-    background: var(--white);
-    border: 1px solid #e8ddcd;
-    border-bottom: 2px solid #c6a05b;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px #513a1810;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 15px;
+    min-height: 135px;
+    border: 1px solid #d4bd8555;
+    border-radius: 13px;
+    background: linear-gradient(
+        135deg,
+        rgba(18,72,80,.58),
+        rgba(3,30,40,.72)
+    );
+    backdrop-filter: blur(7px);
     transition: .3s;
 }
 
 .quick-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 30px #17363b20;
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    background: #20515bd9;
+    box-shadow: 0 8px 25px #0003;
 }
 
 .icon-box {
-    width: 55px;
-    height: 62px;
+    width: 43px;
+    height: 50px;
     flex-shrink: 0;
-    border-radius: 11px;
     display: grid;
     place-items: center;
-    background: linear-gradient(
-        145deg,
-        #28646a,
-        #031e28
-    );
-    color: #e8c785;
+    color: var(--gold);
 }
 
 .icon-box svg {
-    width: 29px;
-    height: 29px;
-    stroke-width: 1.6;
+    width: 36px;
+    height: 36px;
+    stroke-width: 1.5;
 }
 
 .card-text {
@@ -379,37 +442,110 @@ nav a.active {
     font-family: 'Cormorant Garamond', serif;
     font-size: 23px;
     line-height: 1;
-    margin-bottom: 7px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
 }
 
 .card-text p {
-    font-size: 11px;
-    line-height: 1.5;
-    color: #6b7473;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #d0e0df;
 }
 
-.card-arrow {
-    color: #b58a43;
-    width: 17px;
-    flex-shrink: 0;
+.card-link {
+    display: block;
+    color: var(--light-gold);
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 12px;
 }
 
-/* DASHBOARD */
+/* FADED MUSICAL NOTES */
+
+.music-decoration {
+    position: relative;
+    height: 100px;
+    overflow: hidden;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+
+.music-decoration::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 40px;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 8px,
+        #a3d7d522 8px,
+        #a3d7d522 9px
+    );
+    transform: rotate(-2deg);
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 25%,
+        black 75%,
+        transparent
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 25%,
+        black 75%,
+        transparent
+    );
+}
+
+.music-notes {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 70px);
+    letter-spacing: 25px;
+    white-space: nowrap;
+    color: #a6dce0;
+    opacity: .14;
+    filter: blur(1.2px);
+    transform: rotate(-2deg);
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 20%,
+        black 80%,
+        transparent
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 20%,
+        black 80%,
+        transparent
+    );
+}
+
+/* UPCOMING EVENTS AND BIBLE VERSE */
 
 .dashboard {
-    max-width: 1500px;
-    margin: 5px auto 0;
+    position: relative;
+    max-width: 1300px;
+    margin: auto;
     display: grid;
-    grid-template-columns: 1.2fr 1.2fr .8fr;
-    gap: 22px;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
 }
 
-.panel {
-    background: var(--white);
-    border: 1px solid #e5d9c7;
-    border-radius: 12px;
+.panel,
+.verse-card {
+    background: rgba(3,35,43,.65);
+    border: 1px solid #d4bd8555;
+    border-radius: 14px;
+    backdrop-filter: blur(7px);
     overflow: hidden;
-    box-shadow: 0 6px 20px #47351b08;
 }
 
 .panel-heading {
@@ -417,160 +553,201 @@ nav a.active {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 18px;
-    background: linear-gradient(
-        110deg,
-        #174e54,
-        #082d35
-    );
-    color: white;
+    padding: 20px 22px 8px;
 }
 
-.panel-heading h2 {
+.panel-heading h2,
+.verse-heading {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
-    line-height: 1;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--light-gold);
 }
 
-.panel-heading svg {
-    width: 23px;
-    color: #e5c68b;
+.panel-heading svg,
+.verse-heading svg {
+    width: 22px;
+    height: 22px;
+    color: var(--gold);
 }
 
 .panel-heading a {
     font-size: 11px;
-    color: #e9ca91;
+    color: var(--light-gold);
     white-space: nowrap;
 }
 
 .panel-body {
-    padding: 28px 22px;
-    min-height: 230px;
+    padding: 15px 25px 25px;
 }
 
 .empty-state {
+    min-height: 120px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 14px;
-    min-height: 175px;
+    gap: 10px;
 }
 
 .empty-state svg {
-    width: 36px;
-    height: 36px;
-    color: #a99063;
+    width: 30px;
+    height: 30px;
+    color: var(--gold);
     stroke-width: 1.3;
 }
 
 .empty-state h3 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
+    font-size: 25px;
+    color: var(--white);
 }
 
 .empty-state p {
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.7;
-    color: #77817e;
+    color: #d0e0df;
 }
 
 /* BIBLE VERSE */
 
 .verse-card {
-    position: relative;
-    overflow: hidden;
-    min-height: 300px;
-    border-radius: 12px;
-    border: 1px solid #ddc9a6;
-    background:
-        radial-gradient(
-            ellipse at top right,
-            #f1ddba,
-            transparent 70%
-        ),
-        #fdf8ef;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    text-align: center;
-    padding: 30px 22px;
-}
-
-.quote-mark {
-    font-family: Georgia, serif;
-    font-size: 80px;
-    line-height: .7;
-    color: var(--gold);
+    padding: 20px 25px;
 }
 
 .verse-card blockquote {
     font-family: 'Cormorant Garamond', serif;
     font-size: 32px;
     font-style: italic;
-    font-weight: 600;
-    line-height: 1.15;
-    margin: 16px 0 24px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.2;
+    margin: 22px 0;
+    color: var(--white);
 }
 
 .verse-card small {
+    align-self: center;
+    background: linear-gradient(
+        120deg,
+        #b78b39,
+        #efd398
+    );
+    color: #17363b;
+    padding: 8px 20px;
+    border-radius: 30px;
     font-size: 10px;
-    letter-spacing: 4px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
-.verse-card svg {
-    width: 38px;
-    height: 38px;
-    margin: 25px auto 0;
-    color: #b89a66;
-    stroke-width: 1;
-}
-
-/* ABOUT */
+/* BOTTOM WORSHIP BACKGROUND */
 
 .about {
-    max-width: 900px;
-    margin: 65px auto 0;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0 -5.56%;
+    padding: 75px 8% 65px;
+    min-height: 310px;
     text-align: center;
-    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url('worship-bg.jpg')
+        center bottom / cover no-repeat;
+    opacity: .55;
+    filter: blur(3px);
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0,0,0,.4) 25%,
+        black 70%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0,0,0,.4) 25%,
+        black 70%
+    );
+}
+
+.about::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(3,30,40,.25) 40%,
+        rgba(3,30,40,.5)
+    );
 }
 
 .eyebrow {
     font-size: 11px;
     letter-spacing: 5px;
-    color: #a3834d;
+    color: var(--light-gold);
     font-weight: 600;
 }
 
 .about h2 {
     font-family: 'Cormorant Garamond', serif;
     font-size: 46px;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--white);
     margin: 14px 0;
+    text-shadow: 0 2px 15px #031e28;
 }
 
 .about p {
-    max-width: 680px;
+    max-width: 700px;
     margin: auto;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.9;
-    color: #63706e;
+    color: #e3eeed;
+    text-shadow: 0 2px 10px #031e28;
 }
 
-/* FOOTER */
+/* IVORY FOOTER */
 
 footer {
-    background: #031e28;
-    color: #e5d8c1;
+    background: linear-gradient(
+        110deg,
+        #eadbc2,
+        #fffaf0 50%,
+        #eadbc2
+    );
+    color: var(--teal);
+    border-top: 2px solid var(--gold);
     text-align: center;
-    padding: 30px 20px;
-    font-size: 11px;
-    letter-spacing: 2px;
+    padding: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
     line-height: 2;
+}
+
+.footer-divider {
+    color: #b48c49;
+    margin: 0 12px;
 }
 
 /* TEMPORARY DIALOG */
@@ -607,6 +784,11 @@ dialog p {
 
 @media(max-width: 1200px) {
 
+    header {
+        padding: 10px 3%;
+        gap: 15px;
+    }
+
     nav {
         gap: 15px;
     }
@@ -616,16 +798,31 @@ dialog p {
     }
 
     .quick-links {
+        gap: 10px;
+    }
+
+    .quick-card {
+        padding: 15px 10px;
+        gap: 8px;
+    }
+
+    .icon-box {
+        width: 32px;
+    }
+
+    .icon-box svg {
+        width: 29px;
+    }
+
+    .card-text h2 {
+        font-size: 21px;
+    }
+}
+
+@media(max-width: 1000px) {
+
+    .quick-links {
         grid-template-columns: repeat(3, 1fr);
-    }
-
-    .dashboard {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .verse-card {
-        grid-column: 1 / -1;
-        min-height: 220px;
     }
 }
 
@@ -634,7 +831,7 @@ dialog p {
 @media(max-width: 850px) {
 
     header {
-        padding: 12px 4%;
+        padding: 10px 4%;
         gap: 10px;
     }
 
@@ -647,12 +844,12 @@ dialog p {
     }
 
     .brand img {
-        width: 42px;
+        width: 40px;
         height: 45px;
     }
 
     .brand-name {
-        font-size: 19px;
+        font-size: 21px;
     }
 
     .brand-name small {
@@ -660,7 +857,7 @@ dialog p {
     }
 
     .login {
-        font-size: 11px;
+        font-size: 10px;
         padding: 9px 12px;
     }
 
@@ -670,10 +867,12 @@ dialog p {
         top: 100%;
         left: 0;
         right: 0;
-        background: #082d35;
+        background: var(--ivory);
+        color: var(--teal);
         padding: 22px;
         flex-direction: column;
         gap: 10px;
+        border-bottom: 1px solid var(--gold);
     }
 
     nav.open {
@@ -685,34 +884,51 @@ dialog p {
     }
 
     .hero {
-        min-height: 740px;
-        padding: 110px 20px 65px;
+        min-height: 590px;
+        padding: 210px 20px 40px;
         align-items: flex-end;
-        background-position: center;
     }
 
     .hero-content {
         width: 100%;
         max-width: 520px;
-        margin: 0 auto;
+        margin: auto;
     }
 
     .photo-container {
-        top: 70px;
-        right: -5%;
-        width: 100%;
-        height: 350px;
-        bottom: auto;
+        height: 750px;
     }
 
     .team-photo {
-        object-position: center 35%;
+        object-position: center top;
+
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            black 0%,
+            black 20%,
+            rgba(0,0,0,.3) 45%,
+            transparent 85%
+        );
+
+        mask-image: linear-gradient(
+            to bottom,
+            black 0%,
+            black 20%,
+            rgba(0,0,0,.3) 45%,
+            transparent 85%
+        );
+    }
+
+    .cross {
+        left: 8%;
+        top: 8%;
+        transform: scale(.65);
     }
 
     .main-logo {
         max-width: 290px;
-        max-height: 210px;
-        margin-bottom: 15px;
+        max-height: 200px;
+        margin-bottom: 12px;
     }
 
     .motto {
@@ -726,28 +942,17 @@ dialog p {
     }
 
     .quick-links {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0,1fr));
         gap: 10px;
-        transform: translateY(-25px);
     }
 
     .quick-card {
-        padding: 15px 12px;
-        min-height: 110px;
-        gap: 10px;
+        padding: 17px 12px;
+        min-height: 125px;
     }
 
     .quick-card:last-child {
         grid-column: 1 / -1;
-    }
-
-    .icon-box {
-        width: 42px;
-        height: 49px;
-    }
-
-    .icon-box svg {
-        width: 23px;
     }
 
     .card-text h2 {
@@ -758,33 +963,62 @@ dialog p {
         font-size: 10px;
     }
 
-    .card-arrow {
-        display: none;
+    .music-decoration {
+        height: 75px;
+    }
+
+    .music-notes {
+        letter-spacing: 15px;
     }
 
     .dashboard {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 15px;
+    }
+
+    .panel-heading h2,
+    .verse-heading {
+        font-size: 14px;
+    }
+
+    .verse-card blockquote {
+        font-size: 29px;
+    }
+
+    .about {
+        padding: 65px 7% 50px;
+        min-height: 300px;
     }
 
     .about h2 {
         font-size: 35px;
     }
 
-    .about {
-        margin-top: 35px;
+    .about p {
+        font-size: 12px;
+    }
+
+    footer span.footer-text {
+        display: block;
+    }
+
+    .footer-divider {
+        display: none;
     }
 }
 
 @media(max-width: 370px) {
+
     .brand img {
         display: none;
     }
 
     .brand-name {
-        font-size: 17px;
+        font-size: 18px;
     }
 }
+
+/* REDUCED MOTION */
 
 @media(prefers-reduced-motion: reduce) {
 
@@ -795,7 +1029,7 @@ dialog p {
     }
 
     .photo-one {
-        opacity: .9;
+        opacity: .62;
     }
 
     .photo-two {
@@ -867,11 +1101,9 @@ dialog p {
 
 <main>
 
-<!-- CINEMATIC HERO -->
+    <!-- ALTERNATING GROUP PHOTOS -->
 
-<section class="hero">
-
-    <div class="photo-container">
+    <div class="photo-container" aria-hidden="true">
 
         <img src="equipe-1.jpg"
              class="team-photo photo-one"
@@ -883,259 +1115,287 @@ dialog p {
 
     </div>
 
-    <div class="hero-content">
+    <!-- HERO -->
 
-        <img src="logo.png"
-             class="main-logo"
-             alt="Worship Team of GCOG">
+    <section class="hero">
 
-        <h1 class="motto">
-            LOUER · ADORER · SERVIR
-        </h1>
+        <div class="cross" aria-hidden="true"></div>
 
-        <p class="hero-description">
-            Un espace dédié à la louange,
-            à la préparation et à l’unité
-            de notre ministère.
-        </p>
+        <div class="hero-content">
 
-        <a href="#about" class="gold-button">
+            <img src="logo.png"
+                 class="main-logo"
+                 alt="Worship Team of GCOG">
 
-            Découvrir notre ministère
+            <h1 class="motto">
+                LOUER · ADORER · SERVIR
+            </h1>
 
-            <i data-lucide="arrow-right"></i>
+            <p class="hero-description">
+                Un espace dédié à la louange,
+                à la préparation et à l’unité
+                de notre ministère.
+            </p>
 
-        </a>
+            <a href="#about" class="gold-button">
 
-    </div>
+                Découvrir notre ministère
 
-</section>
+                <i data-lucide="arrow-right"></i>
 
-<!-- IVORY SECTION -->
+            </a>
 
-<section class="content">
-
-    <div class="quick-links">
-
-        <a class="quick-card"
-           href="#"
-           data-page="Calendrier">
-
-            <div class="icon-box">
-                <i data-lucide="calendar-days"></i>
-            </div>
-
-            <div class="card-text">
-                <h2>Calendrier</h2>
-                <p>Répétitions, services et activités.</p>
-            </div>
-
-            <i class="card-arrow"
-               data-lucide="circle-arrow-right"></i>
-
-        </a>
-
-        <a class="quick-card"
-           href="#"
-           data-page="Chants & Ressources">
-
-            <div class="icon-box">
-                <i data-lucide="music"></i>
-            </div>
-
-            <div class="card-text">
-                <h2>Chants & Ressources</h2>
-                <p>Partitions, paroles et fichiers audio.</p>
-            </div>
-
-            <i class="card-arrow"
-               data-lucide="circle-arrow-right"></i>
-
-        </a>
-
-        <a class="quick-card"
-           href="#"
-           data-page="Notre équipe">
-
-            <div class="icon-box">
-                <i data-lucide="users-round"></i>
-            </div>
-
-            <div class="card-text">
-                <h2>Notre équipe</h2>
-                <p>Découvrez les membres du ministère.</p>
-            </div>
-
-            <i class="card-arrow"
-               data-lucide="circle-arrow-right"></i>
-
-        </a>
-
-        <a class="quick-card"
-           href="#"
-           data-page="Documents">
-
-            <div class="icon-box">
-                <i data-lucide="folder-open"></i>
-            </div>
-
-            <div class="card-text">
-                <h2>Documents</h2>
-                <p>Fiches, guides et documents importants.</p>
-            </div>
-
-            <i class="card-arrow"
-               data-lucide="circle-arrow-right"></i>
-
-        </a>
-
-        <a class="quick-card"
-           href="#"
-           data-page="Galerie">
-
-            <div class="icon-box">
-                <i data-lucide="images"></i>
-            </div>
-
-            <div class="card-text">
-                <h2>Galerie</h2>
-                <p>Photos et vidéos de nos moments.</p>
-            </div>
-
-            <i class="card-arrow"
-               data-lucide="circle-arrow-right"></i>
-
-        </a>
-
-    </div>
-
-    <!-- DASHBOARD -->
-
-    <div class="dashboard">
-
-        <section class="panel">
-
-            <div class="panel-heading">
-
-                <h2>
-                    <i data-lucide="calendar-days"></i>
-                    Prochains événements
-                </h2>
-
-                <a href="#" data-page="Calendrier">
-                    Voir tout →
-                </a>
-
-            </div>
-
-            <div class="panel-body">
-
-                <div class="empty-state">
-
-                    <i data-lucide="calendar-clock"></i>
-
-                    <h3>Nos prochains rendez-vous</h3>
-
-                    <p>
-                        Les prochaines répétitions et activités
-                        seront affichées ici.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="panel">
-
-            <div class="panel-heading">
-
-                <h2>
-                    <i data-lucide="layers"></i>
-                    Ressources récentes
-                </h2>
-
-                <a href="#" data-page="Ressources">
-                    Voir tout →
-                </a>
-
-            </div>
-
-            <div class="panel-body">
-
-                <div class="empty-state">
-
-                    <i data-lucide="music-4"></i>
-
-                    <h3>Préparons-nous ensemble</h3>
-
-                    <p>
-                        Retrouvez bientôt les chants,
-                        partitions et ressources du ministère.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="verse-card">
-
-            <div class="quote-mark">“</div>
-
-            <blockquote>
-                Que tout ce qui respire
-                loue l’Éternel !
-            </blockquote>
-
-            <small>PSAUME 150:6</small>
-
-            <i data-lucide="book-open"></i>
-
-        </section>
-
-    </div>
-
-    <!-- ABOUT -->
-
-    <section class="about" id="about">
-
-        <div class="eyebrow">
-            NOTRE MISSION
         </div>
-
-        <h2>
-            Plus qu’une équipe, un ministère.
-        </h2>
-
-        <p>
-            Unis par la foi et la passion de la louange,
-            nous mettons nos talents au service de Dieu
-            pour glorifier Son nom, encourager Son peuple
-            et grandir ensemble dans Sa présence.
-        </p>
 
     </section>
 
-</section>
+    <section class="content">
+
+        <!-- NAVIGATION CARDS -->
+
+        <div class="quick-links">
+
+            <a class="quick-card"
+               href="#"
+               data-page="Calendrier">
+
+                <div class="icon-box">
+                    <i data-lucide="calendar-days"></i>
+                </div>
+
+                <div class="card-text">
+
+                    <h2>Calendrier</h2>
+
+                    <p>
+                        Répétitions, services et activités.
+                    </p>
+
+                    <span class="card-link">
+                        Voir le calendrier →
+                    </span>
+
+                </div>
+
+            </a>
+
+            <a class="quick-card"
+               href="#"
+               data-page="Chants & Ressources">
+
+                <div class="icon-box">
+                    <i data-lucide="music"></i>
+                </div>
+
+                <div class="card-text">
+
+                    <h2>Chants & Ressources</h2>
+
+                    <p>
+                        Partitions, paroles et fichiers audio.
+                    </p>
+
+                    <span class="card-link">
+                        Explorer les ressources →
+                    </span>
+
+                </div>
+
+            </a>
+
+            <a class="quick-card"
+               href="#"
+               data-page="Notre équipe">
+
+                <div class="icon-box">
+                    <i data-lucide="users-round"></i>
+                </div>
+
+                <div class="card-text">
+
+                    <h2>Notre équipe</h2>
+
+                    <p>
+                        Découvrez les membres du ministère.
+                    </p>
+
+                    <span class="card-link">
+                        Voir notre équipe →
+                    </span>
+
+                </div>
+
+            </a>
+
+            <a class="quick-card"
+               href="#"
+               data-page="Documents">
+
+                <div class="icon-box">
+                    <i data-lucide="folder-open"></i>
+                </div>
+
+                <div class="card-text">
+
+                    <h2>Documents</h2>
+
+                    <p>
+                        Fiches, guides et documents importants.
+                    </p>
+
+                    <span class="card-link">
+                        Voir les documents →
+                    </span>
+
+                </div>
+
+            </a>
+
+            <a class="quick-card"
+               href="#"
+               data-page="Galerie">
+
+                <div class="icon-box">
+                    <i data-lucide="images"></i>
+                </div>
+
+                <div class="card-text">
+
+                    <h2>Galerie</h2>
+
+                    <p>
+                        Photos et vidéos de nos moments.
+                    </p>
+
+                    <span class="card-link">
+                        Découvrir la galerie →
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        <!-- FADED MUSIC NOTES -->
+
+        <div class="music-decoration" aria-hidden="true">
+
+            <div class="music-notes">
+                ♫ ♪ ♬ ♩ ♫ ♪ ♬ ♫ ♪
+            </div>
+
+        </div>
+
+        <!-- EVENTS AND INSPIRATION -->
+
+        <div class="dashboard">
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <h2>
+                        <i data-lucide="calendar-days"></i>
+                        Prochains rendez-vous
+                    </h2>
+
+                    <a href="#" data-page="Calendrier">
+                        Voir tout →
+                    </a>
+
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="empty-state">
+
+                        <i data-lucide="calendar-clock"></i>
+
+                        <h3>Nos prochains rendez-vous</h3>
+
+                        <p>
+                            Les prochaines répétitions et activités
+                            seront affichées ici.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="verse-card">
+
+                <h2 class="verse-heading">
+
+                    <i data-lucide="book-open"></i>
+
+                    Parole d’inspiration
+
+                </h2>
+
+                <blockquote>
+
+                    « Que tout ce qui respire loue l’Éternel !
+                    Louez l’Éternel ! »
+
+                </blockquote>
+
+                <small>Psaume 150:6</small>
+
+            </section>
+
+        </div>
+
+        <!-- WORSHIP SILHOUETTES AT THE BOTTOM ONLY -->
+
+        <section class="about" id="about">
+
+            <div class="eyebrow">
+                NOTRE MISSION
+            </div>
+
+            <h2>
+                Plus qu’une équipe, un ministère.
+            </h2>
+
+            <p>
+                Unis par la foi et la passion de la louange,
+                nous mettons nos talents au service de Dieu
+                pour glorifier Son nom, encourager Son peuple
+                et grandir ensemble dans Sa présence.
+            </p>
+
+        </section>
+
+    </section>
 
 </main>
 
+<!-- IVORY FOOTER -->
+
 <footer>
 
-    WORSHIP TEAM OF GCOG
+    <span class="footer-text">
+        WORSHIP TEAM OF GCOG
+    </span>
 
-    <br>
+    <span class="footer-divider">◆</span>
 
-    Louer · Adorer · Servir
+    <span class="footer-text">
+        Louer · Adorer · Servir
+    </span>
 
-    <br>
+    <span class="footer-divider">◆</span>
 
-    © <span id="year"></span> — Tous droits réservés.
+    <span class="footer-text">
+        © <span id="year"></span> — Tous droits réservés.
+    </span>
 
 </footer>
+
+<!-- TEMPORARY DIALOG -->
 
 <dialog id="comingSoon">
 
@@ -1183,6 +1443,20 @@ document.querySelectorAll('[data-page]').forEach(link => {
             this.dataset.page;
 
         document.getElementById('comingSoon').showModal();
+
+        document.getElementById('navigation')
+            .classList.remove('open');
+
+        document.querySelector('.menu-button')
+            .setAttribute('aria-expanded', 'false');
+
+    });
+
+});
+
+document.querySelectorAll('#navigation a').forEach(link => {
+
+    link.addEventListener('click', function() {
 
         document.getElementById('navigation')
             .classList.remove('open');
