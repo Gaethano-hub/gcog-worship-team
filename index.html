@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worship Team of GCOG</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --burgundy: #49242e;
+    --wine: #653642;
+    --gold: #b99860;
+    --cream: #f5efe7;
+    --text: #30262a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    position: relative;
+    z-index: 10;
+    background: var(--burgundy);
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--gold);
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.brand small {
+    font-size: 15px;
+    color: #dfc79d;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-top: 6px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    font-size: 12px;
+    transition: color .3s;
+}
+
+nav a:hover {
+    color: #e2c58e;
+}
+
+.login {
+    border: 1px solid var(--gold);
+    padding: 12px 23px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.hero {
+    position: relative;
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 10% 20%,
+        #fffaf4, transparent 65%),
+        linear-gradient(135deg, #eee3d8, #d7c3b9);
+}
+
+.background-photo {
+    position: absolute;
+    inset: 0 0 0 35%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: photoFade 24s infinite;
+    filter: saturate(.55);
+}
+
+.photo-one {
+    background-image: url('equipe-1.jpg');
+}
+
+.photo-two {
+    background-image: url('equipe-2.jpg');
+    background-position: center 35%;
+    animation-delay: 12s;
+}
+
+@keyframes photoFade {
+    0%, 100% { opacity: 0; }
+    12%, 40% { opacity: .48; }
+    50% { opacity: 0; }
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg,
+        #f5efe7 5%,
+        rgba(245,239,231,.96) 30%,
+        rgba(245,239,231,.65) 52%,
+        rgba(73,36,46,.08) 100%),
+        linear-gradient(0deg,
+        #f5efe7 0%,
+        transparent 35%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 58%;
+    padding: 55px 5%;
+    text-align: center;
+    animation: appear 1.4s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo {
+    width: 175px;
+    height: auto;
+    mix-blend-mode: multiply;
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--wine);
+    margin-bottom: 22px;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5vw, 80px);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--burgundy);
+}
+
+h1 span {
+    display: block;
+    color: #96743e;
+    font-style: italic;
+}
+
+.gold-line {
+    width: 90px;
+    height: 2px;
+    background: linear-gradient(90deg,
+    transparent, var(--gold), transparent);
+    margin: 25px auto;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 480px;
+    margin: auto;
+}
+
+.main-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 32px;
+    background: var(--burgundy);
+    color: white;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.main-button:hover {
+    background: var(--wine);
+    transform: translateY(-2px);
+}
+
+.scripture {
+    margin-top: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    color: var(--wine);
+}
+
+.scripture small {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.quick-links {
+    position: relative;
+    z-index: 3;
+    max-width: 1050px;
+    margin: -25px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(255,252,248,.96);
+    border: 1px solid #e1d3bf;
+    border-radius: 18px;
+    padding: 25px 10px;
+    box-shadow: 0 12px 40px rgba(73,36,46,.07);
+}
+
+.quick-links a {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    border-right: 1px solid #e1d3bf;
+    transition: .3s;
+}
+
+.quick-links a:last-child {
+    border: none;
+}
+
+.quick-links a:hover {
+    color: var(--wine);
+    transform: translateY(-3px);
+}
+
+.quick-links svg {
+    width: 29px;
+    height: 29px;
+    stroke: #a3824c;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.quick-links span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.mission {
+    text-align: center;
+    padding: 65px 20px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.mission h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    color: var(--burgundy);
+    margin-bottom: 15px;
+}
+
+.mission p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+footer {
+    background: var(--burgundy);
+    color: #e8d9c7;
+    padding: 28px 20px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 2;
+    border-top: 2px solid var(--gold);
+}
+
+dialog {
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    padding: 35px;
+    max-width: 90%;
+    width: 400px;
+    margin: auto;
+    background: var(--cream);
+    color: var(--burgundy);
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: rgba(35,20,25,.6);
+}
+
+dialog h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+dialog p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+dialog button {
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--burgundy);
+        padding: 25px;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .brand small {
+        font-size: 11px;
+    }
+
+    .login {
+        padding: 10px 15px;
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 760px;
+        align-items: flex-start;
+    }
+
+    .background-photo {
+        inset: 0;
+        background-position: center top;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+        180deg,
+        rgba(245,239,231,.55),
+        rgba(245,239,231,.88) 35%,
+        #f5efe7 90%);
+    }
+
+    .hero-content {
+        width: 100%;
+        padding: 65px 24px;
+    }
+
+    .logo {
+        width: 155px;
+    }
+
+    .quick-links {
+        margin: -25px 16px 0;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px 0;
+    }
+
+    .quick-links a:nth-child(2) {
+        border: none;
+    }
+
+    .quick-links span {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .background-photo {
+        animation: none;
+    }
+
+    .photo-one {
+        opacity: .48;
+    }
+
+    .hero-content {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <button class="menu-toggle"
+        aria-label="Menu"
+        aria-expanded="false"
+        onclick="toggleMenu(this)">☰</button>
+
+    <a class="brand" href="index.html">
+        WORSHIP TEAM
+        <small>OF GCOG</small>
+    </a>
+
+    <nav id="navigation">
+        <a href="index.html">Accueil</a>
+        <a href="#mission">À propos</a>
+        <a href="#" data-page="Notre équipe">Équipe</a>
+        <a href="#" data-page="Calendrier">Calendrier</a>
+        <a href="#" data-page="Chants & Ressources">Ressources</a>
+        <a href="#" data-page="Galerie">Galerie</a>
+    </nav>
+
+    <a class="login" href="#" data-page="Connexion">
+        Connexion
+    </a>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="background-photo photo-one"></div>
+    <div class="background-photo photo-two"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <img src="logo.jpg"
+             class="logo"
+             alt="Worship Team of GCOG">
+
+        <div class="eyebrow">
+            LOUER · ADORER · SERVIR
+        </div>
+
+        <h1>
+            Bienvenue dans notre
+            <span>Worship Team</span>
+        </h1>
+
+        <div class="gold-line"></div>
+
+        <p class="description">
+            Un espace dédié à la louange,
+            à la préparation et à l’unité
+            de notre ministère.
+        </p>
+
+        <a class="main-button"
+           href="#mission">
+            Découvrir notre ministère →
+        </a>
+
+        <div class="scripture">
+            « Que tout ce qui respire loue l’Éternel ! »
+            <small>PSAUME 150:6</small>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="quick-links">
+
+    <a href="#" data-page="Calendrier">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M7 3v4M17 3v4M3 10h18M7 14h2M15 14h2M7 17h2M15 17h2"/>
+        </svg>
+        <span>Calendrier</span>
+    </a>
+
+    <a href="#" data-page="Chants & Ressources">
+        <svg viewBox="0 0 24 24">
+            <path d="M9 18V5l12-3v13M9 9l12-3"/>
+            <ellipse cx="6" cy="18" rx="3" ry="2"/>
+            <ellipse cx="18" cy="15" rx="3" ry="2"/>
+        </svg>
+        <span>Chants & Ressources</span>
+    </a>
+
+    <a href="#" data-page="Notre équipe">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="7" r="3"/>
+            <path d="M6 21v-3a6 6 0 0 1 12 0v3M3 10a3 3 0 0 1 2-5M21 10a3 3 0 0 0-2-5M2 19v-3a4 4 0 0 1 3-4M22 19v-3a4 4 0 0 0-3-4"/>
+        </svg>
+        <span>Notre équipe</span>
+    </a>
+
+    <a href="#" data-page="Documents">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 7V5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        <span>Documents</span>
+    </a>
+
+</section>
+
+<section class="mission" id="mission">
+
+    <div class="eyebrow">NOTRE RAISON D’ÊTRE</div>
+
+    <h2>Plus qu’une équipe, un ministère.</h2>
+
+    <p>
+        Unis par la foi et la passion de la louange,
+        nous mettons nos talents au service de Dieu
+        pour glorifier Son nom et encourager Son peuple.
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    WORSHIP TEAM OF GCOG
+    <br>
+    © <span id="year"></span> — Tous droits réservés.
+</footer>
+
+<dialog id="comingSoon">
+    <h2 id="dialogTitle"></h2>
+    <p>Cette section sera bientôt disponible.</p>
+    <button class="main-button"
+        onclick="document.getElementById('comingSoon').close()">
+        Fermer
+    </button>
+</dialog>
+
+<script>
+function toggleMenu(button) {
+    const menu = document.getElementById('navigation');
+    const open = menu.classList.toggle('open');
+    button.setAttribute('aria-expanded', open);
+}
+
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+document.querySelectorAll('[data-page]').forEach(link => {
+    link.addEventListener('click', function(event) {
+        event.preventDefault();
+
+        document.getElementById('dialogTitle').textContent =
+            this.dataset.page;
+
+        document.getElementById('comingSoon').showModal();
+    });
+});
+</script>
+
+</body>
+</html>
