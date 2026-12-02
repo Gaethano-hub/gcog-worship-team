@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Espace Membre | Worship Team of GCOG</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,6 +12,7 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
+
 :root {
   --teal: #103b40;
   --dark: #08292e;
@@ -43,6 +44,8 @@ button {
   font-family: inherit;
   cursor: pointer;
 }
+
+/* HEADER */
 
 header {
   background: var(--ivory);
@@ -88,6 +91,8 @@ header {
   gap: 8px;
   font-size: 11px;
 }
+
+/* HERO */
 
 .hero {
   position: relative;
@@ -203,6 +208,8 @@ h1 span {
   text-transform: capitalize;
 }
 
+/* DASHBOARD */
+
 .dashboard {
   position: relative;
   padding: 40px 8% 100px;
@@ -279,6 +286,8 @@ h1 span {
   color: #b9ccca;
 }
 
+/* ADMINISTRATION */
+
 .admin-area {
   text-align: center;
   margin-top: 35px;
@@ -293,6 +302,8 @@ h1 span {
   font-size: 12px;
   font-weight: 600;
 }
+
+/* FOOTER */
 
 footer {
   background: var(--ivory);
@@ -317,6 +328,8 @@ footer p {
   line-height: 1.8;
 }
 
+/* LOADING */
+
 .loading {
   min-height: 100vh;
   display: flex;
@@ -339,8 +352,12 @@ footer p {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
+
+/* NOTICE DIALOG */
 
 dialog {
   position: fixed;
@@ -381,7 +398,10 @@ dialog button {
   margin-top: 25px;
 }
 
+/* MOBILE */
+
 @media(max-width: 800px) {
+
   .menu {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -449,14 +469,17 @@ dialog button {
   .menu-item h3 {
     font-size: 22px;
   }
+
 }
 
 @media(prefers-reduced-motion: reduce) {
+
   .photo, .menu-item {
     transition: none;
   }
+
 }
-  
+
 /* SOFT GROUP PHOTO BACKGROUND */
 
 .photo {
@@ -507,15 +530,18 @@ dialog button {
       rgba(16,59,64,.20) 100%
     );
   }
+
 }
 
 @media(prefers-reduced-motion: reduce) {
+
   .photo {
     transition: none;
   }
+
 }
 
-  /* SEAMLESS PHOTO BLENDING */
+/* SEAMLESS PHOTO BLENDING */
 
 .photo {
   filter: blur(1px) saturate(.7);
@@ -571,8 +597,10 @@ dialog button {
   .photo.active {
     opacity: .45;
   }
+
 }
-  /* LUXURY GLOSSY GLASS CARDS */
+
+/* LUXURY GLOSSY GLASS CARDS */
 
 .menu-item {
   position: relative;
@@ -638,54 +666,86 @@ dialog button {
     0 0 6px rgba(212,180,119,.35)
   );
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- LOADING SCREEN -->
+
 <div class="loading" id="loading">
+
   <div class="spinner"></div>
+
   <span>CHARGEMENT DE VOTRE ESPACE</span>
+
 </div>
+
+<!-- MEMBER PAGE -->
 
 <div id="memberPage" hidden>
 
 <header>
+
   <div class="brand">
+
     <img src="logo.png" alt="GCOG">
+
     <div>
+
       <h2>Worship Team of GCOG</h2>
+
       <span>Espace Membre</span>
+
     </div>
+
   </div>
 
   <button class="logout" id="logoutButton">
+
     <i data-lucide="log-out"></i>
+
     Déconnexion
+
   </button>
+
 </header>
+
+<!-- HERO SECTION -->
 
 <section class="hero">
 
   <div class="photo one active"></div>
+
   <div class="photo two"></div>
+
   <div class="overlay"></div>
 
   <div class="hero-content">
 
-    <div class="eyebrow">Une famille • Une voix • Une foi</div>
+    <div class="eyebrow">
+      Une famille • Une voix • Une foi
+    </div>
 
-    <h1>Bienvenue,<br><span id="memberName"></span></h1>
+    <h1>
+      Bienvenue,<br>
+      <span id="memberName"></span>
+    </h1>
 
     <p class="subtitle">
+
       Heureux de vous retrouver dans votre espace.
       Continuons à grandir ensemble dans la foi,
       l'amour et la louange.
+
     </p>
 
     <div class="gold-line"></div>
 
-    <div class="eyebrow">✦ Inspiration du jour</div>
+    <div class="eyebrow">
+      ✦ Inspiration du jour
+    </div>
 
     <p class="verse" id="dailyVerse"></p>
 
@@ -694,100 +754,223 @@ dialog button {
     <div class="date" id="todayDate"></div>
 
   </div>
+
 </section>
+
+<!-- MEMBER DASHBOARD -->
 
 <section class="dashboard">
 
   <div class="section-heading">
-    <div class="eyebrow">Votre communauté</div>
+
+    <div class="eyebrow">
+      Votre communauté
+    </div>
+
     <h2>Mon espace</h2>
-    <p>Retrouvez tout ce qui nous unit dans notre ministère.</p>
+
+    <p>
+      Retrouvez tout ce qui nous unit dans notre ministère.
+    </p>
+
   </div>
 
   <div class="menu">
 
-   <button class="menu-item" onclick="window.location.href='profil.html'">
+    <!-- NOTRE EQUIPE -->
+
+    <button class="menu-item"
+            onclick="window.location.href='equipe.html'">
+
       <i data-lucide="users"></i>
+
       <h3>Notre équipe</h3>
-      <p>Découvrez les membres de notre famille musicale.</p>
+
+      <p>
+        Découvrez les membres de notre famille musicale.
+      </p>
+
     </button>
 
-   <button class="menu-item" onclick="window.location.href='calendrier.html'">
+    <!-- CALENDRIER -->
+
+    <button class="menu-item"
+            onclick="window.location.href='calendrier.html'">
+
       <i data-lucide="calendar-days"></i>
+
       <h3>Calendrier</h3>
-      <p>Répétitions, services et événements à venir.</p>
+
+      <p>
+        Répétitions, services et événements à venir.
+      </p>
+
     </button>
 
-   <button class="menu-item" onclick="window.location.href='chants.html'">
+    <!-- CHANTS ET LOUANGES -->
+
+    <button class="menu-item"
+            onclick="window.location.href='chants.html'">
+
       <i data-lucide="music"></i>
-      <h3>Chants & Louanges</h3>
-      <p>Paroles, chants et ressources musicales.</p>
+
+      <h3>Chants &amp; Louanges</h3>
+
+      <p>
+        Paroles, chants et ressources musicales.
+      </p>
+
     </button>
 
-    <button class="menu-item" onclick="window.location.href='annonces.html'">
+    <!-- ANNONCES -->
+
+    <button class="menu-item"
+            onclick="window.location.href='annonces.html'">
+
       <i data-lucide="megaphone"></i>
+
       <h3>Annonces</h3>
-      <p>Les dernières nouvelles de notre ministère.</p>
+
+      <p>
+        Les dernières nouvelles de notre ministère.
+      </p>
+
     </button>
 
-   <button class="menu-item" onclick="window.location.href='anniversaires.html'">
+    <!-- ANNIVERSAIRES -->
+
+    <button class="menu-item"
+            onclick="window.location.href='anniversaires.html'">
+
       <i data-lucide="cake"></i>
+
       <h3>Anniversaires</h3>
-      <p>Célébrons ensemble les moments précieux.</p>
+
+      <p>
+        Célébrons ensemble les moments précieux.
+      </p>
+
     </button>
 
-    <button class="menu-item" onclick="comingSoon('Documents')">
+    <!-- DOCUMENTS -->
+
+    <button class="menu-item"
+            onclick="window.location.href='documents.html'">
+
       <i data-lucide="folder-open"></i>
+
       <h3>Documents</h3>
-      <p>Accédez aux documents de notre équipe.</p>
+
+      <p>
+        Accédez aux documents de notre équipe.
+      </p>
+
     </button>
 
-    <button class="menu-item" onclick="comingSoon('Galerie')">
+    <!-- GALERIE -->
+
+    <button class="menu-item"
+            onclick="window.location.href='galerie.html'">
+
       <i data-lucide="images"></i>
+
       <h3>Galerie</h3>
-      <p>Revivez nos plus beaux souvenirs.</p>
+
+      <p>
+        Revivez nos plus beaux souvenirs.
+      </p>
+
     </button>
 
-    <button class="menu-item" onclick="comingSoon('Mon profil')">
+    <!-- MON PROFIL -->
+
+    <button class="menu-item"
+            onclick="window.location.href='profil.html'">
+
       <i data-lucide="user-round"></i>
+
       <h3>Mon profil</h3>
-      <p>Gérez vos informations personnelles.</p>
+
+      <p>
+        Gérez vos informations personnelles.
+      </p>
+
     </button>
 
-    <button class="menu-item" onclick="comingSoon('Espace prière')">
+    <!-- ESPACE PRIERE -->
+
+    <button class="menu-item"
+            onclick="window.location.href='priere.html'">
+
       <i data-lucide="heart-handshake"></i>
+
       <h3>Espace prière</h3>
-      <p>Prions les uns pour les autres.</p>
+
+      <p>
+        Prions les uns pour les autres.
+      </p>
+
     </button>
 
   </div>
 
+  <!-- ADMIN ACCESS -->
+
   <div class="admin-area" id="adminArea" hidden>
-    <button class="admin-button" onclick="window.location.href='admin.html'">
+
+    <button class="admin-button"
+            onclick="window.location.href='admin.html'">
+
       Espace Administration
+
     </button>
+
   </div>
 
 </section>
 
+<!-- FOOTER -->
+
 <footer>
+
   <img src="logo.png" alt="GCOG">
+
   <h3>Worship Team of GCOG</h3>
-  <p>Unis dans la foi, élevés par la louange.</p>
-  <p>© <span id="year"></span> Worship Team of GCOG</p>
+
+  <p>
+    Unis dans la foi, élevés par la louange.
+  </p>
+
+  <p>
+    © <span id="year"></span>
+    Worship Team of GCOG
+  </p>
+
 </footer>
 
 </div>
 
+<!-- NOTICE DIALOG -->
+
 <dialog id="notice">
+
   <h2 id="noticeTitle"></h2>
-  <p>Cette section sera bientôt disponible.</p>
+
+  <p>
+    Cette section sera bientôt disponible.
+  </p>
+
   <button onclick="document.getElementById('notice').close()">
+
     Fermer
+
   </button>
+
 </dialog>
 
 <script>
+
+/* SUPABASE CONNECTION */
 
 const SUPABASE_URL =
   'https://abijugtncrypyuqueoxw.supabase.co';
@@ -800,67 +983,85 @@ const db = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+/* DAILY INSPIRATION */
+
 const verses = [
+
   {
     text: "Que tout ce qui respire loue l'Éternel !",
     ref: "Psaume 150:6"
   },
+
   {
     text: "Servez l'Éternel avec joie, venez avec allégresse en sa présence !",
     ref: "Psaume 100:2"
   },
+
   {
     text: "Je puis tout par celui qui me fortifie.",
     ref: "Philippiens 4:13"
   },
+
   {
     text: "Chantez à l'Éternel un cantique nouveau !",
     ref: "Psaume 96:1"
   },
+
   {
     text: "Que tout ce que vous faites se fasse avec charité !",
     ref: "1 Corinthiens 16:14"
   },
+
   {
     text: "L'Éternel est mon berger : je ne manquerai de rien.",
     ref: "Psaume 23:1"
   },
+
   {
     text: "Réjouissez-vous toujours dans le Seigneur.",
     ref: "Philippiens 4:4"
   },
+
   {
     text: "Car rien n'est impossible à Dieu.",
     ref: "Luc 1:37"
   },
+
   {
     text: "Je bénirai l'Éternel en tout temps ; sa louange sera toujours dans ma bouche.",
     ref: "Psaume 34:2"
   },
+
   {
     text: "Recommande ton sort à l'Éternel, mets en lui ta confiance, et il agira.",
     ref: "Psaume 37:5"
   },
+
   {
     text: "Que la paix de Christ règne dans vos cœurs.",
     ref: "Colossiens 3:15"
   },
+
   {
     text: "L'Éternel est ma force et mon bouclier.",
     ref: "Psaume 28:7"
   },
+
   {
     text: "Voici, oh ! qu'il est agréable, qu'il est doux pour des frères de demeurer ensemble !",
     ref: "Psaume 133:1"
   },
+
   {
     text: "Persévérez dans la prière, veillez-y avec actions de grâces.",
     ref: "Colossiens 4:2"
   },
+
   {
     text: "Ta parole est une lampe à mes pieds, et une lumière sur mon sentier.",
     ref: "Psaume 119:105"
   }
+
 ];
 
 function loadInspiration() {
@@ -868,11 +1069,17 @@ function loadInspiration() {
   const now = new Date();
 
   const day = Math.floor(
+
     Date.UTC(
+
       now.getFullYear(),
+
       now.getMonth(),
+
       now.getDate()
+
     ) / 86400000
+
   );
 
   const verse = verses[day % verses.length];
@@ -884,89 +1091,134 @@ function loadInspiration() {
     verse.ref;
 
   document.getElementById('todayDate').textContent =
+
     now.toLocaleDateString('fr-FR', {
+
       weekday: 'long',
+
       day: 'numeric',
+
       month: 'long',
+
       year: 'numeric'
+
     });
 
   document.getElementById('year').textContent =
     now.getFullYear();
+
 }
+
+/* AUTOMATIC PHOTO SLIDESHOW */
 
 function startPhotos() {
 
-    const photos = document.querySelectorAll('.photo');
+  const photos = document.querySelectorAll('.photo');
 
-    if (photos.length < 2) return;
+  if (photos.length < 2) return;
 
-    let current = 0;
+  let current = 0;
 
-    photos.forEach((photo, index) => {
-        photo.classList.toggle('active', index === 0);
-    });
+  photos.forEach((photo, index) => {
 
-    setInterval(() => {
+    photo.classList.toggle('active', index === 0);
 
-        photos[current].classList.remove('active');
+  });
 
-        current = (current + 1) % photos.length;
+  setInterval(() => {
 
-        photos[current].classList.add('active');
+    photos[current].classList.remove('active');
 
-    }, 7000);
+    current = (current + 1) % photos.length;
+
+    photos[current].classList.add('active');
+
+  }, 7000);
+
 }
+
+/* NOTICE */
 
 function comingSoon(title) {
 
-  document.getElementById('noticeTitle').textContent = title;
+  document.getElementById('noticeTitle').textContent =
+    title;
 
   document.getElementById('notice').showModal();
+
 }
+
+/* LOGOUT */
 
 async function redirectToLogin() {
 
   await db.auth.signOut();
 
   window.location.replace('connexion.html');
+
 }
+
+/* MEMBER AUTHENTICATION */
 
 async function initializeMember() {
 
   try {
 
-    const { data: { user }, error: userError } =
-      await db.auth.getUser();
+    const {
+      data: { user },
+      error: userError
+    } = await db.auth.getUser();
 
     if (userError || !user) {
+
       await redirectToLogin();
+
       return;
+
     }
 
     const { data: profile, error } = await db
+
       .from('profiles')
+
       .select('first_name, nickname, role, status')
+
       .eq('id', user.id)
+
       .single();
 
-    if (error || !profile || profile.status !== 'approved') {
+    if (
+      error ||
+      !profile ||
+      profile.status !== 'approved'
+    ) {
+
       await redirectToLogin();
+
       return;
+
     }
 
     document.getElementById('memberName').textContent =
-      profile.nickname || profile.first_name || 'Membre';
+
+      profile.nickname ||
+      profile.first_name ||
+      'Membre';
 
     if (profile.role === 'admin') {
-      document.getElementById('adminArea').hidden = false;
+
+      document.getElementById('adminArea').hidden =
+        false;
+
     }
 
     loadInspiration();
 
-    document.getElementById('loading').hidden = true;
+    document.getElementById('loading').hidden =
+      true;
 
-    document.getElementById('memberPage').hidden = false;
+    document.getElementById('memberPage').hidden =
+      false;
 
     startPhotos();
 
@@ -979,12 +1231,15 @@ async function initializeMember() {
     console.error(error);
 
     document.getElementById('loading').textContent =
+
       'Impossible de charger votre espace. Veuillez réessayer.';
 
   }
+
 }
 
 document.getElementById('logoutButton')
+
   .addEventListener('click', redirectToLogin);
 
 initializeMember();
