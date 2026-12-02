@@ -3626,5 +3626,228 @@ if (sundayMemberPage.hidden) {
 })();
 
 </script>
+  <style>
+
+.daily-inspiration-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.daily-inspiration-link:hover {
+    text-decoration: underline;
+}
+
+.daily-inspiration-link svg {
+    width: 15px;
+    height: 15px;
+}
+
+.daily-reflection {
+    color: #c5d5d3;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 15px;
+    max-width: 480px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+</style>
+
+<script>
+
+(() => {
+
+    let inspirationLoading = false;
+
+    const originalLoadInspiration = loadInspiration;
+
+    function addInspirationLink() {
+
+        if (document.getElementById('dailyInspirationLink')) {
+            return;
+        }
+
+        const reference = document.getElementById(
+            'verseReference'
+        );
+
+        const reflection = document.createElement('p');
+
+        reflection.id = 'dailyReflection';
+
+        reflection.className = 'daily-reflection';
+
+        reflection.hidden = true;
+
+        reference.after(reflection);
+
+        const link = document.createElement('a');
+
+        link.id = 'dailyInspirationLink';
+
+        link.className = 'daily-inspiration-link';
+
+        link.href = 'inspiration.html';
+
+        link.innerHTML = `
+            <i data-lucide="book-open"></i>
+            Découvrir les inspirations →
+        `;
+
+        reflection.after(link);
+
+        if (window.lucide) lucide.createIcons();
+
+    }
+
+    async function loadPublishedInspiration() {
+
+        if (inspirationLoading) return;
+
+        inspirationLoading = true;
+
+        addInspirationLink();
+
+        const reflection = document.getElementById(
+            'dailyReflection'
+        );
+
+        try {
+
+            const { data, error } = await db
+
+                .from('daily_inspirations')
+
+                .select(`
+                    title,
+                    content,
+                    reference,
+                    reflection,
+                    category
+                `)
+
+                .eq('inspiration_date', sundayToday())
+
+                .eq('published', true)
+
+                .maybeSingle();
+
+            if (error) throw error;
+
+            if (data) {
+
+                document.getElementById(
+                    'dailyVerse'
+                ).textContent = data.content;
+
+                document.getElementById(
+                    'verseReference'
+                ).textContent =
+                    data.reference ||
+                    data.title ||
+                    data.category;
+
+                reflection.textContent =
+                    data.reflection || '';
+
+                reflection.hidden =
+                    !data.reflection;
+
+            } else {
+
+                originalLoadInspiration();
+
+                reflection.textContent = '';
+
+                reflection.hidden = true;
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                'Daily inspiration error:',
+                error
+            );
+
+            originalLoadInspiration();
+
+            reflection.textContent = '';
+
+            reflection.hidden = true;
+
+        } finally {
+
+            inspirationLoading = false;
+
+        }
+
+    }
+
+    loadInspiration = function() {
+
+        originalLoadInspiration();
+
+        loadPublishedInspiration();
+
+    };
+
+    function startInspirationIntegration() {
+
+        addInspirationLink();
+
+        loadPublishedInspiration();
+
+        setInterval(loadPublishedInspiration, 60000);
+
+        window.addEventListener(
+            'focus',
+            loadPublishedInspiration
+        );
+
+    }
+
+    const page = document.getElementById(
+        'memberPage'
+    );
+
+    if (page.hidden) {
+
+        const observer = new MutationObserver(() => {
+
+            if (!page.hidden) {
+
+                observer.disconnect();
+
+                startInspirationIntegration();
+
+            }
+
+        });
+
+        observer.observe(page, {
+
+            attributes: true,
+
+            attributeFilter: ['hidden']
+
+        });
+
+    } else {
+
+        startInspirationIntegration();
+
+    }
+
+})();
+
+</script>
 </body>
 </html>
