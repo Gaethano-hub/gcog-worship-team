@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Administration | Worship Team of GCOG</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,6 +54,8 @@ a {
   color: inherit;
 }
 
+/* HEADER */
+
 header {
   background: var(--ivory);
   color: var(--teal);
@@ -100,6 +102,8 @@ header {
   width: 17px;
 }
 
+/* MAIN */
+
 main {
   min-height: 85vh;
   padding: 60px 6% 100px;
@@ -139,6 +143,8 @@ h1 {
   font-size: 13px;
   line-height: 1.8;
 }
+
+/* STATISTICS */
 
 .stats {
   display: grid;
@@ -186,6 +192,8 @@ h1 {
   color: #c5d5d3;
   font-size: 11px;
 }
+
+/* MEMBER MANAGEMENT */
 
 .section-title {
   font-family: 'Cormorant Garamond', serif;
@@ -340,6 +348,8 @@ td {
   font-size: 10px;
 }
 
+/* ADMINISTRATION MODULES */
+
 .modules {
   display: grid;
   grid-template-columns: repeat(3,1fr);
@@ -356,6 +366,7 @@ td {
 .module:hover {
   transform: translateY(-4px);
   border-color: var(--gold);
+
   background: linear-gradient(
     135deg,
     rgba(255,255,255,.22),
@@ -382,6 +393,8 @@ td {
   color: #bfd1ce;
 }
 
+/* MESSAGES */
+
 .message {
   padding: 15px;
   margin-bottom: 20px;
@@ -407,6 +420,8 @@ td {
   font-size: 12px;
 }
 
+/* LOADING */
+
 .loading {
   min-height: 100vh;
   display: flex;
@@ -429,47 +444,12 @@ td {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-dialog {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%,-50%);
-  width: min(90%,420px);
-  background: var(--ivory);
-  color: var(--teal);
-  border: 1px solid var(--gold);
-  border-radius: 12px;
-  padding: 30px;
-  text-align: center;
-}
-
-dialog::backdrop {
-  background: #0009;
-  backdrop-filter: blur(6px);
-}
-
-dialog h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 32px;
-  margin-bottom: 15px;
-}
-
-dialog p {
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-dialog button {
-  background: var(--teal);
-  color: white;
-  border: none;
-  border-radius: 5px;
-  padding: 12px 25px;
-  margin-top: 20px;
-}
+/* FOOTER */
 
 footer {
   background: var(--ivory);
@@ -492,6 +472,8 @@ footer p {
   font-size: 10px;
   line-height: 1.8;
 }
+
+/* MOBILE */
 
 @media(max-width:800px) {
 
@@ -542,9 +524,11 @@ footer p {
   .member-panel {
     padding: 15px;
   }
+
 }
 
 @media(prefers-reduced-motion:reduce) {
+
   .module {
     transition: none;
   }
@@ -552,6 +536,7 @@ footer p {
   .spinner {
     animation: none;
   }
+
 }
 
 </style>
@@ -559,26 +544,42 @@ footer p {
 
 <body>
 
+<!-- LOADING SCREEN -->
+
 <div class="loading" id="loading">
+
   <div class="spinner"></div>
+
   <span>VÉRIFICATION DES AUTORISATIONS</span>
+
 </div>
+
+<!-- ADMINISTRATION PAGE -->
 
 <div id="adminPage" hidden>
 
 <header>
 
   <div class="brand">
+
     <img src="logo.png" alt="GCOG">
+
     <div>
+
       <h2>Worship Team of GCOG</h2>
+
       <span>Administration</span>
+
     </div>
+
   </div>
 
   <a href="membre.html" class="back">
+
     <i data-lucide="arrow-left"></i>
+
     Espace Membre
+
   </a>
 
 </header>
@@ -586,51 +587,84 @@ footer p {
 <main>
 
   <div class="intro">
-    <div class="eyebrow">✦ Gestion du ministère</div>
+
+    <div class="eyebrow">
+      ✦ Gestion du ministère
+    </div>
 
     <h1>Espace Administration</h1>
 
     <p>
+
       Bienvenue, <span id="adminName"></span>.
       Gérez votre communauté et accompagnez
       le développement de notre ministère.
+
     </p>
+
   </div>
+
+  <!-- STATISTICS -->
 
   <div class="stats">
 
     <div class="stat glass">
+
       <i data-lucide="users"></i>
+
       <h2 id="totalCount">—</h2>
+
       <p>Total des comptes</p>
+
     </div>
 
     <div class="stat glass">
+
       <i data-lucide="clock"></i>
+
       <h2 id="pendingCount">—</h2>
+
       <p>En attente</p>
+
     </div>
 
     <div class="stat glass">
+
       <i data-lucide="user-check"></i>
+
       <h2 id="approvedCount">—</h2>
+
       <p>Comptes approuvés</p>
+
     </div>
 
     <div class="stat glass">
+
       <i data-lucide="user-x"></i>
+
       <h2 id="rejectedCount">—</h2>
+
       <p>Comptes refusés</p>
+
     </div>
 
   </div>
 
+  <!-- MEMBER MANAGEMENT -->
+
   <div class="eyebrow">Communauté</div>
-  <h2 class="section-title">Gestion des membres</h2>
+
+  <h2 class="section-title">
+    Gestion des membres
+  </h2>
 
   <div class="member-panel glass">
 
-    <div class="message" id="message" role="status" hidden></div>
+    <div class="message"
+         id="message"
+         role="status"
+         hidden>
+    </div>
 
     <div class="toolbar">
 
@@ -641,16 +675,33 @@ footer p {
         placeholder="Rechercher un membre..."
         aria-label="Rechercher un membre">
 
-      <select id="statusFilter" aria-label="Filtrer par statut">
-        <option value="all">Tous les comptes</option>
-        <option value="pending">En attente</option>
-        <option value="approved">Approuvés</option>
-        <option value="rejected">Refusés</option>
+      <select id="statusFilter"
+              aria-label="Filtrer par statut">
+
+        <option value="all">
+          Tous les comptes
+        </option>
+
+        <option value="pending">
+          En attente
+        </option>
+
+        <option value="approved">
+          Approuvés
+        </option>
+
+        <option value="rejected">
+          Refusés
+        </option>
+
       </select>
 
       <button class="refresh" id="refreshButton">
+
         <i data-lucide="refresh-cw"></i>
+
         Actualiser
+
       </button>
 
     </div>
@@ -660,12 +711,19 @@ footer p {
       <table>
 
         <thead>
+
           <tr>
+
             <th>Membre</th>
+
             <th>Inscription</th>
+
             <th>Statut</th>
+
             <th>Actions</th>
+
           </tr>
+
         </thead>
 
         <tbody id="memberList"></tbody>
@@ -675,74 +733,155 @@ footer p {
     </div>
 
     <div class="empty" id="emptyState" hidden>
+
       Aucun membre trouvé.
+
     </div>
 
   </div>
 
+  <!-- MINISTRY MANAGEMENT -->
+
   <div class="eyebrow">Organisation</div>
-  <h2 class="section-title">Gestion du ministère</h2>
+
+  <h2 class="section-title">
+    Gestion du ministère
+  </h2>
 
   <div class="modules">
 
-    <button class="menu-item" onclick="window.location.href='calendrier.html'">
+    <!-- CALENDRIER -->
+
+    <button class="module glass"
+            onclick="window.location.href='calendrier.html?from=admin'">
+
       <i data-lucide="calendar-days"></i>
+
       <h3>Calendrier</h3>
-      <p>Organisez les répétitions, services et événements.</p>
+
+      <p>
+        Organisez les répétitions, services et événements.
+      </p>
+
     </button>
 
-    onclick="window.location.href='annonces.html?from=admin'"
+    <!-- ANNONCES -->
+
+    <button class="module glass"
+            onclick="window.location.href='annonces.html?from=admin'">
+
       <i data-lucide="megaphone"></i>
+
       <h3>Annonces</h3>
-      <p>Publiez les nouvelles importantes du ministère.</p>
+
+      <p>
+        Publiez les nouvelles importantes du ministère.
+      </p>
+
     </button>
 
-   onclick="window.location.href='chants.html?from=admin'"
+    <!-- CHANTS ET LOUANGES -->
+
+    <button class="module glass"
+            onclick="window.location.href='chants.html?from=admin'">
+
       <i data-lucide="music"></i>
-      <h3>Chants & Louanges</h3>
-      <p>Gérez les chants, paroles et ressources musicales.</p>
+
+      <h3>Chants &amp; Louanges</h3>
+
+      <p>
+        Gérez les chants, paroles et ressources musicales.
+      </p>
+
     </button>
 
-    <button class="module glass" onclick="comingSoon('Documents')">
+    <!-- DOCUMENTS -->
+
+    <button class="module glass"
+            onclick="window.location.href='documents.html?from=admin'">
+
       <i data-lucide="folder-open"></i>
+
       <h3>Documents</h3>
-      <p>Ajoutez et partagez les documents de l'équipe.</p>
+
+      <p>
+        Ajoutez et partagez les documents de l'équipe.
+      </p>
+
     </button>
 
-    <button class="module glass" onclick="comingSoon('Galerie')">
+    <!-- GALERIE -->
+
+    <button class="module glass"
+            onclick="window.location.href='galerie.html?from=admin'">
+
       <i data-lucide="images"></i>
+
       <h3>Galerie</h3>
-      <p>Gérez les photos et souvenirs du ministère.</p>
+
+      <p>
+        Gérez les photos et souvenirs du ministère.
+      </p>
+
     </button>
 
-    <button class="module glass" onclick="comingSoon('Inspiration du jour')">
+    <!-- INSPIRATION DU JOUR -->
+
+    <button class="module glass"
+            onclick="window.location.href='inspiration.html?from=admin'">
+
       <i data-lucide="book-open"></i>
+
       <h3>Inspiration du jour</h3>
-      <p>Partagez des versets et messages inspirants.</p>
+
+      <p>
+        Partagez des versets et messages inspirants.
+      </p>
+
+    </button>
+
+    <!-- ESPACE PRIERE -->
+
+    <button class="module glass"
+            onclick="window.location.href='priere.html?from=admin'">
+
+      <i data-lucide="heart-handshake"></i>
+
+      <h3>Espace prière</h3>
+
+      <p>
+        Accompagnez les membres et gérez les demandes de prière.
+      </p>
+
     </button>
 
   </div>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
+
   <img src="logo.png" alt="GCOG">
+
   <h3>Worship Team of GCOG</h3>
-  <p>Servir avec amour, diriger avec sagesse.</p>
-  <p>© <span id="year"></span> — Administration</p>
+
+  <p>
+    Servir avec amour, diriger avec sagesse.
+  </p>
+
+  <p>
+    © <span id="year"></span> — Administration
+  </p>
+
 </footer>
 
 </div>
 
-<dialog id="notice">
-  <h2 id="noticeTitle"></h2>
-  <p>Cette section sera bientôt disponible.</p>
-  <button onclick="document.getElementById('notice').close()">
-    Fermer
-  </button>
-</dialog>
-
 <script>
+
+/* SUPABASE CONNECTION */
 
 const SUPABASE_URL =
   'https://abijugtncrypyuqueoxw.supabase.co';
@@ -756,33 +895,42 @@ const db = window.supabase.createClient(
 );
 
 let members = [];
+
 let loadingMembers = false;
 
+let updatingMember = false;
+
 const statusLabels = {
+
   pending: 'En attente',
+
   approved: 'Approuvé',
+
   rejected: 'Refusé'
+
 };
+
+/* MESSAGES */
 
 function showMessage(text, type = 'success') {
 
   const message = document.getElementById('message');
 
   message.textContent = text;
+
   message.className = 'message ' + type;
+
   message.hidden = false;
+
 }
 
 function clearMessage() {
+
   document.getElementById('message').hidden = true;
+
 }
 
-function comingSoon(title) {
-
-  document.getElementById('noticeTitle').textContent = title;
-
-  document.getElementById('notice').showModal();
-}
+/* STATISTICS */
 
 function updateStats() {
 
@@ -797,55 +945,82 @@ function updateStats() {
 
   document.getElementById('rejectedCount').textContent =
     members.filter(m => m.status === 'rejected').length;
+
 }
+
+/* DATE FORMAT */
 
 function formatDate(value) {
 
   if (!value) return '—';
 
   return new Date(value).toLocaleDateString('fr-FR', {
+
     day: 'numeric',
+
     month: 'short',
+
     year: 'numeric'
+
   });
+
 }
+
+/* ACTION BUTTONS */
 
 function createAction(label, className, member, status) {
 
   const button = document.createElement('button');
 
   button.textContent = label;
+
   button.className = 'action ' + className;
 
+  button.disabled = updatingMember;
+
   button.addEventListener('click', () => {
+
     changeStatus(member, status);
+
   });
 
   return button;
+
 }
+
+/* DISPLAY MEMBERS */
 
 function renderMembers() {
 
   const search = document.getElementById('search')
     .value.trim().toLowerCase();
 
-  const filter = document.getElementById('statusFilter').value;
+  const filter =
+    document.getElementById('statusFilter').value;
 
-  const list = document.getElementById('memberList');
+  const list =
+    document.getElementById('memberList');
 
   list.replaceChildren();
 
   const filtered = members.filter(member => {
 
     const text = [
+
       member.first_name,
+
       member.last_name,
+
       member.nickname,
+
       member.email
+
     ].filter(Boolean).join(' ').toLowerCase();
 
     return text.includes(search) &&
+
       (filter === 'all' || member.status === filter);
+
   });
 
   document.getElementById('emptyState').hidden =
@@ -858,17 +1033,22 @@ function renderMembers() {
     const identity = document.createElement('td');
 
     const name = document.createElement('div');
+
     name.className = 'member-name';
+
     name.textContent =
       member.first_name + ' ' + member.last_name;
 
     const email = document.createElement('div');
+
     email.className = 'member-email';
+
     email.textContent = member.email;
 
     identity.append(name, email);
 
     const date = document.createElement('td');
+
     date.textContent = formatDate(member.created_at);
 
     const statusCell = document.createElement('td');
@@ -876,9 +1056,11 @@ function renderMembers() {
     const badge = document.createElement('span');
 
     badge.className = 'status ' +
+
       (statusLabels[member.status] ? member.status : '');
 
     badge.textContent =
+
       statusLabels[member.status] || 'Inconnu';
 
     statusCell.appendChild(badge);
@@ -886,12 +1068,15 @@ function renderMembers() {
     const actionCell = document.createElement('td');
 
     const actions = document.createElement('div');
+
     actions.className = 'actions';
 
     if (member.role === 'admin') {
 
       const admin = document.createElement('span');
+
       admin.className = 'admin-label';
+
       admin.textContent = 'Administrateur';
 
       actions.appendChild(admin);
@@ -901,40 +1086,66 @@ function renderMembers() {
       if (member.status !== 'approved') {
 
         actions.appendChild(
+
           createAction(
+
             'Approuver',
+
             'approve',
+
             member,
+
             'approved'
+
           )
+
         );
+
       }
 
       if (member.status !== 'rejected') {
 
         actions.appendChild(
+
           createAction(
+
             'Refuser',
+
             'reject',
+
             member,
+
             'rejected'
+
           )
+
         );
+
       }
+
     }
 
     actionCell.appendChild(actions);
 
     row.append(
+
       identity,
+
       date,
+
       statusCell,
+
       actionCell
+
     );
 
     list.appendChild(row);
+
   });
+
 }
+
+/* LOAD MEMBERS */
 
 async function loadMembers() {
 
@@ -942,11 +1153,13 @@ async function loadMembers() {
 
   loadingMembers = true;
 
-  document.getElementById('refreshButton').disabled = true;
+  document.getElementById('refreshButton').disabled =
+    true;
 
   try {
 
     const allMembers = [];
+
     const pageSize = 500;
 
     let offset = 0;
@@ -954,12 +1167,17 @@ async function loadMembers() {
     while (true) {
 
       const { data, error } = await db
+
         .from('profiles')
+
         .select(
           'id, first_name, last_name, nickname, email, role, status, created_at'
         )
+
         .order('created_at', { ascending: false })
+
         .order('id', { ascending: true })
+
         .range(offset, offset + pageSize - 1);
 
       if (error) throw error;
@@ -969,11 +1187,13 @@ async function loadMembers() {
       if (data.length < pageSize) break;
 
       offset += pageSize;
+
     }
 
     members = allMembers;
 
     updateStats();
+
     renderMembers();
 
     return true;
@@ -983,8 +1203,11 @@ async function loadMembers() {
     console.error(error);
 
     showMessage(
+
       'Impossible de charger les membres.',
+
       'error'
+
     );
 
     return false;
@@ -993,45 +1216,67 @@ async function loadMembers() {
 
     loadingMembers = false;
 
-    document.getElementById('refreshButton').disabled = false;
+    document.getElementById('refreshButton').disabled =
+      updatingMember;
+
   }
+
 }
+
+/* APPROVE OR REJECT MEMBERS */
 
 async function changeStatus(member, newStatus) {
 
-  if (loadingMembers) return;
+  if (loadingMembers || updatingMember) return;
 
-  const name = member.first_name + ' ' + member.last_name;
+  const name =
+    member.first_name + ' ' + member.last_name;
 
   const question = newStatus === 'approved'
+
     ? 'Approuver le compte de ' + name + ' ?'
+
     : 'Refuser l’accès au compte de ' + name + ' ?';
 
   if (!window.confirm(question)) return;
 
+  updatingMember = true;
+
   clearMessage();
 
-  const buttons = document.querySelectorAll('.action');
+  document.getElementById('refreshButton').disabled =
+    true;
 
-  buttons.forEach(button => button.disabled = true);
+  document.querySelectorAll('.action')
+
+    .forEach(button => button.disabled = true);
 
   try {
 
     const { data, error } = await db
+
       .from('profiles')
+
       .update({ status: newStatus })
+
       .eq('id', member.id)
+
       .eq('role', 'member')
+
       .select('id, status')
+
       .single();
 
     if (error || !data) {
+
       throw error || new Error('Update failed');
+
     }
 
     member.status = data.status;
 
     updateStats();
+
     renderMembers();
 
     const refreshed = await loadMembers();
@@ -1039,10 +1284,25 @@ async function changeStatus(member, newStatus) {
     if (refreshed) {
 
       showMessage(
+
         newStatus === 'approved'
+
           ? 'Le compte de ' + name + ' a été approuvé.'
+
           : 'Le compte de ' + name + ' a été refusé.'
+
       );
+
+    } else {
+
+      showMessage(
+
+        'Le statut a été modifié. Actualisez la page pour vérifier les informations.',
+
+        'error'
+
+      );
+
     }
 
   } catch (error) {
@@ -1050,71 +1310,116 @@ async function changeStatus(member, newStatus) {
     console.error(error);
 
     showMessage(
+
       'Impossible de modifier ce compte. Vérifiez vos autorisations.',
+
       'error'
+
     );
 
   } finally {
 
+    updatingMember = false;
+
     document.querySelectorAll('.action')
+
       .forEach(button => button.disabled = false);
+
+    document.getElementById('refreshButton').disabled =
+      loadingMembers;
+
   }
+
 }
+
+/* ADMIN AUTHENTICATION */
 
 async function initializeAdmin() {
 
   try {
 
-    const { data: { user }, error: userError } =
-      await db.auth.getUser();
+    const {
+
+      data: { user },
+
+      error: userError
+
+    } = await db.auth.getUser();
 
     if (userError || !user) {
 
       window.location.replace('connexion.html');
 
       return;
+
     }
 
     const { data: profile, error } = await db
+
       .from('profiles')
+
       .select('first_name, nickname, role, status')
+
       .eq('id', user.id)
+
       .single();
 
     if (
+
       error ||
+
       !profile ||
+
       profile.role !== 'admin' ||
+
       profile.status !== 'approved'
+
     ) {
 
       window.location.replace('membre.html');
 
       return;
+
     }
 
-    const { data: allowed, error: permissionError } =
-      await db.rpc('is_admin');
+    const {
+
+      data: allowed,
+
+      error: permissionError
+
+    } = await db.rpc('is_admin');
 
     if (permissionError || allowed !== true) {
 
       window.location.replace('membre.html');
 
       return;
+
     }
 
     document.getElementById('adminName').textContent =
-      profile.nickname || profile.first_name || 'Administrateur';
+
+      profile.nickname ||
+
+      profile.first_name ||
+
+      'Administrateur';
 
     document.getElementById('year').textContent =
+
       new Date().getFullYear();
 
-    document.getElementById('loading').hidden = true;
+    document.getElementById('loading').hidden =
+      true;
 
-    document.getElementById('adminPage').hidden = false;
+    document.getElementById('adminPage').hidden =
+      false;
 
     if (window.lucide) {
+
       lucide.createIcons();
+
     }
 
     await loadMembers();
@@ -1124,20 +1429,33 @@ async function initializeAdmin() {
     console.error(error);
 
     document.getElementById('loading').textContent =
+
       'Impossible de charger votre espace administration.';
+
   }
+
 }
 
+/* EVENT LISTENERS */
+
 document.getElementById('search')
+
   .addEventListener('input', renderMembers);
 
 document.getElementById('statusFilter')
+
   .addEventListener('change', renderMembers);
 
 document.getElementById('refreshButton')
+
   .addEventListener('click', () => {
+
+    if (updatingMember) return;
+
     clearMessage();
+
     loadMembers();
+
   });
 
 initializeAdmin();
