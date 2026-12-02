@@ -3889,5 +3889,48 @@ if (sundayMemberPage.hidden) {
 })();
 
 </script>
+  <script>
+
+(() => {
+
+    const menu = document.querySelector('.menu');
+
+    if(!menu || document.getElementById('growthCard')) return;
+
+    const existing = menu.querySelector('button');
+
+    const card = document.createElement('button');
+
+    card.id = 'growthCard';
+
+    card.className = existing
+        ? existing.className
+        : 'menu-item glass';
+
+    card.type = 'button';
+
+    card.innerHTML = `
+        <i data-lucide="graduation-cap"></i>
+
+        <h3>Foi & Croissance</h3>
+
+        <p>
+            Bible, Worship Academy et rétrospective annuelle.
+        </p>
+    `;
+
+    card.addEventListener('click',() => {
+
+        location.href = 'croissance.html';
+
+    });
+
+    menu.append(card);
+
+    if(window.lucide) lucide.createIcons();
+
+})();
+
+</script>
 </body>
 </html>
