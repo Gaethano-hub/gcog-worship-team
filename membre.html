@@ -1245,6 +1245,1081 @@ document.getElementById('logoutButton')
 initializeMember();
 
 </script>
+<style>
 
+/* =====================================
+   SUNDAY DRESS CODE PREVIEW
+===================================== */
+
+.sunday-preview {
+
+    display: block;
+    position: relative;
+    max-width: 460px;
+    margin-top: 28px;
+    padding: 20px;
+    color: var(--ivory);
+    text-decoration: none;
+
+    border: 1px solid rgba(212,180,119,.45);
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.15),
+        rgba(255,255,255,.035),
+        rgba(212,180,119,.07)
+    );
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.25),
+        0 10px 30px rgba(0,0,0,.15);
+
+    transition: all .35s ease;
+
+}
+
+.sunday-preview:hover {
+
+    border-color: var(--gold);
+    transform: translateY(-3px);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.35),
+        0 10px 35px rgba(0,0,0,.25);
+
+}
+
+.sunday-preview-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+}
+
+.sunday-preview-label {
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+}
+
+.sunday-preview-label svg {
+
+    width: 16px;
+    height: 16px;
+
+}
+
+.sunday-preview-arrow {
+
+    width: 18px;
+    height: 18px;
+    color: var(--gold);
+
+}
+
+.sunday-preview h3 {
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 600;
+    margin: 12px 0 5px;
+
+}
+
+.sunday-preview-date {
+
+    color: #c3d0cd;
+    font-size: 11px;
+    text-transform: capitalize;
+    line-height: 1.6;
+
+}
+
+.sunday-colors {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0;
+
+}
+
+.sunday-color {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-width: 60px;
+    max-width: 95px;
+    text-align: center;
+
+}
+
+.sunday-swatch {
+
+    position: relative;
+    width: 49px;
+    height: 49px;
+    border-radius: 50%;
+    overflow: hidden;
+
+    border: 2px solid rgba(255,255,255,.55);
+
+    box-shadow:
+        inset 0 2px 5px rgba(255,255,255,.3),
+        0 5px 15px rgba(0,0,0,.25);
+
+}
+
+.sunday-swatch::after {
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #ffffff08 0 1px,
+            #00000008 1px 2px
+        ),
+        linear-gradient(
+            135deg,
+            #ffffff35,
+            transparent 45%,
+            #00000018
+        );
+
+}
+
+.sunday-swatch img {
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+}
+
+.sunday-color-name {
+
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+
+}
+
+.sunday-color-english {
+
+    font-size: 9px;
+    color: #b9ccca;
+    line-height: 1.4;
+
+}
+
+.sunday-preview-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 14px;
+    border-top: 1px solid #ffffff20;
+
+}
+
+.sunday-preview-time {
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #d8e4df;
+    font-size: 10px;
+
+}
+
+.sunday-preview-time svg {
+
+    width: 14px;
+    height: 14px;
+    color: var(--gold);
+
+}
+
+.sunday-preview-link {
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+
+}
+
+.sunday-empty {
+
+    color: #b9ccca;
+    font-size: 11px;
+    line-height: 1.8;
+    margin: 15px 0;
+
+}
+
+@media(max-width:800px) {
+
+    .sunday-preview {
+
+        max-width: 100%;
+        padding: 16px;
+        margin-top: 22px;
+
+    }
+
+    .sunday-preview h3 {
+
+        font-size: 24px;
+
+    }
+
+    .sunday-colors {
+
+        gap: 12px;
+
+    }
+
+    .sunday-swatch {
+
+        width: 43px;
+        height: 43px;
+
+    }
+
+    .sunday-color {
+
+        min-width: 50px;
+
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .sunday-preview {
+
+        transition: none;
+
+    }
+
+}
+
+</style>
+
+
+<script>
+
+/* =====================================
+   SUNDAY MEMBER DASHBOARD INTEGRATION
+===================================== */
+
+function sundayElement(tag, className, text) {
+
+    const node = document.createElement(tag);
+
+    if (className) {
+
+        node.className = className;
+
+    }
+
+    if (text !== undefined) {
+
+        node.textContent = text;
+
+    }
+
+    return node;
+
+}
+
+
+function sundayIcon(name) {
+
+    const node = document.createElement('i');
+
+    node.setAttribute('data-lucide', name);
+
+    return node;
+
+}
+
+
+/* CURRENT DATE IN EASTERN TIME */
+
+function sundayToday() {
+
+    const parts = new Intl.DateTimeFormat(
+        'en-US',
+        {
+            timeZone: 'America/New_York',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }
+    ).formatToParts(new Date());
+
+    const get = type => parts.find(
+        part => part.type === type
+    ).value;
+
+    return `${get('year')}-${get('month')}-${get('day')}`;
+
+}
+
+
+/* FORMAT SERVICE DATE */
+
+function sundayFormatDate(value) {
+
+    return new Intl.DateTimeFormat(
+        'fr-FR',
+        {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'UTC'
+        }
+    ).format(
+        new Date(value + 'T12:00:00Z')
+    );
+
+}
+
+
+/* FORMAT ARRIVAL TIME */
+
+function sundayFormatTime(value) {
+
+    const parts = String(
+        value || '09:30'
+    ).split(':');
+
+    const hour = Number(parts[0]);
+
+    return `${hour % 12 || 12}:${parts[1] || '00'} ${hour >= 12 ? 'PM' : 'AM'}`;
+
+}
+
+
+/* VALIDATE IMAGE URL */
+
+function sundaySafeImage(value) {
+
+    if (!value) return null;
+
+    try {
+
+        const url = new URL(value);
+
+        if (
+            url.protocol !== 'https:' ||
+            url.username ||
+            url.password
+        ) {
+
+            return null;
+
+        }
+
+        return url.href;
+
+    } catch (_) {
+
+        return null;
+
+    }
+
+}
+
+
+/* CREATE FABRIC AND PATTERN SWATCHES */
+
+function createSundaySwatch(outfit) {
+
+    const wrapper = sundayElement(
+        'div',
+        'sunday-color'
+    );
+
+    const swatch = sundayElement(
+        'div',
+        'sunday-swatch'
+    );
+
+    const frenchName = outfit.name_fr || '';
+
+    const englishName = outfit.name_en || '';
+
+    const pattern = englishName.toLowerCase();
+
+    swatch.title = frenchName + ' / ' + englishName;
+
+    if (outfit.item_type === 'pattern') {
+
+        const imageUrl = sundaySafeImage(
+            outfit.image_url
+        );
+
+        if (imageUrl) {
+
+            const image = document.createElement('img');
+
+            image.src = imageUrl;
+
+            image.alt = frenchName;
+
+            image.loading = 'lazy';
+
+            image.addEventListener('error', () => {
+
+                image.remove();
+
+                swatch.style.background = '#c5a16b';
+
+                swatch.textContent = '✦';
+
+            });
+
+            swatch.append(image);
+
+        } else if (
+
+            pattern.includes('cheetah') ||
+
+            pattern.includes('leopard')
+
+        ) {
+
+            swatch.style.backgroundColor = '#c99b59';
+
+            swatch.style.backgroundImage = `
+
+                radial-gradient(
+                    ellipse at 20% 30%,
+                    #17120d 0 12%,
+                    transparent 15%
+                ),
+
+                radial-gradient(
+                    ellipse at 75% 70%,
+                    #382315 0 15%,
+                    transparent 18%
+                )
+
+            `;
+
+            swatch.style.backgroundSize = '17px 19px';
+
+        } else if (pattern.includes('zebra')) {
+
+            swatch.style.background = `
+
+                repeating-linear-gradient(
+                    115deg,
+                    #111 0 5px,
+                    #f5f3ec 5px 12px
+                )
+
+            `;
+
+        } else if (
+
+            pattern.includes('plaid') ||
+
+            pattern.includes('tartan') ||
+
+            pattern.includes('gingham')
+
+        ) {
+
+            swatch.style.background = `
+
+                repeating-linear-gradient(
+                    90deg,
+                    transparent 0 8px,
+                    #182c2c88 8px 12px
+                ),
+
+                repeating-linear-gradient(
+                    0deg,
+                    #b7a17d 0 8px,
+                    #182c2c 8px 12px
+                )
+
+            `;
+
+        } else if (pattern.includes('stripe')) {
+
+            swatch.style.background = `
+
+                repeating-linear-gradient(
+                    90deg,
+                    #f5f3ec 0 6px,
+                    #163b40 6px 12px
+                )
+
+            `;
+
+        } else if (pattern.includes('polka')) {
+
+            swatch.style.backgroundColor = '#f5f3ec';
+
+            swatch.style.backgroundImage = `
+
+                radial-gradient(
+                    #172b2e 25%,
+                    transparent 28%
+                )
+
+            `;
+
+            swatch.style.backgroundSize = '12px 12px';
+
+        } else if (pattern.includes('floral')) {
+
+            swatch.style.background = '#eadac8';
+
+            swatch.textContent = '✿';
+
+            swatch.style.color = '#8b3859';
+
+            swatch.style.fontSize = '29px';
+
+            swatch.style.display = 'grid';
+
+            swatch.style.placeItems = 'center';
+
+        } else {
+
+            swatch.style.background = `
+
+                linear-gradient(
+                    135deg,
+                    #d4b477,
+                    #103b40,
+                    #f7f3e9
+                )
+
+            `;
+
+        }
+
+    } else {
+
+        const hex = /^#[0-9a-f]{6}$/i.test(
+            outfit.hex_code || ''
+        )
+
+            ? outfit.hex_code
+
+            : '#d4b477';
+
+        swatch.style.backgroundColor = hex;
+
+    }
+
+    wrapper.append(
+
+        swatch,
+
+        sundayElement(
+            'span',
+            'sunday-color-name',
+            frenchName
+        ),
+
+        sundayElement(
+            'span',
+            'sunday-color-english',
+            englishName
+        )
+
+    );
+
+    return wrapper;
+
+}
+
+
+/* CREATE SUNDAY DASHBOARD CARD */
+
+function addSundayMenuCard() {
+
+    const menu = document.querySelector('.menu');
+
+    if (!menu) return;
+
+    if (
+        document.getElementById('sundayMenuCard')
+    ) return;
+
+    const card = sundayElement(
+        'button',
+        'menu-item'
+    );
+
+    card.id = 'sundayMenuCard';
+
+    card.type = 'button';
+
+    card.append(
+
+        sundayIcon('calendar-check'),
+
+        sundayElement(
+            'h3',
+            '',
+            'Organisation du dimanche'
+        ),
+
+        sundayElement(
+            'p',
+            '',
+            'Tenues, inspirations vestimentaires, équipe de backup et préparation du prochain culte.'
+        )
+
+    );
+
+    card.addEventListener('click', () => {
+
+        window.location.href = 'dimanche.html';
+
+    });
+
+    const calendarCard = Array.from(
+        menu.querySelectorAll('.menu-item')
+    ).find(card =>
+
+        card.getAttribute('onclick')?.includes(
+            'calendrier.html'
+        )
+
+    );
+
+    if (calendarCard) {
+
+        calendarCard.after(card);
+
+    } else {
+
+        menu.append(card);
+
+    }
+
+}
+
+
+/* CREATE HERO PREVIEW */
+
+function createSundayPreview() {
+
+    let preview = document.getElementById(
+        'sundayPreview'
+    );
+
+    if (preview) return preview;
+
+    preview = sundayElement(
+        'a',
+        'sunday-preview'
+    );
+
+    preview.id = 'sundayPreview';
+
+    preview.href = 'dimanche.html';
+
+    const date = document.getElementById(
+        'todayDate'
+    );
+
+    date.after(preview);
+
+    return preview;
+
+}
+
+
+/* DISPLAY SUNDAY INFORMATION */
+
+function renderSundayPreview(schedule, outfits, failed = false) {
+
+    const preview = createSundayPreview();
+
+    preview.replaceChildren();
+
+    preview.href = schedule
+
+        ? 'dimanche.html?id=' +
+            encodeURIComponent(schedule.id)
+
+        : 'dimanche.html';
+
+    const header = sundayElement(
+        'div',
+        'sunday-preview-header'
+    );
+
+    const label = sundayElement(
+        'div',
+        'sunday-preview-label'
+    );
+
+    label.append(
+
+        sundayIcon('sparkles'),
+
+        sundayElement(
+            'span',
+            '',
+            'Prochain culte'
+        )
+
+    );
+
+    const arrow = sundayIcon('arrow-up-right');
+
+    arrow.className = 'sunday-preview-arrow';
+
+    header.append(label, arrow);
+
+    preview.append(header);
+
+    if (!schedule) {
+
+        preview.append(
+
+            sundayElement(
+                'h3',
+                '',
+                'Organisation du dimanche'
+            ),
+
+            sundayElement(
+                'p',
+                'sunday-empty',
+                failed
+                    ? 'Les informations du prochain culte sont temporairement indisponibles.'
+                    : 'La prochaine tenue sera affichée dès la publication du programme.'
+            ),
+
+            sundayElement(
+                'span',
+                'sunday-preview-link',
+                'Consulter les cultes →'
+            )
+
+        );
+
+        if (window.lucide) {
+
+            lucide.createIcons();
+
+        }
+
+        return;
+
+    }
+
+    preview.append(
+
+        sundayElement(
+            'h3',
+            '',
+            'Tenue du prochain culte'
+        ),
+
+        sundayElement(
+            'div',
+            'sunday-preview-date',
+            sundayFormatDate(
+                schedule.service_date
+            )
+        )
+
+    );
+
+    if (outfits.length) {
+
+        const palette = sundayElement(
+            'div',
+            'sunday-colors'
+        );
+
+        outfits.forEach(outfit => {
+
+            palette.append(
+                createSundaySwatch(outfit)
+            );
+
+        });
+
+        preview.append(palette);
+
+    } else {
+
+        preview.append(
+
+            sundayElement(
+                'p',
+                'sunday-empty',
+                'Consultez le programme pour les détails de la tenue.'
+            )
+
+        );
+
+    }
+
+    const footer = sundayElement(
+        'div',
+        'sunday-preview-footer'
+    );
+
+    const arrival = sundayElement(
+        'div',
+        'sunday-preview-time'
+    );
+
+    arrival.append(
+
+        sundayIcon('clock'),
+
+        sundayElement(
+            'span',
+            '',
+            'Arrivée : ' +
+                sundayFormatTime(
+                    schedule.arrival_time
+                )
+        )
+
+    );
+
+    footer.append(
+
+        arrival,
+
+        sundayElement(
+            'span',
+            'sunday-preview-link',
+            'Voir les inspirations →'
+        )
+
+    );
+
+    preview.append(footer);
+
+    if (window.lucide) {
+
+        lucide.createIcons();
+
+    }
+
+}
+
+
+/* LOAD NEXT PUBLISHED SUNDAY SERVICE */
+
+async function loadSundayPreview() {
+
+    try {
+
+        const { data: schedule, error } = await db
+
+            .from('sunday_schedules')
+
+            .select(
+                'id, service_date, title_fr, title_en, arrival_time'
+            )
+
+            .eq('published', true)
+
+            .gte('service_date', sundayToday())
+
+            .order('service_date', {
+                ascending: true
+            })
+
+            .limit(1)
+
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!schedule) {
+
+            renderSundayPreview(null, []);
+
+            return;
+
+        }
+
+        const {
+
+            data: outfitRows,
+
+            error: outfitError
+
+        } = await db
+
+            .from('sunday_outfits')
+
+            .select(`
+
+                position,
+
+                outfit:outfit_library(
+
+                    id,
+
+                    name_fr,
+
+                    name_en,
+
+                    item_type,
+
+                    hex_code,
+
+                    image_url
+
+                )
+
+            `)
+
+            .eq('schedule_id', schedule.id)
+
+            .order('position', {
+                ascending: true
+            });
+
+        if (outfitError) throw outfitError;
+
+        const outfits = (outfitRows || [])
+
+            .map(row => row.outfit)
+
+            .filter(Boolean);
+
+        renderSundayPreview(
+            schedule,
+            outfits
+        );
+
+    } catch (error) {
+
+        console.error(
+            'Sunday preview error:',
+            error
+        );
+
+        renderSundayPreview(
+            null,
+            [],
+            true
+        );
+
+    }
+
+}
+
+
+/* INITIALIZE AFTER MEMBER AUTHENTICATION */
+
+let sundayDashboardStarted = false;
+
+async function initializeSundayDashboard() {
+
+    if (sundayDashboardStarted) return;
+
+    sundayDashboardStarted = true;
+
+    addSundayMenuCard();
+
+    await loadSundayPreview();
+
+    if (window.lucide) {
+
+        lucide.createIcons();
+
+    }
+
+    setInterval(
+        loadSundayPreview,
+        60000
+    );
+
+    window.addEventListener(
+        'focus',
+        loadSundayPreview
+    );
+
+}
+
+
+/* WAIT FOR APPROVED MEMBER PAGE */
+
+const sundayMemberPage = document.getElementById(
+    'memberPage'
+);
+
+const sundayMemberObserver = new MutationObserver(
+    () => {
+
+        if (!sundayMemberPage.hidden) {
+
+            sundayMemberObserver.disconnect();
+
+            initializeSundayDashboard();
+
+        }
+
+    }
+);
+
+if (sundayMemberPage.hidden) {
+
+    sundayMemberObserver.observe(
+
+        sundayMemberPage,
+
+        {
+            attributes: true,
+            attributeFilter: ['hidden']
+        }
+
+    );
+
+} else {
+
+    initializeSundayDashboard();
+
+}
+
+</script>
 </body>
 </html>
