@@ -529,3 +529,5709 @@ h3 { font-size:25px; }
     overflow:hidden;
     flex-shrink:0;
 }
+/* LOOKBOOK AND PHOTO GALLERIES */
+
+.inspiration-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:20px;
+}
+
+.inspiration {
+    background:linear-gradient(
+        140deg,#ffffff12,#ffffff03
+    );
+    border:1px solid #ffffff30;
+    border-radius:17px;
+    overflow:hidden;
+    box-shadow:0 10px 25px #0002;
+}
+
+.inspiration-photo {
+    position:relative;
+    height:350px;
+    background:#163b3e;
+}
+
+.inspiration-photo img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+}
+
+.photo-label {
+    position:absolute;
+    bottom:12px;
+    left:12px;
+    padding:8px 12px;
+    border:1px solid #ffffff40;
+    border-radius:30px;
+    background:#08292ecc;
+    color:var(--ivory);
+    font-size:10px;
+}
+
+.photo-placeholder {
+    padding:24px;
+    text-align:center;
+    color:var(--muted);
+    background:linear-gradient(
+        145deg,#ffffff0c,#ffffff02
+    );
+    font-size:12px;
+    line-height:1.8;
+}
+
+.photo-placeholder svg {
+    width:30px;
+    height:30px;
+    color:var(--gold);
+    margin-bottom:8px;
+}
+
+.moodboard {
+    background:
+        radial-gradient(
+            ellipse at 20% 10%,
+            #fffaf1,#e7dfd0
+        );
+    color:#333;
+    padding:18px;
+}
+
+.moodboard-heading {
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:24px;
+    letter-spacing:2px;
+}
+
+.moodboard-subtitle {
+    text-align:center;
+    text-transform:uppercase;
+    font-size:8px;
+    letter-spacing:2px;
+    margin:5px 0 10px;
+    color:#716657;
+}
+
+.moodboard svg {
+    width:100%;
+    display:block;
+}
+
+.moodboard-palette {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:12px 0 5px;
+}
+
+.moodboard-palette .mini-color {
+    border-color:#9c927f;
+}
+
+.inspiration-info {
+    padding:20px;
+}
+
+.inspiration-info h3 {
+    font-size:25px;
+    margin-bottom:10px;
+}
+
+.inspiration-info p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.9;
+    margin:8px 0;
+}
+
+.style-option {
+    padding:12px 0;
+    border-bottom:1px solid #ffffff15;
+}
+
+.style-option:last-child {
+    border-bottom:0;
+}
+
+.style-option strong {
+    font-size:11px;
+    color:var(--gold);
+    letter-spacing:1px;
+}
+
+.live-preview {
+    padding:20px;
+    margin-top:22px;
+    border-radius:17px;
+    border:1px solid #d4b47755;
+    background:#08292e40;
+}
+
+.live-indicator {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+
+.live-indicator::before {
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#a5d9b6;
+    box-shadow:0 0 10px #a5d9b6;
+}
+
+/* TEAM */
+
+.member-row {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid #ffffff15;
+}
+
+.member-row:last-child { border-bottom:0; }
+
+.avatar {
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    flex-shrink:0;
+    background:#d4b47720;
+    border:1px solid #d4b47755;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold);
+    font-weight:600;
+    overflow:hidden;
+}
+
+.avatar img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.member-details {
+    flex:1;
+    min-width:0;
+}
+
+.member-details strong {
+    display:block;
+    font-size:13px;
+}
+
+.member-details small {
+    color:var(--muted);
+    font-size:11px;
+    display:block;
+    margin-top:5px;
+}
+
+.badge {
+    border-radius:20px;
+    padding:6px 10px;
+    font-size:10px;
+    background:#d4b47718;
+    color:var(--gold);
+}
+
+.badge.confirmed {
+    color:#9fe5b7;
+    background:#278f4530;
+}
+
+.badge.declined {
+    color:#ffb3b3;
+    background:#b6323230;
+}
+
+.personal-assignment {
+    padding:20px;
+    border:1px solid #d4b47766;
+    background:#d4b47710;
+    border-radius:15px;
+    margin-bottom:22px;
+}
+
+.personal-assignment p {
+    color:var(--muted);
+    line-height:1.8;
+}
+
+/* BUTTONS AND FORMS */
+
+.actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:18px;
+}
+
+.btn {
+    border:1px solid #e8cb93;
+    border-radius:10px;
+    padding:12px 18px;
+    background:linear-gradient(
+        145deg,#f0dcb1,#c5a264
+    );
+    color:var(--dark);
+    font-weight:600;
+    font-size:12px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    box-shadow:inset 0 1px 1px #ffffff90;
+}
+
+.btn.secondary {
+    background:linear-gradient(
+        145deg,#ffffff10,#ffffff02
+    );
+    color:var(--gold);
+    border-color:var(--border);
+}
+
+.btn.danger {
+    background:#a63d3d22;
+    color:#ffb3b3;
+    border-color:#a63d3d77;
+}
+
+.btn.small {
+    padding:8px 12px;
+    font-size:11px;
+}
+
+.filters {
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+
+.filters input {
+    flex:1;
+    min-width:180px;
+}
+
+.filters select {
+    width:auto;
+    max-width:100%;
+}
+
+input,select,textarea {
+    width:100%;
+    color:var(--ivory);
+    background:#08292ed9;
+    border:1px solid #d4b47744;
+    border-radius:10px;
+    padding:12px;
+    outline:none;
+    box-shadow:inset 0 2px 5px #0002;
+}
+
+input:focus,select:focus,textarea:focus {
+    border-color:var(--gold);
+}
+
+input[type="color"] {
+    min-height:48px;
+    padding:5px;
+}
+
+input[type="date"],input[type="time"] {
+    color-scheme:dark;
+}
+
+textarea {
+    resize:vertical;
+    min-height:100px;
+}
+
+option {
+    background:#08292e;
+    color:var(--ivory);
+}
+
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.field.full { grid-column:1/-1; }
+
+.field label {
+    color:var(--gold);
+    font-size:11px;
+    font-weight:600;
+}
+
+.form-section {
+    margin-top:30px;
+    padding-top:25px;
+    border-top:1px solid var(--border);
+}
+
+.selected-colors {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:15px 0;
+}
+
+.color-chip {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#ffffff0b;
+    border:1px solid var(--border);
+    border-radius:30px;
+    padding:6px 10px;
+    font-size:11px;
+}
+
+.color-chip button {
+    border:0;
+    background:transparent;
+    color:var(--gold);
+    font-size:20px;
+    padding:0 3px;
+}
+
+.picker {
+    max-height:300px;
+    overflow:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(105px,1fr));
+    gap:9px;
+    padding:10px 3px;
+}
+
+.picker button {
+    color:var(--ivory);
+    background:#ffffff06;
+    border:1px solid #ffffff25;
+    border-radius:10px;
+    padding:6px;
+    font-size:10px;
+    line-height:1.5;
+}
+
+.picker button.selected {
+    border:2px solid var(--gold);
+    background:#d4b47720;
+}
+
+.picker .swatch {
+    height:55px;
+    border-radius:6px;
+    margin-bottom:6px;
+}
+
+.team-select-row {
+    display:flex;
+    gap:10px;
+    align-items:center;
+    margin:10px 0;
+}
+
+.team-select-row label {
+    width:100px;
+    flex-shrink:0;
+    font-size:11px;
+    color:var(--muted);
+}
+
+.team-select-row select {
+    flex:1;
+    min-width:0;
+}
+
+.schedule-card {
+    padding:22px;
+    margin-bottom:15px;
+}
+
+.schedule-card h3 { margin:7px 0; }
+
+.schedule-card p {
+    color:var(--muted);
+    line-height:1.7;
+    font-size:12px;
+}
+
+.empty {
+    padding:45px 15px;
+    text-align:center;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.empty svg {
+    width:42px;
+    height:42px;
+    color:var(--gold);
+    margin-bottom:15px;
+}
+
+.notice {
+    padding:14px 17px;
+    background:#d4b47712;
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.8;
+    margin:15px 0;
+}
+
+.notice.error {
+    background:#a63d3d22;
+    border-color:#a63d3d88;
+    color:#ffc5c5;
+}
+
+#toast {
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    width:max-content;
+    max-width:90%;
+    padding:16px 22px;
+    background:var(--ivory);
+    color:var(--dark);
+    border-radius:12px;
+    z-index:100;
+    box-shadow:0 10px 40px #0005;
+    font-size:12px;
+    line-height:1.6;
+}
+
+#loading {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    color:var(--gold);
+    padding:25px;
+    text-align:center;
+}
+
+.spinner {
+    width:36px;
+    height:36px;
+    border:2px solid #d4b47730;
+    border-top-color:var(--gold);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform:rotate(360deg); }
+}
+
+footer {
+    background:var(--ivory);
+    color:var(--teal);
+    text-align:center;
+    padding:28px 15px;
+}
+
+footer img {
+    width:55px;
+    height:55px;
+    object-fit:contain;
+}
+
+footer p {
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+@media(max-width:760px) {
+    header { padding:12px 4%; }
+    .brand img { width:42px;height:42px; }
+    .brand strong { font-size:17px; }
+    .brand small,.back span { display:none; }
+    .header-actions { gap:8px; }
+
+    main { padding:25px 4% 65px; }
+
+    .hero {
+        padding:80px 0 25px;
+        margin-bottom:20px;
+    }
+
+    .background-photos { height:650px; }
+
+    .background-photo {
+        background-position:center top;
+        -webkit-mask-image:linear-gradient(
+            black 5%,rgba(0,0,0,.8) 35%,transparent 95%
+        );
+        mask-image:linear-gradient(
+            black 5%,rgba(0,0,0,.8) 35%,transparent 95%
+        );
+    }
+
+    .background-photo.active { opacity:.50; }
+
+    .tabs { gap:7px; }
+    .tab { font-size:10px;padding:11px 12px; }
+    .panel { padding:18px; }
+
+    .two-columns,.form-grid,.inspiration-grid {
+        grid-template-columns:1fr;
+    }
+
+    .service-heading h2 { font-size:32px; }
+    .arrival strong { font-size:35px; }
+
+    .library-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .inspiration-photo { height:300px; }
+    .team-select-row label { width:75px; }
+    .member-row { gap:9px; }
+    .badge { font-size:9px; }
+    .live-preview { padding:12px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
+    }
+}
+
+.photo-entry {
+    display:grid;
+    gap:8px;
+    padding:12px;
+    margin-bottom:10px;
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+.lookbook-track {
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    gap:12px;
+    padding:10px;
+}
+
+.lookbook-slide {
+    flex:0 0 100%;
+    min-width:0;
+    scroll-snap-align:start;
+    margin:0;
+}
+
+.lookbook-slide img {
+    width:100%;
+    height:clamp(260px,45vw,480px);
+    object-fit:contain;
+    background:#08292e;
+    border-radius:12px;
+    display:block;
+}
+
+.lookbook-slide figcaption {
+    padding:10px;
+    color:var(--muted);
+    overflow-wrap:anywhere;
+}
+    .photo-entry input {
+    min-width:0;
+}
+
+.photo-entry .btn {
+    justify-self:end;
+}
+
+.lookbook-controls {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    padding:12px;
+}
+
+.lookbook-controls button {
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:linear-gradient(
+        145deg,#ffffff20,#ffffff05
+    );
+    color:var(--gold);
+    font-size:20px;
+}
+
+.lookbook-counter {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.inspiration {
+    min-width:0;
+    border:1px solid #ffffff55;
+    background:linear-gradient(
+        135deg,#ffffff19,#ffffff04
+    );
+    box-shadow:
+        inset 0 1px 2px #ffffff55,
+        0 12px 30px #0003;
+}
+
+.inspiration-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.lookbook-track {
+    scrollbar-width:thin;
+    scrollbar-color:#d4b47766 transparent;
+}
+
+.lookbook-slide figcaption {
+    text-align:center;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.image-error {
+    padding:30px 15px;
+    color:var(--muted);
+    text-align:center;
+    font-size:12px;
+    line-height:1.8;
+}
+
+.photo-editor {
+    min-width:0;
+    padding:16px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:#ffffff05;
+}
+
+.photo-editor h3 {
+    margin-bottom:15px;
+}
+
+.photo-editor .btn {
+    margin-top:8px;
+}
+
+.photo-entry-preview {
+    width:100%;
+    max-height:180px;
+    object-fit:contain;
+    border-radius:10px;
+    background:#08292e;
+}
+
+@media(max-width:760px) {
+    .inspiration-grid {
+        grid-template-columns:1fr;
+    }
+
+    .photo-editor {
+        padding:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+    <div class="spinner"></div>
+    <span>Chargement...</span>
+</div>
+
+<div id="app" hidden>
+
+<header>
+    <a class="brand" href="membre.html">
+        <img src="logo.png" alt="GCOG">
+        <div>
+            <strong>Worship Team of GCOG</strong>
+            <small data-fr="UNE FAMILLE • UNE VOIX • UNE FOI"
+                   data-en="ONE FAMILY • ONE VOICE • ONE FAITH"></small>
+        </div>
+    </a>
+
+    <div class="header-actions">
+        <div class="language">
+            <button id="frButton"
+                    onclick="setLanguage('fr')">FR</button>
+            <button id="enButton"
+                    onclick="setLanguage('en')">EN</button>
+        </div>
+
+        <a id="backLink" class="back" href="membre.html">
+            <i data-lucide="arrow-left"></i>
+            <span data-fr="Retour" data-en="Back"></span>
+        </a>
+    </div>
+</header>
+
+<main>
+
+<div class="background-photos" aria-hidden="true">
+    <div class="background-photo photo-one"></div>
+    <div class="background-photo photo-two"></div>
+</div>
+
+<div class="background-overlay" aria-hidden="true"></div>
+<div class="bottom-photo" aria-hidden="true"></div>
+
+<div class="container">
+
+    <div class="hero">
+        <div class="eyebrow"
+             data-fr="Excellence • Unité • Louange"
+             data-en="Excellence • Unity • Worship"></div>
+
+        <h1 data-fr="Organisation du dimanche"
+            data-en="Sunday Schedule"></h1>
+
+        <div class="gold-line"></div>
+
+        <p data-fr="Une équipe préparée, une louange unie."
+           data-en="A prepared team, united in worship."></p>
+    </div>
+
+    <nav class="tabs">
+
+        <button class="tab active" data-tab="current"
+                onclick="openTab('current')">
+            <i data-lucide="calendar-check"></i>
+            <span data-fr="Prochain culte"
+                  data-en="Next service"></span>
+        </button>
+
+        <button class="tab" data-tab="library"
+                onclick="openTab('library')">
+            <i data-lucide="palette"></i>
+            <span data-fr="Couleurs & motifs"
+                  data-en="Colors & patterns"></span>
+        </button>
+
+        <button class="tab" data-tab="calendar"
+                onclick="openTab('calendar')">
+            <i data-lucide="calendar-days"></i>
+            <span data-fr="Calendrier"
+                  data-en="Calendar"></span>
+        </button>
+
+        <button class="tab" data-tab="history"
+                onclick="openTab('history')">
+            <i data-lucide="history"></i>
+            <span data-fr="Historique"
+                  data-en="History"></span>
+        </button>
+
+        <button class="tab" id="adminTab"
+                data-tab="admin"
+                onclick="openTab('admin')" hidden>
+            <i data-lucide="settings"></i>
+            <span data-fr="Administration"
+                  data-en="Administration"></span>
+        </button>
+
+    </nav>
+
+    <section id="currentView"></section>
+
+    <section id="libraryView" hidden>
+
+        <div class="glass panel">
+
+            <div class="section-header">
+                <h2 data-fr="Bibliothèque de couleurs"
+                    data-en="Color library"></h2>
+
+                <button id="addColorButton"
+                        class="btn small"
+                        onclick="toggleColorForm()" hidden>
+                    <i data-lucide="plus"></i>
+                    <span data-fr="Ajouter"
+                          data-en="Add"></span>
+                </button>
+            </div>
+
+            <p class="notice"
+               data-fr="Explorez les couleurs et les motifs. Les textures sont des représentations indicatives des tissus."
+               data-en="Explore colors and patterns. Textures are illustrative representations of fabrics."></p>
+
+            <form id="colorForm" hidden>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label data-fr="Nom français"
+                               data-en="French name"></label>
+                        <input id="newColorFr"
+                               required maxlength="100">
+                    </div>
+
+                    <div class="field">
+                        <label data-fr="Nom anglais"
+                               data-en="English name"></label>
+                        <input id="newColorEn"
+                               required maxlength="100">
+                    </div>
+
+                    <div class="field">
+                        <label>Type</label>
+                        <select id="newColorType"
+                                onchange="updateColorForm()">
+
+                            <option value="color"
+                                    data-fr="Couleur"
+                                    data-en="Color"></option>
+
+                            <option value="pattern"
+                                    data-fr="Motif"
+                                    data-en="Pattern"></option>
+
+                        </select>
+                    </div>
+
+                    <div class="field" id="hexField">
+                        <label data-fr="Nuance"
+                               data-en="Shade"></label>
+
+                        <input type="color"
+                               id="newColorHex"
+                               value="#673147">
+                    </div>
+
+                    <div class="field">
+                        <label data-fr="Famille"
+                               data-en="Family"></label>
+                        <select id="newColorFamily"></select>
+                    </div>
+
+                    <div class="field">
+                        <label data-fr="Image du motif (URL facultative)"
+                               data-en="Pattern image (optional URL)"></label>
+                        <input type="url"
+                               id="newColorImage">
+                    </div>
+
+                    <div class="field">
+                        <label data-fr="Conseil de tenue (FR)"
+                               data-en="Styling advice (FR)"></label>
+                        <textarea id="newColorStyleFr"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label data-fr="Conseil de tenue (EN)"
+                               data-en="Styling advice (EN)"></label>
+                        <textarea id="newColorStyleEn"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="actions">
+                    <button class="btn" type="submit"
+                            data-fr="Enregistrer"
+                            data-en="Save"></button>
+                </div>
+
+            </form>
+
+            <div class="filters">
+
+                <input id="librarySearch"
+                       oninput="renderLibrary()"
+                       data-placeholder-fr="Rechercher une couleur ou un motif..."
+                       data-placeholder-en="Search for a color or pattern...">
+
+                <select id="familyFilter"
+                        onchange="renderLibrary()"></select>
+
+            </div>
+
+            <div id="libraryCount"
+                 class="library-count"></div>
+
+            <div id="libraryGrid"
+                 class="library-grid"></div>
+
+        </div>
+
+    </section>
+
+    <section id="calendarView" hidden></section>
+
+    <section id="historyView" hidden></section>
+
+    <section id="adminView" hidden>
+
+        <div class="glass panel">
+
+            <div class="section-header">
+
+                <h2 data-fr="Gestion des cultes"
+                    data-en="Manage services"></h2>
+
+                <button class="btn small"
+                        onclick="newSchedule()">
+                    <i data-lucide="plus"></i>
+                    <span data-fr="Nouveau"
+                          data-en="New"></span>
+                </button>
+
+            </div>
+
+            <div id="adminSchedules"></div>
+
+        </div>
+
+        <div id="editorPanel" class="glass panel" hidden>
+
+            <div class="section-header">
+
+                <h2 id="editorTitle"></h2>
+
+                <button class="btn secondary small"
+                        onclick="closeEditor()">✕</button>
+
+            </div>
+
+            <form id="scheduleForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label data-fr="Date du culte"
+                               data-en="Service date"></label>
+                        <input type="date"
+                               id="serviceDate" required>
+                    </div>
+
+                    <div class="field">
+
+                        <label data-fr="Type de culte"
+                               data-en="Service type"></label>
+
+                        <select id="eventType"
+                                onchange="changeEventType()">
+
+                            <option value="regular"
+                                    data-fr="Culte régulier"
+                                    data-en="Regular service"></option>
+
+                            <option value="special"
+                                    data-fr="Événement spécial"
+                                    data-en="Special event"></option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="field">
+                        <label data-fr="Titre français"
+                               data-en="French title"></label>
+                        <input id="titleFr"
+                               required maxlength="150">
+                    </div>
+
+                    <div class="field">
+                        <label data-fr="Titre anglais"
+                               data-en="English title"></label>
+                        <input id="titleEn"
+                               required maxlength="150">
+                    </div>
+
+                    <div class="field full">
+                        <label data-fr="Heure d'arrivée obligatoire"
+                               data-en="Mandatory arrival time"></label>
+
+                        <input type="time"
+                               id="arrivalTime"
+                               value="09:30" required>
+                    </div>
+
+                </div>
+
+                <div class="form-section">
+
+                    <h3 data-fr="Tenue du dimanche"
+                        data-en="Sunday outfit"></h3>
+
+                    <div id="selectedColors"
+                         class="selected-colors"></div>
+
+                    <input id="pickerSearch"
+                           oninput="renderColorPicker()"
+                           data-placeholder-fr="Rechercher une couleur ou un motif..."
+                           data-placeholder-en="Search for a color or pattern...">
+
+                    <div id="colorPicker"
+                         class="picker"></div>
+
+                </div>
+
+                <div class="form-section">
+
+                    <h3 data-fr="Lookbook & inspirations"
+                        data-en="Lookbook & inspirations"></h3>
+
+                    <p class="notice"
+                       data-fr="Ajoutez des photos de tenues élégantes en utilisant des liens directs autorisés. Vous pouvez ajouter plusieurs inspirations pour hommes et femmes, avec ou sans légende."
+                       data-en="Add elegant outfit photos using authorized direct image links. You can add multiple inspirations for men and women, with or without captions."></p>
+
+                    <div class="form-grid">
+
+                        <div class="photo-editor">
+
+                            <h3 data-fr="Collection Homme"
+                                data-en="Gentlemen's Collection"></h3>
+
+                            <div id="menImagesEditor"></div>
+
+                            <button type="button"
+                                    class="btn secondary"
+                                    onclick="addInspirationImage('men')">
+
+                                <i data-lucide="image-plus"></i>
+
+                                <span data-fr="Ajouter une photo"
+                                      data-en="Add a photo"></span>
+
+                            </button>
+
+                        </div>
+
+                        <div class="photo-editor">
+
+                            <h3 data-fr="Collection Femme"
+                                data-en="Ladies' Collection"></h3>
+
+                            <div id="womenImagesEditor"></div>
+
+                            <button type="button"
+                                    class="btn secondary"
+                                    onclick="addInspirationImage('women')">
+
+                                <i data-lucide="image-plus"></i>
+
+                                <span data-fr="Ajouter une photo"
+                                      data-en="Add a photo"></span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="live-preview">
+
+                        <div class="live-indicator"
+                             data-fr="Aperçu en direct"
+                             data-en="Live preview"></div>
+
+                        <div id="livePreview"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-section">
+
+                    <div class="section-header">
+
+                        <h3 data-fr="Équipe de backup"
+                            data-en="Backup team"></h3>
+
+                        <button type="button"
+                                id="addBackupButton"
+                                class="btn secondary small"
+                                onclick="addTeamSlot('backup')" hidden>
+
+                            + <span data-fr="Ajouter"
+                                    data-en="Add"></span>
+
+                        </button>
+
+                    </div>
+
+                    <div id="backupSelectors"></div>
+
+                    <div class="section-header"
+                         style="margin-top:25px">
+
+                        <h3 data-fr="Réservistes"
+                            data-en="Reserves"></h3>
+
+                        <button type="button"
+                                id="addReserveButton"
+                                class="btn secondary small"
+                                onclick="addTeamSlot('reserve')" hidden>
+
+                            + <span data-fr="Ajouter"
+                                    data-en="Add"></span>
+
+                        </button>
+
+                    </div>
+
+                    <div id="reserveSelectors"></div>
+
+                    <div id="teamCount" class="notice"></div>
+
+                </div>
+
+                <div class="form-section">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>Instructions (FR)</label>
+                            <textarea id="instructionsFr"></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label>Instructions (EN)</label>
+                            <textarea id="instructionsEn"></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="formMessage"
+                     class="notice error" hidden></div>
+
+                <div class="actions">
+
+                    <button type="button"
+                            class="btn secondary"
+                            onclick="saveSchedule(false)">
+
+                        <i data-lucide="save"></i>
+
+                        <span data-fr="Enregistrer le brouillon"
+                              data-en="Save draft"></span>
+
+                    </button>
+
+                    <button type="button"
+                            class="btn"
+                            onclick="saveSchedule(true)">
+
+                        <i data-lucide="send"></i>
+
+                        <span data-fr="Enregistrer et publier"
+                              data-en="Save and publish"></span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+</main>
+
+<footer>
+
+    <img src="logo.png" alt="GCOG">
+
+    <p>Worship Team of GCOG</p>
+
+    <p data-fr="Une famille. Une voix. Une foi."
+       data-en="One family. One voice. One faith."></p>
+
+    <p>© <span id="year"></span></p>
+
+</footer>
+
+</div>
+
+<div id="toast" role="status" hidden></div>
+
+<script>
+    const SUPABASE_URL =
+    'https://abijugtncrypyuqueoxw.supabase.co';
+
+const SUPABASE_KEY =
+    'sb_publishable_Soze6IRzsi5XNKH42uLnJA_sLRPx_wq';
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+let language = 'fr';
+
+try {
+    language = localStorage.getItem('gcog_language') === 'en'
+        ? 'en' : 'fr';
+} catch (_) {}
+
+let currentUser = null;
+let isAdmin = false;
+let colors = [];
+let schedules = [];
+let members = [];
+let selectedColorIds = [];
+let teamSlots = [];
+let editingId = null;
+let activeTab = 'current';
+let selectedScheduleId = null;
+let saving = false;
+let renderingVersion = 0;
+let toastTimer;
+let svgCounter = 0;
+let responding = false;
+let editorVersion = 0;
+
+let inspirationImages = {
+    men: [],
+    women: []
+};
+
+const params = new URLSearchParams(location.search);
+
+const families = {
+    White:['Blancs','Whites'],
+    Gray:['Noirs et gris','Blacks and grays'],
+    Red:['Rouges','Reds'],
+    Pink:['Roses','Pinks'],
+    Purple:['Violets','Purples'],
+    Blue:['Bleus','Blues'],
+    Turquoise:['Turquoises','Turquoises'],
+    Green:['Verts','Greens'],
+    Yellow:['Jaunes','Yellows'],
+    Orange:['Oranges','Oranges'],
+    Brown:['Tons naturels','Earth tones'],
+    Metallic:['Métalliques','Metallics'],
+    Animal:['Imprimés animaliers','Animal prints'],
+    Classic:['Motifs classiques','Classic patterns'],
+    Decorative:['Motifs décoratifs','Decorative patterns'],
+    Cultural:['Motifs culturels','Cultural patterns']
+};
+
+function tr(fr,en) {
+    return language==='en' ? en : fr;
+}
+
+function icons() {
+    if(window.lucide) lucide.createIcons();
+}
+
+function element(tag,className,text) {
+    const node=document.createElement(tag);
+
+    if(className) node.className=className;
+
+    if(text!==undefined && text!==null) {
+        node.textContent=String(text);
+    }
+
+    return node;
+}
+
+function button(text,action,style='btn') {
+    const node=element('button',style,text);
+
+    node.type='button';
+    node.addEventListener('click',action);
+
+    return node;
+}
+
+function icon(name) {
+    const node=document.createElement('i');
+
+    node.dataset.lucide=name;
+
+    return node;
+}
+
+function safeUrl(value) {
+    if(!value) return null;
+
+    try {
+        const url=new URL(String(value).trim());
+
+        if(url.username || url.password) return null;
+
+        return url.protocol==='https:'
+            ? url.href
+            : null;
+
+    } catch (_) {
+        return null;
+    }
+}
+
+function normalize(value) {
+    return String(value || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g,'')
+        .toLowerCase();
+}
+
+function today() {
+    const parts=new Intl.DateTimeFormat('en-US',{
+        timeZone:'America/New_York',
+        year:'numeric',
+        month:'2-digit',
+        day:'2-digit'
+    }).formatToParts(new Date());
+
+    const get=type=>parts.find(
+        p=>p.type===type
+    ).value;
+
+    return `${get('year')}-${get('month')}-${get('day')}`;
+}
+
+function nextSunday() {
+    const date=new Date(today()+'T12:00:00Z');
+
+    date.setUTCDate(
+        date.getUTCDate()+
+        (7-date.getUTCDay())%7
+    );
+
+    return date.toISOString().slice(0,10);
+}
+
+function formatDate(value) {
+    if(!value) return '';
+
+    return new Intl.DateTimeFormat(
+        tr('fr-FR','en-US'),
+        {
+            weekday:'long',
+            month:'long',
+            day:'numeric',
+            year:'numeric',
+            timeZone:'UTC'
+        }
+    ).format(
+        new Date(value+'T12:00:00Z')
+    );
+}
+
+function formatTime(value) {
+    const parts=String(
+        value || '09:30'
+    ).split(':');
+
+    const hour=Number(parts[0]);
+
+    return `${hour%12 || 12}:${parts[1] || '00'} ${hour>=12?'PM':'AM'}`;
+}
+
+function nameOf(person) {
+    return [
+        person.first_name,
+        person.last_name
+    ].filter(Boolean).join(' ') ||
+        person.nickname ||
+        tr('Membre','Member');
+}
+
+function colorName(color) {
+    return tr(
+        color.name_fr,
+        color.name_en
+    );
+}
+
+function scheduleTitle(schedule) {
+    return tr(
+        schedule.title_fr,
+        schedule.title_en
+    );
+}
+
+function statusName(value) {
+    return {
+        confirmed:tr(
+            'Confirmé',
+            'Confirmed'
+        ),
+
+        declined:tr(
+            'Indisponible',
+            'Unavailable'
+        ),
+
+        pending:tr(
+            'En attente',
+            'Pending'
+        )
+
+    }[value] || '';
+}
+
+function showToast(message) {
+    clearTimeout(toastTimer);
+
+    $('toast').textContent=message;
+    $('toast').hidden=false;
+
+    toastTimer=setTimeout(()=>{
+        $('toast').hidden=true;
+    },4500);
+}
+
+function showError(error) {
+    console.error(error);
+
+    showToast(
+        tr('Erreur : ','Error: ')+
+        (error.message || String(error))
+    );
+}
+
+/* BACKGROUND PHOTOS */
+
+function startPhotos() {
+
+    const files=[
+        'dimanche-1.webp',
+        'dimanche-2.jpeg'
+    ];
+
+    const photos=[
+        document.querySelector('.photo-one'),
+        document.querySelector('.photo-two')
+    ];
+
+    Promise.all(
+        files.map(src=>
+            new Promise(resolve=>{
+
+                const image=new Image();
+
+                image.onload=()=>resolve(true);
+
+                image.onerror=()=>resolve(false);
+
+                image.src=src;
+
+            })
+        )
+
+    ).then(results=>{
+
+        const available=photos.filter(
+            (_,i)=>results[i]
+        );
+
+        if(!available.length) return;
+
+        let index=0;
+
+        available[0].classList.add('active');
+
+        if(
+            available.length<2 ||
+            window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches
+        ) return;
+
+        setInterval(()=>{
+
+            if(document.hidden) return;
+
+            available[index]
+                .classList.remove('active');
+
+            index=(index+1)%available.length;
+
+            available[index]
+                .classList.add('active');
+
+        },8500);
+
+    });
+}
+
+/* LANGUAGE */
+
+function translatePage() {
+
+    document.documentElement.lang=language;
+
+    document.querySelectorAll(
+        '[data-fr][data-en]'
+    ).forEach(node=>{
+
+        node.textContent=node.dataset[language];
+
+    });
+
+    document.querySelectorAll(
+        '[data-placeholder-fr]'
+    ).forEach(node=>{
+
+        node.placeholder=language==='fr'
+            ? node.dataset.placeholderFr
+            : node.dataset.placeholderEn;
+
+    });
+
+    $('frButton').classList.toggle(
+        'active',
+        language==='fr'
+    );
+
+    $('enButton').classList.toggle(
+        'active',
+        language==='en'
+    );
+
+    document.title=tr(
+        'Organisation du dimanche',
+        'Sunday Schedule'
+    )+' | Worship Team of GCOG';
+}
+
+function setLanguage(value) {
+
+    if(saving) return;
+
+    language=value==='en'?'en':'fr';
+
+    try {
+        localStorage.setItem(
+            'gcog_language',
+            language
+        );
+    } catch (_) {}
+
+    translatePage();
+
+    populateFamilies();
+
+    renderLibrary();
+
+    renderColorPicker();
+
+    renderTeamSelectors();
+
+    renderInspirationEditors();
+
+    renderScheduleLists();
+
+    if(activeTab==='current') {
+        renderCurrent();
+    }
+
+    if(!$('editorPanel').hidden) {
+
+        $('editorTitle').textContent=editingId
+
+            ? tr(
+                'Modifier le programme',
+                'Edit schedule'
+            )
+
+            : tr(
+                'Nouveau programme',
+                'New schedule'
+            );
+
+    }
+
+    icons();
+}
+
+/* DATABASE HELPERS */
+
+async function checked(query) {
+
+    const {data,error}=await query;
+
+    if(error) throw error;
+
+    return data;
+}
+
+async function fetchAll(factory) {
+
+    const rows=[];
+
+    for(let offset=0;;offset+=500) {
+
+        const data=await checked(
+            factory().range(
+                offset,
+                offset+499
+            )
+        );
+
+        rows.push(...(data || []));
+
+        if(!data || data.length<500) break;
+
+    }
+
+    return rows;
+}
+
+async function loadData() {
+
+    colors=await fetchAll(()=>
+
+        db.from('outfit_library')
+            .select('*')
+            .order('name_en')
+            .order('id')
+
+    );
+
+    schedules=await fetchAll(()=>
+
+        db.from('sunday_schedules')
+            .select('*')
+            .order('service_date')
+
+    );
+
+    const outfits=await fetchAll(()=>
+
+        db.from('sunday_outfits')
+            .select('*')
+            .order('position')
+            .order('id')
+
+    );
+
+    const colorMap=new Map(
+        colors.map(c=>[c.id,c])
+    );
+
+    const outfitMap=new Map();
+
+    outfits.forEach(row=>{
+
+        if(!outfitMap.has(row.schedule_id)) {
+
+            outfitMap.set(
+                row.schedule_id,
+                []
+            );
+
+        }
+
+        const color=colorMap.get(
+            row.outfit_id
+        );
+
+        if(color) {
+
+            outfitMap
+                .get(row.schedule_id)
+                .push(color);
+
+        }
+
+    });
+
+    schedules.forEach(schedule=>{
+
+        schedule.outfits=
+            outfitMap.get(schedule.id) || [];
+
+    });
+
+    if(isAdmin) {
+
+        members=await fetchAll(()=>
+
+            db.from('profiles')
+
+                .select(
+                    'id,first_name,last_name,nickname,voice_type,profile_photo'
+                )
+
+                .eq('status','approved')
+
+                .order('first_name')
+
+                .order('id')
+
+        );
+
+    }
+}
+
+function validHex(value) {
+
+    return /^#[0-9a-f]{6}$/i.test(value || '')
+
+        ? value
+
+        : '#d4b477';
+
+}
+
+/* LOOKBOOK IMAGE HELPERS */
+
+function getInspirationImages(schedule,gender) {
+
+    const field=gender==='men'
+        ? 'inspiration_men_images'
+        : 'inspiration_women_images';
+
+    const legacyField=gender==='men'
+        ? 'inspiration_men_url'
+        : 'inspiration_women_url';
+
+    let images=schedule[field];
+
+    if(typeof images==='string') {
+
+        try {
+            images=JSON.parse(images);
+        } catch (_) {
+            images=[];
+        }
+
+    }
+
+    if(!Array.isArray(images)) {
+
+        images=schedule[legacyField]
+
+            ? [{
+                url:schedule[legacyField],
+                caption:''
+            }]
+
+            : [];
+
+    }
+
+    return images
+
+        .filter(item=>item && safeUrl(item.url))
+
+        .map(item=>({
+
+            url:safeUrl(item.url),
+
+            caption:String(
+                item.caption || ''
+            )
+
+        }));
+
+}
+
+function createPhoto(url,caption) {
+
+    const image=document.createElement('img');
+
+    image.alt=caption || tr(
+        'Inspiration de tenue',
+        'Outfit inspiration'
+    );
+
+    image.loading='lazy';
+
+    image.decoding='async';
+
+    image.referrerPolicy='no-referrer';
+
+    image.src=url;
+
+    return image;
+}
+
+function addInspirationImage(gender) {
+
+    if(!isAdmin || saving) return;
+
+    if(!['men','women'].includes(gender)) return;
+
+    inspirationImages[gender].push({
+
+        url:'',
+
+        caption:''
+
+    });
+
+    renderInspirationEditors();
+
+    renderLivePreview();
+}
+
+function removeInspirationImage(gender,index) {
+
+    if(!isAdmin || saving) return;
+
+    if(!['men','women'].includes(gender)) return;
+
+    inspirationImages[gender].splice(index,1);
+
+    renderInspirationEditors();
+
+    renderLivePreview();
+}
+
+function renderInspirationEditors() {
+
+    ['men','women'].forEach(gender=>{
+
+        const container=$(
+
+            gender==='men'
+
+                ? 'menImagesEditor'
+
+                : 'womenImagesEditor'
+
+        );
+
+        container.replaceChildren();
+
+        inspirationImages[gender].forEach(
+            (item,index)=>{
+
+                const row=element(
+                    'div',
+                    'photo-entry'
+                );
+
+                const label=element(
+                    'label',
+                    'section-label',
+                    tr('Photo','Photo')+
+                    ' '+(index+1)
+                );
+
+                const urlInput=document.createElement(
+                    'input'
+                );
+
+                urlInput.type='url';
+
+                urlInput.value=item.url || '';
+
+                urlInput.placeholder=
+                    'https://...';
+
+                urlInput.setAttribute(
+                    'aria-label',
+                    tr(
+                        'Adresse de la photo',
+                        'Image URL'
+                    )
+                );
+
+                const captionInput=
+                    document.createElement('input');
+
+                captionInput.type='text';
+
+                captionInput.maxLength=250;
+
+                captionInput.value=item.caption || '';
+
+                captionInput.placeholder=tr(
+                    'Légende facultative',
+                    'Optional caption'
+                );
+
+                captionInput.setAttribute(
+                    'aria-label',
+                    tr(
+                        'Légende facultative',
+                        'Optional caption'
+                    )
+                );
+
+                const preview=element('div');
+
+                function updatePreview() {
+
+                    preview.replaceChildren();
+
+                    const url=safeUrl(item.url);
+
+                    if(!url) {
+
+                        if(item.url.trim()) {
+
+                            preview.append(
+
+                                element(
+                                    'p',
+                                    'image-error',
+                                    tr(
+                                        'Utilisez une adresse HTTPS valide.',
+                                        'Use a valid HTTPS image URL.'
+                                    )
+                                )
+
+                            );
+
+                        }
+
+                        return;
+                    }
+
+                    const image=createPhoto(
+                        url,
+                        item.caption
+                    );
+
+                    image.className=
+                        'photo-entry-preview';
+
+                    image.loading='eager';
+
+                    image.addEventListener(
+                        'error',
+                        ()=>{
+
+                            preview.replaceChildren(
+
+                                element(
+                                    'p',
+                                    'image-error',
+                                    tr(
+                                        'Impossible de charger cette image. Essayez un autre lien.',
+                                        'Unable to load this image. Try another link.'
+                                    )
+                                )
+
+                            );
+
+                        },
+                        {once:true}
+                    );
+
+                    preview.append(image);
+
+                }
+
+                let previewTimer;
+
+                urlInput.addEventListener(
+                    'input',
+                    ()=>{
+
+                        item.url=urlInput.value;
+
+                        clearTimeout(previewTimer);
+
+                        previewTimer=setTimeout(
+                            ()=>{
+
+                                if(!row.isConnected) return;
+
+                                updatePreview();
+
+                                renderLivePreview();
+
+                            },
+                            350
+                        );
+
+                    }
+                );
+
+                captionInput.addEventListener(
+                    'input',
+                    ()=>{
+
+                        item.caption=
+                            captionInput.value;
+
+                        renderLivePreview();
+
+                    }
+                );
+
+                const removeButton=button(
+
+                    tr(
+                        'Supprimer la photo',
+                        'Remove photo'
+                    ),
+
+                    ()=>removeInspirationImage(
+                        gender,
+                        index
+                    ),
+
+                    'btn danger small'
+
+                );
+
+                row.append(
+                    label,
+                    urlInput,
+                    captionInput,
+                    preview,
+                    removeButton
+                );
+
+                container.append(row);
+
+                updatePreview();
+
+            }
+        );
+
+    });
+
+    icons();
+}
+
+function collectInspirationImages(gender) {
+
+    const result=[];
+
+    for(const item of inspirationImages[gender]) {
+
+        const raw=String(
+            item.url || ''
+        ).trim();
+
+        if(!raw) continue;
+
+        const url=safeUrl(raw);
+
+        if(!url) {
+
+            throw new Error(
+                tr(
+                    'Une adresse de photo est invalide.',
+                    'One of the image URLs is invalid.'
+                )
+            );
+
+        }
+
+        result.push({
+
+            url,
+
+            caption:String(
+                item.caption || ''
+            ).trim().slice(0,250)
+
+        });
+
+    }
+
+    return result;
+}
+    /* INDIVIDUAL FABRIC PATTERNS */
+
+function patternSvg(name) {
+    const uid='fabric'+(++svgCounter);
+
+    const rect=(fill,w=120,h=80)=>
+        `<rect width="${w}" height="${h}" fill="${fill}"/>`;
+
+    const repeat=(count,fn)=>
+        Array.from({length:count},(_,i)=>fn(i)).join('');
+
+    const patterns={
+
+        'Cheetah':
+            rect('#c99b58')+
+            repeat(32,i=>{
+                const x=(i*37+9)%120;
+                const y=(i*23+8)%80;
+                return `<ellipse cx="${x}" cy="${y}"
+                    rx="${3+i%3}" ry="${2+i%4}"
+                    transform="rotate(${i*29} ${x} ${y})"
+                    fill="#302219"/>`;
+            }),
+
+        'Leopard':
+            rect('#d2aa70')+
+            repeat(20,i=>{
+                const x=(i*31+10)%120;
+                const y=(i*19+8)%80;
+                return `<ellipse cx="${x}" cy="${y}"
+                    rx="${6+i%4}" ry="${5+i%3}"
+                    fill="#a46c38" stroke="#35251d"
+                    stroke-width="3.5"
+                    stroke-dasharray="10 3 6 3"
+                    transform="rotate(${i*31} ${x} ${y})"/>`;
+            }),
+
+        'Zebra':
+            rect('#f4f0e7')+
+            repeat(7,i=>
+                `<path d="M${i*21-15} -10
+                    Q${i*21+30} 15 ${i*21+5} 42
+                    T${i*21+15} 90"
+                    fill="none" stroke="#202020"
+                    stroke-width="${7+i%3}"/>`
+            ),
+
+        'Tiger':
+            rect('#d99442')+
+            repeat(8,i=>
+                `<path d="M${i%2?120:0} ${i*12-8}
+                    Q60 ${i*12+7} ${i%2?22:98} ${i*12+4}
+                    L${i%2?120:0} ${i*12+12}Z"
+                    fill="#342219"/>`
+            ),
+
+        'Snakeskin':
+            rect('#b3a38a')+
+            repeat(90,i=>{
+                const x=(i%10)*13-6;
+                const y=Math.floor(i/10)*10-5;
+                return `<path d="M${x} ${y}
+                    l7 -5 7 5 -7 9Z"
+                    fill="${['#d3c4a8','#8d806c','#5f594c'][i%3]}"
+                    stroke="#514a40" stroke-width=".7"/>`;
+            }),
+
+        'Giraffe':
+            rect('#e6c997')+
+            `<g fill="#9b6138">
+                <path d="M2 2L35 5L41 27L18 35L0 22Z"/>
+                <path d="M45 0L75 0L88 24L64 36L44 22Z"/>
+                <path d="M94 2L120 0V35L101 30Z"/>
+                <path d="M0 45L28 39L40 64L18 80H0Z"/>
+                <path d="M46 45L80 40L91 67L62 80L42 63Z"/>
+                <path d="M100 42L120 44V80H100L92 65Z"/>
+            </g>`,
+
+        'Houndstooth':
+            rect('#f1eee8')+
+            repeat(48,i=>
+                `<path transform="translate(${i%8*16} ${Math.floor(i/8)*16})"
+                    d="M0 0H8V4L16 12H8L4 16V8H0Z"
+                    fill="#262626"/>`
+            ),
+
+        'Glen Plaid':
+            rect('#bdbbb6')+
+            repeat(16,i=>
+                `<path d="M${i*8} 0V80"
+                    stroke="#363636"
+                    stroke-width="${i%4===0?3:1}"/>`
+            )+
+            repeat(12,i=>
+                `<path d="M0 ${i*7}H120"
+                    stroke="#444"
+                    stroke-width="${i%4===0?3:1}"/>`
+            )+
+            `<path d="M30 0V80M90 0V80M0 25H120M0 65H120"
+                stroke="#95616a" stroke-width="1.5"/>`,
+
+        'Plaid':
+            rect('#d6c6a8')+
+            `<path d="M20 0V80M70 0V80M110 0V80
+                M0 20H120M0 65H120"
+                stroke="#655344" stroke-width="9" opacity=".65"/>
+             <path d="M34 0V80M84 0V80M0 34H120"
+                stroke="#9e8064" stroke-width="3"/>`,
+
+        'Tartan':
+            rect('#8a303d')+
+            `<path d="M20 0V80M80 0V80
+                M0 20H120M0 65H120"
+                stroke="#203b36" stroke-width="17"/>
+             <path d="M40 0V80M100 0V80M0 40H120"
+                stroke="#d5b36c" stroke-width="2"/>
+             <path d="M10 0V80M70 0V80M0 10H120"
+                stroke="#252a2b" stroke-width="4"/>`,
+
+        'Gingham':
+            rect('#ffffff')+
+            `<g fill="#597e9a" opacity=".55">
+                <path d="M0 0H15V80H0Z
+                    M30 0H45V80H30Z
+                    M60 0H75V80H60Z
+                    M90 0H105V80H90Z"/>
+                <path d="M0 0H120V15H0Z
+                    M0 30H120V45H0Z
+                    M0 60H120V75H0Z"/>
+            </g>`,
+
+        'Stripes':
+            rect('#f7f3e9')+
+            repeat(5,i=>
+                `<rect x="${i*28}" width="13"
+                    height="80" fill="#29495e"/>`
+            ),
+
+        'Pinstripe':
+            rect('#243444')+
+            repeat(12,i=>
+                `<path d="M${i*11} 0V80"
+                    stroke="#e4e3de" stroke-width=".8"/>`
+            ),
+
+        'Polka Dots':
+            rect('#f4eee5')+
+            repeat(20,i=>
+                `<circle cx="${i%5*26+(Math.floor(i/5)%2)*13}"
+                    cy="${Math.floor(i/5)*24}"
+                    r="5.5" fill="#242424"/>`
+            ),
+
+        'Chevron':
+            rect('#e7e0d4')+
+            repeat(5,i=>
+                `<path d="M-20 ${i*23-25}
+                    l35 23 35 -23 35 23 35 -23 35 23"
+                    stroke="#344c53" stroke-width="8"
+                    fill="none"/>`
+            ),
+
+        'Floral':
+            rect('#e9ddcf')+
+            repeat(8,i=>{
+                const x=(i*43+15)%120;
+                const y=(i*27+12)%80;
+                return `<g transform="translate(${x} ${y})">
+                    <ellipse cx="11" cy="8" rx="10" ry="4"
+                        fill="#638166" transform="rotate(30)"/>
+                    ${repeat(5,j=>
+                        `<ellipse cx="0" cy="-7" rx="5" ry="9"
+                            transform="rotate(${j*72})"
+                            fill="${i%2?'#b76d83':'#cf9d9b'}"/>`
+                    )}
+                    <circle r="4" fill="#d8b268"/>
+                </g>`;
+            }),
+
+        'Paisley':
+            rect('#3c5559')+
+            repeat(8,i=>
+                `<g transform="translate(${i%4*36-5} ${Math.floor(i/4)*44})
+                    rotate(${i%2?25:-20} 16 20)">
+                    <path d="M16 2C35 8 32 29 20 36
+                        C-5 49 -7 15 8 14Q24 13 16 2Z"
+                        fill="#c3a47a" stroke="#eee0c4"/>
+                    <path d="M16 13Q31 25 15 31Q2 34 5 23
+                        Q9 15 16 20" fill="none"
+                        stroke="#784d55" stroke-width="3"/>
+                    <circle cx="13" cy="24" r="3"
+                        fill="#3c5559"/>
+                </g>`
+            ),
+
+        'Geometric':
+            rect('#e0c9a6')+
+            repeat(24,i=>
+                `<g transform="translate(${i%6*22} ${Math.floor(i/6)*22})">
+                    <path d="M0 11L11 0L22 11L11 22Z"
+                        fill="${i%2?'#365d60':'#ad7754'}"/>
+                    <path d="M6 11L11 6L16 11L11 16Z"
+                        fill="#e8d7ba"/>
+                </g>`
+            ),
+
+        'Abstract':
+            rect('#e9c6ad')+
+            `<path d="M0 0Q90 15 30 80H0Z" fill="#355a63"/>
+             <path d="M30 0Q120 10 75 55T120 80V0Z"
+                fill="#b36c5d"/>
+             <path d="M0 50Q65 0 120 60"
+                stroke="#e2b960" stroke-width="13" fill="none"/>
+             <circle cx="78" cy="24" r="17" fill="#e7e0ce"/>
+             <path d="M20 0Q90 50 10 80"
+                stroke="#423a46" stroke-width="3" fill="none"/>`,
+
+        'Marble':
+            rect('#eeeae3')+
+            `<g fill="none">
+                <path d="M-10 0C50 0 20 25 70 35
+                    S80 60 130 70"
+                    stroke="#8f9295" stroke-width="5" opacity=".3"/>
+                <path d="M-10 0C50 0 20 25 70 35
+                    S80 60 130 70"
+                    stroke="#676e75" stroke-width="1.2"/>
+                <path d="M15 -5Q80 20 50 45T110 90"
+                    stroke="#b6a99d" stroke-width="2"/>
+                <path d="M0 50Q30 15 65 70T130 20"
+                    stroke="#a5a7a5" stroke-width=".8"/>
+                <path d="M40 30Q70 0 90 12"
+                    stroke="#969b9c" stroke-width=".6"/>
+            </g>`,
+
+        'Ombre':
+            `<defs>
+                <linearGradient id="${uid}ombre" x1="0" y1="0"
+                                x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f4e5e7"/>
+                    <stop offset="35%" stop-color="#cf9abb"/>
+                    <stop offset="70%" stop-color="#865a99"/>
+                    <stop offset="100%" stop-color="#372b65"/>
+                </linearGradient>
+             </defs>
+             <rect width="120" height="80"
+                   fill="url(#${uid}ombre)"/>`,
+
+        'Camouflage':
+            rect('#89936c')+
+            `<path d="M0 0Q50 20 20 40T0 80Z"
+                fill="#48563c"/>
+             <path d="M60 0Q25 40 80 45T120 20V0Z"
+                fill="#655844"/>
+             <path d="M30 80Q45 35 90 65L120 80Z"
+                fill="#b6ab84"/>
+             <path d="M100 0Q65 25 110 45L120 30Z"
+                fill="#333d30"/>`,
+
+        'African Print':
+            rect('#d8a137')+
+            repeat(15,i=>
+                `<g transform="translate(${i%5*27} ${Math.floor(i/5)*30})">
+                    <circle cx="12" cy="12" r="12"
+                        fill="#263c56" stroke="#9e4238"/>
+                    <circle cx="12" cy="12" r="8"
+                        fill="none" stroke="#e9c56c" stroke-width="2"/>
+                    <path d="M12 2L15 9L22 12L15 15
+                        L12 22L9 15L2 12L9 9Z"
+                        fill="#b54b38"/>
+                </g>`
+            ),
+
+        'Ankara':
+            rect('#294b58')+
+            repeat(12,i=>
+                `<g transform="translate(${i%4*33} ${Math.floor(i/4)*30})">
+                    <path d="M15 0Q40 15 15 30Q-10 15 15 0Z"
+                        fill="#dc813d" stroke="#e9c66e"/>
+                    <path d="M15 4V26M15 10L5 15M15 18L25 15"
+                        stroke="#293c4a" stroke-width="2" fill="none"/>
+                </g>`
+            ),
+
+        'Kente':
+            rect('#d8a42e')+
+            repeat(24,i=>{
+                const x=i%6*20;
+                const y=Math.floor(i/6)*20;
+                return `<g transform="translate(${x} ${y})">
+                    <rect width="20" height="20"
+                        fill="${['#dca62b','#b83c32','#36704c','#26382e'][i%4]}"/>
+                    <path d="M0 4H20M0 10H20M0 16H20"
+                        stroke="#e7c77c" stroke-width="2"/>
+                    <path d="M5 0V20M15 0V20"
+                        stroke="#262c28" stroke-width="2"/>
+                </g>`;
+            }),
+
+        'Madras':
+            rect('#e6d7a7')+
+            `<g opacity=".65">
+                <path d="M10 0V80M75 0V80"
+                    stroke="#d87e5a" stroke-width="24"/>
+                <path d="M35 0V80M100 0V80"
+                    stroke="#477f82" stroke-width="14"/>
+                <path d="M0 12H120M0 58H120"
+                    stroke="#b74855" stroke-width="18"/>
+                <path d="M0 32H120M0 78H120"
+                    stroke="#e3af46" stroke-width="12"/>
+                <path d="M22 0V80M90 0V80M0 45H120"
+                    stroke="#f8eee1" stroke-width="3"/>
+            </g>`
+    };
+
+    const pattern=Object.prototype.hasOwnProperty.call(
+        patterns,name
+    ) ? patterns[name] : rect('#bcb4a5')+
+        `<path d="M0 80L120 0M0 0L120 80"
+            stroke="#847b6c" stroke-width="1"/>`;
+
+    return `<svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 120 80"
+                 preserveAspectRatio="xMidYMid slice">
+                 ${pattern}
+            </svg>`;
+}
+
+/* COLOR SWATCHES */
+
+function makeSwatch(color,mini=false) {
+
+    const node=element(
+        'div',
+        mini?'mini-color':'swatch'
+    );
+
+    node.title=
+        color.name_fr+' / '+color.name_en;
+
+    if(color.item_type==='pattern') {
+
+        const url=safeUrl(color.image_url);
+
+        if(url) {
+
+            const image=document.createElement('img');
+
+            image.loading='lazy';
+
+            image.alt=colorName(color);
+
+            image.referrerPolicy='no-referrer';
+
+            image.onerror=()=>{
+
+                node.innerHTML=patternSvg(
+                    color.name_en
+                );
+
+            };
+
+            image.src=url;
+
+            node.append(image);
+
+        } else {
+
+            node.innerHTML=patternSvg(
+                color.name_en
+            );
+
+        }
+
+    } else {
+
+        node.style.backgroundColor=validHex(
+            color.hex_code
+        );
+
+    }
+
+    return node;
+}
+
+function outfitCard(color) {
+
+    const card=element(
+        'div',
+        'outfit-card'
+    );
+
+    const info=element(
+        'div',
+        'outfit-name'
+    );
+
+    info.append(
+
+        element(
+            'strong',
+            '',
+            colorName(color)
+        ),
+
+        element(
+            'small',
+            '',
+            tr(
+                color.name_en,
+                color.name_fr
+            )
+        )
+
+    );
+
+    card.append(
+        makeSwatch(color),
+        info
+    );
+
+    return card;
+}
+
+/* COLOR LIBRARY */
+
+function populateFamilies() {
+
+    const filter=$('familyFilter').value;
+
+    const previous=$('newColorFamily').value;
+
+    $('familyFilter').replaceChildren(
+
+        new Option(
+            tr(
+                'Toutes les familles',
+                'All families'
+            ),
+            ''
+        )
+
+    );
+
+    $('newColorFamily').replaceChildren();
+
+    Object.entries(families).forEach(
+        ([key,labels])=>{
+
+            const label=tr(
+                labels[0],
+                labels[1]
+            );
+
+            $('familyFilter').append(
+                new Option(label,key)
+            );
+
+            $('newColorFamily').append(
+                new Option(label,key)
+            );
+
+        }
+    );
+
+    $('familyFilter').value=filter;
+
+    $('newColorFamily').value=
+        previous || 'Purple';
+}
+
+function renderLibrary() {
+
+    const search=normalize(
+        $('librarySearch').value
+    );
+
+    const family=$('familyFilter').value;
+
+    const filtered=colors.filter(color=>
+
+        (!family || color.family===family) &&
+
+        normalize(
+
+            color.name_fr+' '+
+            color.name_en+' '+
+            (color.hex_code || '')
+
+        ).includes(search)
+
+    );
+
+    $('libraryCount').textContent=
+
+        filtered.length+' / '+colors.length+' '+
+
+        tr(
+            'couleurs et motifs',
+            'colors and patterns'
+        );
+
+    $('libraryGrid').replaceChildren(
+        ...filtered.map(outfitCard)
+    );
+
+    if(!filtered.length) {
+
+        $('libraryGrid').append(
+
+            element(
+                'p',
+                'empty',
+                tr(
+                    'Aucun résultat',
+                    'No results'
+                )
+            )
+
+        );
+
+    }
+}
+
+function toggleColorForm() {
+
+    if(!isAdmin || saving) return;
+
+    $('colorForm').hidden=
+        !$('colorForm').hidden;
+}
+
+function updateColorForm() {
+
+    const pattern=
+        $('newColorType').value==='pattern';
+
+    $('hexField').hidden=pattern;
+
+    $('newColorFamily').value=
+        pattern?'Classic':'Purple';
+}
+
+/* ADD CUSTOM COLORS AND PATTERNS */
+
+$('colorForm').addEventListener(
+    'submit',
+    async event=>{
+
+        event.preventDefault();
+
+        if(!isAdmin || saving) return;
+
+        const image=
+            $('newColorImage').value.trim();
+
+        if(image && !safeUrl(image)) {
+
+            showToast(
+                tr(
+                    'Utilisez une URL HTTPS.',
+                    'Use an HTTPS URL.'
+                )
+            );
+
+            return;
+        }
+
+        const type=$('newColorType').value;
+
+        const nameFr=
+            $('newColorFr').value.trim();
+
+        const nameEn=
+            $('newColorEn').value.trim();
+
+        if(!nameFr || !nameEn) {
+
+            showToast(
+                tr(
+                    'Veuillez entrer les deux noms.',
+                    'Please enter both names.'
+                )
+            );
+
+            return;
+        }
+
+        const payload={
+
+            name_fr:nameFr,
+
+            name_en:nameEn,
+
+            item_type:type,
+
+            hex_code:type==='color'
+
+                ? $('newColorHex').value
+
+                : null,
+
+            family:$('newColorFamily').value,
+
+            image_url:image
+
+                ? safeUrl(image)
+
+                : null,
+
+            styling_fr:
+                $('newColorStyleFr').value.trim()
+                || null,
+
+            styling_en:
+                $('newColorStyleEn').value.trim()
+                || null
+
+        };
+
+        const submitButton=
+            $('colorForm').querySelector(
+                'button[type="submit"]'
+            );
+
+        submitButton.disabled=true;
+
+        try {
+
+            await checked(
+
+                db.from('outfit_library')
+                    .insert(payload)
+
+            );
+
+            colors=await fetchAll(()=>
+
+                db.from('outfit_library')
+                    .select('*')
+                    .order('name_en')
+                    .order('id')
+
+            );
+
+            $('colorForm').reset();
+
+            $('colorForm').hidden=true;
+
+            updateColorForm();
+
+            renderLibrary();
+
+            renderColorPicker();
+
+            showToast(
+                tr(
+                    'Couleur ou motif ajouté.',
+                    'Color or pattern added.'
+                )
+            );
+
+        } catch(error) {
+
+            showError(error);
+
+        } finally {
+
+            submitButton.disabled=false;
+
+        }
+
+    }
+);
+    /* REALISTIC LOOKBOOK GALLERIES */
+
+function createLookbookGallery(images) {
+
+    const gallery=element(
+        'div',
+        'lookbook-gallery'
+    );
+
+    if(!images.length) return gallery;
+
+    const track=element(
+        'div',
+        'lookbook-track'
+    );
+
+    let currentIndex=0;
+
+    images.forEach((item,index)=>{
+
+        const slide=element(
+            'figure',
+            'lookbook-slide'
+        );
+
+        const image=createPhoto(
+            item.url,
+            item.caption
+        );
+
+        image.addEventListener(
+            'error',
+            ()=>{
+
+                const fallback=element(
+                    'div',
+                    'image-error'
+                );
+
+                fallback.append(
+
+                    icon('image-off'),
+
+                    element(
+                        'p',
+                        '',
+                        tr(
+                            'Cette photo est temporairement indisponible.',
+                            'This photo is temporarily unavailable.'
+                        )
+                    )
+
+                );
+
+                image.replaceWith(fallback);
+
+                icons();
+
+            },
+            {once:true}
+        );
+
+        slide.append(image);
+
+        if(item.caption) {
+
+            slide.append(
+
+                element(
+                    'figcaption',
+                    '',
+                    item.caption
+                )
+
+            );
+
+        }
+
+        track.append(slide);
+
+    });
+
+    gallery.append(track);
+
+    if(images.length>1) {
+
+        const controls=element(
+            'div',
+            'lookbook-controls'
+        );
+
+        const counter=element(
+            'span',
+            'lookbook-counter',
+            `1 / ${images.length}`
+        );
+
+        function goTo(index) {
+
+            currentIndex=
+                (index+images.length)%images.length;
+
+            const slide=
+                track.children[currentIndex];
+
+            track.scrollTo({
+
+                left:slide.offsetLeft-
+                    track.children[0].offsetLeft,
+
+                behavior:window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                ).matches?'auto':'smooth'
+
+            });
+
+            counter.textContent=
+                `${currentIndex+1} / ${images.length}`;
+
+        }
+
+        const previous=button(
+            '‹',
+            ()=>goTo(currentIndex-1),
+            ''
+        );
+
+        previous.setAttribute(
+            'aria-label',
+            tr(
+                'Photo précédente',
+                'Previous photo'
+            )
+        );
+
+        const next=button(
+            '›',
+            ()=>goTo(currentIndex+1),
+            ''
+        );
+
+        next.setAttribute(
+            'aria-label',
+            tr(
+                'Photo suivante',
+                'Next photo'
+            )
+        );
+
+        track.addEventListener(
+            'scroll',
+            ()=>{
+
+                let closest=0;
+                let distance=Infinity;
+
+                Array.from(track.children)
+                    .forEach((slide,index)=>{
+
+                        const position=
+                            slide.offsetLeft-
+                            track.children[0].offsetLeft;
+
+                        const difference=Math.abs(
+                            position-track.scrollLeft
+                        );
+
+                        if(difference<distance) {
+
+                            distance=difference;
+
+                            closest=index;
+
+                        }
+
+                    });
+
+                currentIndex=closest;
+
+                counter.textContent=
+                    `${currentIndex+1} / ${images.length}`;
+
+            },
+            {passive:true}
+        );
+
+        controls.append(
+            previous,
+            counter,
+            next
+        );
+
+        gallery.append(controls);
+
+    }
+
+    return gallery;
+}
+
+/* OUTFIT STYLING SUGGESTIONS */
+
+function getStyleSuggestions(outfits,gender) {
+
+    const solidColors=outfits.filter(
+        color=>color.item_type!=='pattern'
+    );
+
+    const patterns=outfits.filter(
+        color=>color.item_type==='pattern'
+    );
+
+    const primary=solidColors[0]
+        ? colorName(solidColors[0])
+        : tr('ton neutre','neutral tone');
+
+    const secondary=solidColors[1]
+        ? colorName(solidColors[1])
+        : null;
+
+    const accent=solidColors[2]
+        ? colorName(solidColors[2])
+        : null;
+
+    const pattern=patterns[0]
+        ? colorName(patterns[0])
+        : null;
+
+    let first='';
+    let second='';
+
+    if(gender==='men') {
+
+        if(secondary) {
+
+            first=tr(
+
+                `Costume ${primary}, chemise ${secondary}, avec des chaussures habillées.`,
+
+                `${primary} suit, ${secondary} shirt, paired with dress shoes.`
+
+            );
+
+            second=tr(
+
+                `Blazer ${secondary}, pantalon ${primary} et accessoires assortis.`,
+
+                `${secondary} blazer, ${primary} trousers and coordinated accessories.`
+
+            );
+
+        } else {
+
+            first=tr(
+
+                `Costume ${primary} avec une chemise blanche ou neutre et des chaussures élégantes.`,
+
+                `${primary} suit with a white or neutral shirt and elegant shoes.`
+
+            );
+
+            second=tr(
+
+                `Chemise ${primary}, pantalon habillé neutre et blazer assorti.`,
+
+                `${primary} shirt, neutral dress trousers and a coordinated blazer.`
+
+            );
+
+        }
+
+        if(accent) {
+
+            first+=' '+tr(
+
+                `Ajoutez une cravate ou une pochette ${accent}.`,
+
+                `Add a ${accent} tie or pocket square.`
+
+            );
+
+        }
+
+        if(pattern) {
+
+            second+=' '+tr(
+
+                `Intégrez le motif ${pattern} dans la cravate, la chemise ou la pochette.`,
+
+                `Incorporate the ${pattern} pattern into the tie, shirt or pocket square.`
+
+            );
+
+        }
+
+    } else {
+
+        if(secondary) {
+
+            first=tr(
+
+                `Robe élégante ${primary}, accompagnée d'accessoires ${secondary}.`,
+
+                `Elegant ${primary} dress paired with ${secondary} accessories.`
+
+            );
+
+            second=tr(
+
+                `Blouse ${secondary} avec une jupe ou un pantalon habillé ${primary}.`,
+
+                `${secondary} blouse with a ${primary} skirt or dress trousers.`
+
+            );
+
+        } else {
+
+            first=tr(
+
+                `Robe élégante ${primary} avec des chaussures et accessoires neutres.`,
+
+                `Elegant ${primary} dress with neutral shoes and accessories.`
+
+            );
+
+            second=tr(
+
+                `Ensemble habillé ${primary}, avec une blouse ou un blazer assorti.`,
+
+                `Dressy ${primary} ensemble with a coordinated blouse or blazer.`
+
+            );
+
+        }
+
+        if(accent) {
+
+            first+=' '+tr(
+
+                `Complétez la tenue avec des accessoires ${accent}.`,
+
+                `Complete the outfit with ${accent} accessories.`
+
+            );
+
+        }
+
+        if(pattern) {
+
+            second+=' '+tr(
+
+                `Intégrez le motif ${pattern} dans une blouse, une jupe ou un foulard.`,
+
+                `Incorporate the ${pattern} pattern into a blouse, skirt or scarf.`
+
+            );
+
+        }
+
+    }
+
+    return [first,second];
+}
+
+/* INSPIRATION CARDS */
+
+function inspirationCard(schedule,gender) {
+
+    const outfits=schedule.outfits || [];
+
+    const images=getInspirationImages(
+        schedule,
+        gender
+    );
+
+    const card=element(
+        'article',
+        'inspiration'
+    );
+
+    const heading=element(
+        'div',
+        'inspiration-info'
+    );
+
+    heading.append(
+
+        element(
+            'div',
+            'section-label',
+            tr(
+                'Collection du dimanche',
+                'Sunday collection'
+            )
+        ),
+
+        element(
+            'h3',
+            '',
+            gender==='men'
+
+                ? tr(
+                    'Élégance masculine',
+                    "Gentlemen's elegance"
+                )
+
+                : tr(
+                    'Élégance féminine',
+                    "Ladies' elegance"
+                )
+        )
+
+    );
+
+    card.append(heading);
+
+    if(images.length) {
+
+        card.append(
+            createLookbookGallery(images)
+        );
+
+    }
+
+    const info=element(
+        'div',
+        'inspiration-info'
+    );
+
+    if(outfits.length) {
+
+        info.append(
+
+            element(
+                'div',
+                'section-label',
+                tr(
+                    'Palette du dimanche',
+                    'Sunday palette'
+                )
+            )
+
+        );
+
+        const palette=element(
+            'div',
+            'mini-colors'
+        );
+
+        outfits.forEach(color=>{
+
+            palette.append(
+                makeSwatch(color,true)
+            );
+
+        });
+
+        info.append(palette);
+
+        info.append(
+
+            element(
+                'p',
+                '',
+                outfits.map(colorName).join(' • ')
+            )
+
+        );
+
+        const suggestions=getStyleSuggestions(
+            outfits,
+            gender
+        );
+
+        suggestions.forEach((text,index)=>{
+
+            const option=element(
+                'div',
+                'style-option'
+            );
+
+            option.append(
+
+                element(
+                    'strong',
+                    '',
+                    tr(
+                        'OPTION',
+                        'OPTION'
+                    )+' '+(index+1)
+                ),
+
+                element(
+                    'p',
+                    '',
+                    text
+                )
+
+            );
+
+            info.append(option);
+
+        });
+
+        outfits.forEach(color=>{
+
+            const advice=tr(
+                color.styling_fr,
+                color.styling_en
+            );
+
+            if(!advice) return;
+
+            const option=element(
+                'div',
+                'style-option'
+            );
+
+            option.append(
+
+                element(
+                    'strong',
+                    '',
+                    colorName(color)
+                ),
+
+                element(
+                    'p',
+                    '',
+                    advice
+                )
+
+            );
+
+            info.append(option);
+
+        });
+
+    }
+
+    card.append(info);
+
+    return card;
+}
+
+function renderInspirations(schedule) {
+
+    const grid=element(
+        'div',
+        'inspiration-grid'
+    );
+
+    grid.append(
+
+        inspirationCard(
+            schedule,
+            'men'
+        ),
+
+        inspirationCard(
+            schedule,
+            'women'
+        )
+
+    );
+
+    return grid;
+}
+
+/* LIVE ADMIN PREVIEW */
+
+function renderLivePreview() {
+
+    const container=$('livePreview');
+
+    if(!container) return;
+
+    container.replaceChildren();
+
+    const outfits=selectedColorIds
+
+        .map(id=>
+            colors.find(color=>color.id===id)
+        )
+
+        .filter(Boolean);
+
+    const men=inspirationImages.men
+
+        .filter(item=>safeUrl(item.url))
+
+        .map(item=>({
+
+            url:safeUrl(item.url),
+
+            caption:item.caption || ''
+
+        }));
+
+    const women=inspirationImages.women
+
+        .filter(item=>safeUrl(item.url))
+
+        .map(item=>({
+
+            url:safeUrl(item.url),
+
+            caption:item.caption || ''
+
+        }));
+
+    if(
+        !outfits.length &&
+        !men.length &&
+        !women.length
+    ) {
+
+        container.append(
+
+            element(
+                'p',
+                'notice',
+                tr(
+
+                    'Sélectionnez les couleurs ou ajoutez des photos pour afficher les inspirations.',
+
+                    'Select colors or add photos to display outfit inspirations.'
+
+                )
+            )
+
+        );
+
+        return;
+
+    }
+
+    const previewSchedule={
+
+        outfits,
+
+        inspiration_men_images:men,
+
+        inspiration_women_images:women
+
+    };
+
+    container.append(
+
+        renderInspirations(previewSchedule)
+
+    );
+
+    icons();
+}
+
+/* COLOR SELECTION */
+
+function toggleColor(id) {
+
+    if(!isAdmin || saving) return;
+
+    if(selectedColorIds.includes(id)) {
+
+        selectedColorIds=
+            selectedColorIds.filter(
+                value=>value!==id
+            );
+
+    } else {
+
+        selectedColorIds.push(id);
+
+    }
+
+    renderColorPicker();
+}
+
+function renderColorPicker() {
+
+    const selected=$('selectedColors');
+
+    const picker=$('colorPicker');
+
+    if(!selected || !picker) return;
+
+    selected.replaceChildren();
+
+    selectedColorIds.forEach(id=>{
+
+        const color=colors.find(
+            item=>item.id===id
+        );
+
+        if(!color) return;
+
+        const chip=element(
+            'div',
+            'color-chip'
+        );
+
+        const remove=button(
+            '×',
+            ()=>toggleColor(id),
+            ''
+        );
+
+        remove.setAttribute(
+            'aria-label',
+            tr(
+                'Retirer ',
+                'Remove '
+            )+colorName(color)
+        );
+
+        chip.append(
+
+            makeSwatch(color,true),
+
+            element(
+                'span',
+                '',
+                colorName(color)
+            ),
+
+            remove
+
+        );
+
+        selected.append(chip);
+
+    });
+
+    if(!selectedColorIds.length) {
+
+        selected.append(
+
+            element(
+                'p',
+                'library-count',
+                tr(
+
+                    'Aucune couleur sélectionnée.',
+
+                    'No colors selected.'
+
+                )
+            )
+
+        );
+
+    }
+
+    const search=normalize(
+        $('pickerSearch').value
+    );
+
+    const filtered=colors.filter(color=>
+
+        normalize(
+
+            color.name_fr+' '+
+            color.name_en+' '+
+            (color.family || '')+' '+
+            (color.hex_code || '')
+
+        ).includes(search)
+
+    );
+
+    picker.replaceChildren();
+
+    filtered.forEach(color=>{
+
+        const selected=
+            selectedColorIds.includes(color.id);
+
+        const item=button(
+
+            '',
+
+            ()=>toggleColor(color.id),
+
+            selected?'selected':''
+
+        );
+
+        item.setAttribute(
+            'aria-pressed',
+            String(selected)
+        );
+
+        item.append(
+
+            makeSwatch(color),
+
+            element(
+                'span',
+                '',
+                colorName(color)
+            )
+
+        );
+
+        picker.append(item);
+
+    });
+
+    if(!filtered.length) {
+
+        picker.append(
+
+            element(
+                'p',
+                'empty',
+                tr(
+                    'Aucun résultat',
+                    'No results'
+                )
+            )
+
+        );
+
+    }
+
+    renderLivePreview();
+}
+
+/* TEAM SELECTION */
+
+function addTeamSlot(assignment) {
+
+    if(!isAdmin || saving) return;
+
+    if($('eventType').value!=='special') return;
+
+    if(!['backup','reserve'].includes(assignment)) return;
+
+    teamSlots.push({
+
+        assignment,
+
+        member_id:''
+
+    });
+
+    renderTeamSelectors();
+}
+
+function removeTeamSlot(index) {
+
+    if(!isAdmin || saving) return;
+
+    if($('eventType').value!=='special') return;
+
+    teamSlots.splice(index,1);
+
+    renderTeamSelectors();
+}
+
+function changeEventType() {
+
+    if(saving) return;
+
+    const regular=
+        $('eventType').value==='regular';
+
+    $('arrivalTime').readOnly=regular;
+
+    if(regular) {
+
+        $('arrivalTime').value='09:30';
+
+        const backups=teamSlots.filter(
+            slot=>slot.assignment==='backup'
+        ).slice(0,5);
+
+        const reserves=teamSlots.filter(
+            slot=>slot.assignment==='reserve'
+        ).slice(0,1);
+
+        while(backups.length<5) {
+
+            backups.push({
+
+                assignment:'backup',
+
+                member_id:''
+
+            });
+
+        }
+
+        while(reserves.length<1) {
+
+            reserves.push({
+
+                assignment:'reserve',
+
+                member_id:''
+
+            });
+
+        }
+
+        teamSlots=[
+            ...backups,
+            ...reserves
+        ];
+
+    }
+
+    renderTeamSelectors();
+}
+
+function renderTeamSelectors() {
+
+    const regular=
+        $('eventType').value==='regular';
+
+    $('addBackupButton').hidden=regular;
+
+    $('addReserveButton').hidden=regular;
+
+    $('backupSelectors').replaceChildren();
+
+    $('reserveSelectors').replaceChildren();
+
+    const positions={
+
+        backup:0,
+
+        reserve:0
+
+    };
+
+    teamSlots.forEach((slot,index)=>{
+
+        positions[slot.assignment]++;
+
+        const row=element(
+            'div',
+            'team-select-row'
+        );
+
+        const label=element(
+
+            'label',
+
+            '',
+
+            (
+
+                slot.assignment==='backup'
+
+                    ? 'Backup'
+
+                    : tr(
+                        'Réserve',
+                        'Reserve'
+                    )
+
+            )+' '+positions[slot.assignment]
+
+        );
+
+        const select=document.createElement(
+            'select'
+        );
+
+        select.setAttribute(
+            'aria-label',
+            label.textContent
+        );
+
+        select.append(
+
+            new Option(
+
+                tr(
+                    'Sélectionner un membre',
+                    'Select a member'
+                ),
+
+                ''
+
+            )
+
+        );
+
+        const assigned=new Set(
+
+            teamSlots
+
+                .filter((_,i)=>i!==index)
+
+                .map(item=>item.member_id)
+
+                .filter(Boolean)
+
+        );
+
+        members.forEach(member=>{
+
+            const option=new Option(
+
+                nameOf(member)+
+
+                (member.voice_type
+
+                    ? ' — '+member.voice_type
+
+                    : ''),
+
+                member.id
+
+            );
+
+            option.disabled=
+                assigned.has(member.id);
+
+            select.append(option);
+
+        });
+
+        if(
+
+            slot.member_id &&
+
+            !members.some(
+                member=>member.id===slot.member_id
+            )
+
+        ) {
+
+            select.append(
+
+                new Option(
+
+                    tr(
+                        'Membre indisponible',
+                        'Unavailable member'
+                    ),
+
+                    slot.member_id
+
+                )
+
+            );
+
+        }
+
+        select.value=slot.member_id || '';
+
+        select.addEventListener(
+            'change',
+            ()=>{
+
+                slot.member_id=select.value;
+
+                renderTeamSelectors();
+
+            }
+        );
+
+        row.append(
+            label,
+            select
+        );
+
+        if(!regular) {
+
+            row.append(
+
+                button(
+
+                    '×',
+
+                    ()=>removeTeamSlot(index),
+
+                    'btn danger small'
+
+                )
+
+            );
+
+        }
+
+        const container=$(
+
+            slot.assignment==='backup'
+
+                ? 'backupSelectors'
+
+                : 'reserveSelectors'
+
+        );
+
+        container.append(row);
+
+    });
+
+    const backupCount=teamSlots.filter(
+
+        slot=>
+
+            slot.assignment==='backup' &&
+
+            slot.member_id
+
+    ).length;
+
+    const reserveCount=teamSlots.filter(
+
+        slot=>
+
+            slot.assignment==='reserve' &&
+
+            slot.member_id
+
+    ).length;
+
+    $('teamCount').textContent=
+
+        tr(
+            'Équipe sélectionnée : ',
+            'Selected team: '
+        )+
+
+        backupCount+' '+
+
+        tr('backup(s)','backup(s)')+
+
+        ' • '+reserveCount+' '+
+
+        tr('réserviste(s)','reserve(s)');
+
+}
+    /* CURRENT SUNDAY AND TEAM DISPLAY */
+
+function emptyState(message,iconName='calendar-days') {
+    const box=element('div','glass empty');
+    box.append(icon(iconName),element('p','',message));
+    return box;
+}
+
+function getCurrentSchedule() {
+    const published=schedules.filter(s=>s.published);
+
+    return published.find(s=>s.id===selectedScheduleId)
+        || published.find(s=>s.service_date>=today())
+        || null;
+}
+
+function openSchedule(id) {
+    selectedScheduleId=id;
+    openTab('current');
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function createMemberAvatar(person) {
+    const avatar=element('div','avatar');
+
+    avatar.textContent=(
+        (person.first_name || '').charAt(0)+
+        (person.last_name || '').charAt(0)
+    ).toUpperCase() || 'G';
+
+    if(person.profile_photo) {
+        db.storage
+            .from('profile-photos')
+            .createSignedUrl(person.profile_photo,300)
+            .then(({data,error})=>{
+                if(error || !data?.signedUrl) return;
+
+                const image=document.createElement('img');
+
+                image.alt=nameOf(person);
+                image.loading='lazy';
+
+                image.onload=()=>{
+                    avatar.replaceChildren(image);
+                };
+
+                image.src=data.signedUrl;
+            })
+            .catch(console.error);
+    }
+
+    return avatar;
+}
+
+function createMemberRow(person) {
+    const row=element('div','member-row');
+    const details=element('div','member-details');
+
+    details.append(
+        element('strong','',nameOf(person)),
+        element('small','',person.voice_type || '')
+    );
+
+    row.append(createMemberAvatar(person),details);
+
+    if(person.response) {
+        row.append(
+            element(
+                'span',
+                'badge '+person.response,
+                statusName(person.response)
+            )
+        );
+    }
+
+    return row;
+}
+
+function createTeamGroup(team,assignment) {
+    const group=element('div');
+
+    group.append(
+        element(
+            'h3',
+            '',
+            assignment==='backup'
+                ? tr('Équipe de backup','Backup team')
+                : tr('Réservistes','Reserves')
+        )
+    );
+
+    const assigned=team.filter(
+        person=>person.assignment===assignment
+    );
+
+    if(!assigned.length) {
+        group.append(
+            element(
+                'p',
+                'notice',
+                tr(
+                    'Aucun membre assigné.',
+                    'No members assigned.'
+                )
+            )
+        );
+    }
+
+    assigned.forEach(person=>{
+        group.append(createMemberRow(person));
+    });
+
+    return group;
+}
+
+function createPersonalAssignment(person,schedule) {
+    const box=element('div','personal-assignment');
+
+    box.append(
+        element(
+            'div',
+            'section-label',
+            tr('Votre participation','Your participation')
+        ),
+
+        element(
+            'h3',
+            '',
+            person.assignment==='backup'
+                ? tr(
+                    'Vous êtes dans l’équipe de backup',
+                    'You are on the backup team'
+                )
+                : tr(
+                    'Vous êtes réserviste',
+                    'You are a reserve'
+                )
+        ),
+
+        element(
+            'p',
+            '',
+            tr('Votre réponse : ','Your response: ')+
+            statusName(person.response || 'pending')
+        )
+    );
+
+    if(schedule.service_date>=today()) {
+        const actions=element('div','actions');
+
+        const confirmButton=button(
+            tr('Je confirme','I confirm'),
+            ()=>respondToAssignment(
+                person.assignment_id,
+                'confirmed'
+            )
+        );
+
+        const declineButton=button(
+            tr('Je suis indisponible','I am unavailable'),
+            ()=>respondToAssignment(
+                person.assignment_id,
+                'declined'
+            ),
+            'btn danger'
+        );
+
+        confirmButton.disabled=
+            responding || person.response==='confirmed';
+
+        declineButton.disabled=
+            responding || person.response==='declined';
+
+        actions.append(confirmButton,declineButton);
+
+        box.append(actions);
+    }
+
+    return box;
+}
+
+async function respondToAssignment(id,response) {
+    if(responding) return;
+
+    const accepted=window.confirm(
+        response==='confirmed'
+            ? tr(
+                'Confirmez-vous votre disponibilité ?',
+                'Confirm your availability?'
+            )
+            : tr(
+                'Confirmez-vous votre indisponibilité ?',
+                'Confirm that you are unavailable?'
+            )
+    );
+
+    if(!accepted) return;
+
+    responding=true;
+
+    try {
+        await checked(
+            db.rpc('respond_to_sunday',{
+                p_assignment_id:id,
+                p_response:response
+            })
+        );
+
+        showToast(
+            tr(
+                'Votre réponse a été enregistrée.',
+                'Your response has been saved.'
+            )
+        );
+
+    } catch(error) {
+        showError(error);
+
+    } finally {
+        responding=false;
+
+        if(activeTab==='current') {
+            renderCurrent();
+        }
+    }
+}
+
+async function renderCurrent() {
+    const version=++renderingVersion;
+    const container=$('currentView');
+
+    container.replaceChildren();
+
+    const schedule=getCurrentSchedule();
+
+    if(!schedule) {
+        container.append(
+            emptyState(
+                tr(
+                    'Aucun programme à venir pour le moment.',
+                    'No upcoming service has been scheduled yet.'
+                )
+            )
+        );
+
+        icons();
+        return;
+    }
+
+    const service=element('div','glass panel');
+
+    const heading=element('div','service-heading');
+
+    heading.append(
+        element(
+            'div',
+            'section-label',
+            schedule.event_type==='special'
+                ? tr('Événement spécial','Special event')
+                : tr('Culte du dimanche','Sunday service')
+        ),
+
+        element('h2','',scheduleTitle(schedule)),
+
+        element('p','',formatDate(schedule.service_date))
+    );
+
+    const arrival=element('div','arrival');
+
+    const arrivalText=element('div');
+
+    arrivalText.append(
+        element(
+            'small',
+            '',
+            tr(
+                'HEURE D’ARRIVÉE OBLIGATOIRE',
+                'MANDATORY ARRIVAL TIME'
+            )
+        ),
+
+        element(
+            'strong',
+            '',
+            formatTime(schedule.arrival_time)
+        )
+    );
+
+    arrival.append(icon('clock'),arrivalText);
+
+    service.append(heading,arrival);
+
+    service.append(
+        element(
+            'div',
+            'section-label',
+            tr('Code vestimentaire','Dress code')
+        ),
+
+        element(
+            'h2',
+            '',
+            tr(
+                'Les couleurs du dimanche',
+                'Sunday colors'
+            )
+        )
+    );
+
+    const outfitGrid=element('div','outfit-grid');
+
+    (schedule.outfits || []).forEach(color=>{
+        outfitGrid.append(outfitCard(color));
+    });
+
+    service.append(outfitGrid);
+
+    container.append(service);
+
+    /* Real photo lookbook */
+
+    const lookbook=element('div','glass panel');
+
+    lookbook.append(
+        element(
+            'div',
+            'section-label',
+            tr('Style & élégance','Style & elegance')
+        ),
+
+        element(
+            'h2',
+            '',
+            tr(
+                'Inspirations vestimentaires',
+                'Outfit inspirations'
+            )
+        ),
+
+        renderInspirations(schedule)
+    );
+
+    container.append(lookbook);
+
+    /* Instructions */
+
+    const instructions=tr(
+        schedule.instructions_fr,
+        schedule.instructions_en
+    ) || schedule.instructions_fr
+      || schedule.instructions_en;
+
+    if(instructions) {
+        const instructionPanel=element('div','glass panel');
+
+        const content=element('p','',instructions);
+
+        content.style.whiteSpace='pre-wrap';
+        content.style.lineHeight='1.9';
+        content.style.overflowWrap='anywhere';
+
+        instructionPanel.append(
+            element(
+                'h2',
+                '',
+                tr(
+                    'Instructions importantes',
+                    'Important instructions'
+                )
+            ),
+            content
+        );
+
+        container.append(instructionPanel);
+    }
+
+    /* Team */
+
+    const teamPanel=element('div','glass panel');
+
+    teamPanel.append(
+        element(
+            'div',
+            'section-label',
+            tr('Une équipe unie','One united team')
+        ),
+
+        element(
+            'h2',
+            '',
+            tr(
+                'Équipe du dimanche',
+                'Sunday team'
+            )
+        )
+    );
+
+    const teamContent=element('div');
+
+    teamContent.append(
+        element(
+            'p',
+            'notice',
+            tr(
+                'Chargement de l’équipe...',
+                'Loading team...'
+            )
+        )
+    );
+
+    teamPanel.append(teamContent);
+    container.append(teamPanel);
+
+    icons();
+
+    try {
+        const team=await checked(
+            db.rpc('get_sunday_team',{
+                p_schedule_id:schedule.id
+            })
+        ) || [];
+
+        if(
+            version!==renderingVersion ||
+            activeTab!=='current'
+        ) return;
+
+        teamContent.replaceChildren();
+
+        const personal=team.find(
+            person=>person.member_id===currentUser.id
+        );
+
+        if(personal) {
+            teamContent.append(
+                createPersonalAssignment(personal,schedule)
+            );
+        }
+
+        const groups=element('div','two-columns');
+
+        groups.append(
+            createTeamGroup(team,'backup'),
+            createTeamGroup(team,'reserve')
+        );
+
+        teamContent.append(groups);
+
+        icons();
+
+    } catch(error) {
+        if(version!==renderingVersion) return;
+
+        teamContent.replaceChildren(
+            element(
+                'p',
+                'notice error',
+                tr(
+                    'Impossible de charger l’équipe.',
+                    'Unable to load the team.'
+                )
+            )
+        );
+
+        console.error(error);
+    }
+}
+
+/* CALENDAR, HISTORY AND ADMIN LISTS */
+
+function createScheduleCard(schedule,admin=false) {
+    const card=element('div','glass schedule-card');
+
+    const top=element('div','section-header');
+
+    top.append(
+        element(
+            'div',
+            'section-label',
+            formatDate(schedule.service_date)
+        )
+    );
+
+    if(admin) {
+        top.append(
+            element(
+                'span',
+                'badge '+(schedule.published?'confirmed':''),
+                schedule.published
+                    ? tr('Publié','Published')
+                    : tr('Brouillon','Draft')
+            )
+        );
+    }
+
+    card.append(
+        top,
+        element('h3','',scheduleTitle(schedule)),
+        element(
+            'p',
+            '',
+            tr('Arrivée : ','Arrival: ')+
+            formatTime(schedule.arrival_time)
+        )
+    );
+
+    const palette=element('div','mini-colors');
+
+    (schedule.outfits || []).forEach(color=>{
+        palette.append(makeSwatch(color,true));
+    });
+
+    card.append(palette);
+
+    if(schedule.outfits?.length) {
+        card.append(
+            element(
+                'p',
+                '',
+                schedule.outfits.map(colorName).join(' • ')
+            )
+        );
+    }
+
+    const actions=element('div','actions');
+
+    if(schedule.published) {
+        actions.append(
+            button(
+                tr('Voir le programme','View schedule'),
+                ()=>openSchedule(schedule.id),
+                'btn small'
+            )
+        );
+    }
+
+    if(admin) {
+        actions.append(
+            button(
+                tr('Modifier','Edit'),
+                ()=>editSchedule(schedule.id),
+                'btn secondary small'
+            ),
+
+            button(
+                schedule.published
+                    ? tr('Dépublier','Unpublish')
+                    : tr('Publier','Publish'),
+
+                ()=>togglePublication(schedule.id),
+
+                'btn secondary small'
+            ),
+
+            button(
+                tr('Supprimer','Delete'),
+                ()=>deleteSchedule(schedule.id),
+                'btn danger small'
+            )
+        );
+    }
+
+    card.append(actions);
+
+    return card;
+}
+
+function renderScheduleLists() {
+    const upcoming=schedules.filter(
+        schedule=>
+            schedule.published &&
+            schedule.service_date>=today()
+    );
+
+    const past=schedules.filter(
+        schedule=>
+            schedule.published &&
+            schedule.service_date<today()
+    ).sort(
+        (a,b)=>b.service_date.localeCompare(a.service_date)
+    );
+
+    const calendar=$('calendarView');
+
+    calendar.replaceChildren();
+
+    const calendarHeading=element('div','glass panel');
+
+    calendarHeading.append(
+        element(
+            'h2',
+            '',
+            tr('Cultes à venir','Upcoming services')
+        ),
+
+        element(
+            'p',
+            '',
+            tr(
+                'Préparez-vous pour les prochains cultes.',
+                'Prepare for upcoming services.'
+            )
+        )
+    );
+
+    calendar.append(calendarHeading);
+
+    if(upcoming.length) {
+        upcoming.forEach(schedule=>{
+            calendar.append(createScheduleCard(schedule));
+        });
+    } else {
+        calendar.append(
+            emptyState(
+                tr(
+                    'Aucun culte à venir.',
+                    'No upcoming services.'
+                )
+            )
+        );
+    }
+
+    const history=$('historyView');
+
+    history.replaceChildren();
+
+    const historyHeading=element('div','glass panel');
+
+    historyHeading.append(
+        element(
+            'h2',
+            '',
+            tr(
+                'Historique des cultes',
+                'Service history'
+            )
+        ),
+
+        element(
+            'p',
+            '',
+            tr(
+                'Retrouvez les anciens programmes et les équipes.',
+                'Review past schedules and teams.'
+            )
+        )
+    );
+
+    history.append(historyHeading);
+
+    if(past.length) {
+        past.forEach(schedule=>{
+            history.append(createScheduleCard(schedule));
+        });
+    } else {
+        history.append(
+            emptyState(
+                tr(
+                    'Aucun ancien programme.',
+                    'No past schedules.'
+                ),
+                'history'
+            )
+        );
+    }
+
+    if(isAdmin) {
+        const admin=$('adminSchedules');
+
+        admin.replaceChildren();
+
+        const sorted=[...schedules].sort(
+            (a,b)=>b.service_date.localeCompare(a.service_date)
+        );
+
+        if(sorted.length) {
+            sorted.forEach(schedule=>{
+                admin.append(
+                    createScheduleCard(schedule,true)
+                );
+            });
+        } else {
+            admin.append(
+                element(
+                    'p',
+                    'notice',
+                    tr(
+                        'Créez votre premier programme du dimanche.',
+                        'Create your first Sunday schedule.'
+                    )
+                )
+            );
+        }
+    }
+
+    icons();
+}
+
+/* TAB NAVIGATION */
+
+function openTab(tab) {
+    if(saving) return;
+
+    if(
+        !['current','library','calendar','history','admin']
+            .includes(tab)
+    ) return;
+
+    if(tab==='admin' && !isAdmin) return;
+
+    activeTab=tab;
+
+    renderingVersion++;
+
+    ['current','library','calendar','history','admin']
+        .forEach(name=>{
+            $(name+'View').hidden=name!==tab;
+        });
+
+    document.querySelectorAll('.tab')
+        .forEach(node=>{
+            const active=node.dataset.tab===tab;
+
+            node.classList.toggle('active',active);
+
+            node.setAttribute(
+                'aria-selected',
+                String(active)
+            );
+        });
+
+    if(tab==='current') renderCurrent();
+
+    if(tab==='library') renderLibrary();
+
+    if(['calendar','history','admin'].includes(tab)) {
+        renderScheduleLists();
+    }
+
+    icons();
+}
+
+/* SCHEDULE EDITOR */
+
+function setEditorTitle() {
+    $('editorTitle').textContent=editingId
+        ? tr(
+            'Modifier le programme',
+            'Edit schedule'
+        )
+        : tr(
+            'Nouveau programme',
+            'New schedule'
+        );
+}
+
+function resetEditor() {
+    editorVersion++;
+
+    editingId=null;
+
+    $('scheduleForm').reset();
+
+    selectedColorIds=[];
+
+    teamSlots=[];
+
+    inspirationImages={
+        men:[],
+        women:[]
+    };
+
+    $('pickerSearch').value='';
+
+    $('formMessage').hidden=true;
+
+    $('formMessage').textContent='';
+}
+
+function newSchedule() {
+    if(!isAdmin || saving) return;
+
+    resetEditor();
+
+    $('serviceDate').value=nextSunday();
+
+    $('eventType').value='regular';
+
+    $('titleFr').value='Culte du dimanche';
+
+    $('titleEn').value='Sunday Service';
+
+    $('arrivalTime').value='09:30';
+
+    $('instructionsFr').value='';
+
+    $('instructionsEn').value='';
+
+    changeEventType();
+
+    renderColorPicker();
+
+    renderInspirationEditors();
+
+    renderLivePreview();
+
+    setEditorTitle();
+
+    $('editorPanel').hidden=false;
+
+    $('editorPanel').scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+    });
+
+    icons();
+}
+
+async function editSchedule(id) {
+    if(!isAdmin || saving) return;
+
+    const schedule=schedules.find(
+        item=>item.id===id
+    );
+
+    if(!schedule) return;
+
+    resetEditor();
+
+    const version=editorVersion;
+
+    $('editorPanel').hidden=true;
+
+    try {
+        const team=await checked(
+            db.from('sunday_team')
+                .select('*')
+                .eq('schedule_id',id)
+                .order('position')
+        ) || [];
+
+        if(version!==editorVersion || saving) return;
+
+        editingId=id;
+
+        $('serviceDate').value=schedule.service_date;
+
+        $('eventType').value=schedule.event_type;
+
+        $('titleFr').value=schedule.title_fr;
+
+        $('titleEn').value=schedule.title_en;
+
+        $('arrivalTime').value=String(
+            schedule.arrival_time || '09:30'
+        ).slice(0,5);
+
+        $('instructionsFr').value=
+            schedule.instructions_fr || '';
+
+        $('instructionsEn').value=
+            schedule.instructions_en || '';
+
+        selectedColorIds=(schedule.outfits || [])
+            .map(color=>color.id);
+
+        inspirationImages={
+            men:getInspirationImages(schedule,'men'),
+            women:getInspirationImages(schedule,'women')
+        };
+
+        teamSlots=team.map(person=>({
+            assignment:person.assignment,
+            member_id:person.member_id
+        }));
+
+        changeEventType();
+
+        renderColorPicker();
+
+        renderInspirationEditors();
+
+        renderLivePreview();
+
+        setEditorTitle();
+
+        $('editorPanel').hidden=false;
+
+        $('editorPanel').scrollIntoView({
+            behavior:'smooth',
+            block:'start'
+        });
+
+        icons();
+
+    } catch(error) {
+        showError(error);
+    }
+}
+
+function closeEditor() {
+    if(saving) return;
+
+    resetEditor();
+
+    $('editorPanel').hidden=true;
+}
+
+function formError(message) {
+    $('formMessage').textContent=message;
+
+    $('formMessage').hidden=false;
+
+    $('formMessage').scrollIntoView({
+        behavior:'smooth',
+        block:'center'
+    });
+}
+
+function lockEditor(locked) {
+    saving=locked;
+
+    $('scheduleForm')
+        .querySelectorAll('input,select,textarea,button')
+        .forEach(node=>{
+            node.disabled=locked;
+        });
+
+    document.querySelectorAll('.tab')
+        .forEach(node=>{
+            node.disabled=locked;
+        });
+
+    $('frButton').disabled=locked;
+
+    $('enButton').disabled=locked;
+}
+
+/* VALIDATION */
+
+function validateSchedule(publish) {
+    const date=$('serviceDate').value;
+
+    const eventType=$('eventType').value;
+
+    const arrival=$('arrivalTime').value;
+
+    const titleFr=$('titleFr').value.trim();
+
+    const titleEn=$('titleEn').value.trim();
+
+    if(!date || !arrival || !titleFr || !titleEn) {
+        throw new Error(
+            tr(
+                'Veuillez remplir tous les champs obligatoires.',
+                'Please complete all required fields.'
+            )
+        );
+    }
+
+    if(eventType==='regular') {
+        const day=new Date(
+            date+'T12:00:00Z'
+        ).getUTCDay();
+
+        if(day!==0) {
+            throw new Error(
+                tr(
+                    'Un culte régulier doit avoir lieu un dimanche.',
+                    'A regular service must take place on Sunday.'
+                )
+            );
+        }
+
+        if(arrival!=='09:30') {
+            throw new Error(
+                tr(
+                    'L’heure d’arrivée doit être 9h30.',
+                    'The arrival time must be 9:30 AM.'
+                )
+            );
+        }
+    }
+
+    const duplicateDate=schedules.some(
+        schedule=>
+            schedule.service_date===date &&
+            schedule.id!==editingId
+    );
+
+    if(duplicateDate) {
+        throw new Error(
+            tr(
+                'Un programme existe déjà pour cette date.',
+                'A schedule already exists for this date.'
+            )
+        );
+    }
+
+    const selectedTeam=teamSlots.filter(
+        slot=>slot.member_id
+    );
+
+    const memberIds=selectedTeam.map(
+        slot=>slot.member_id
+    );
+
+    if(new Set(memberIds).size!==memberIds.length) {
+        throw new Error(
+            tr(
+                'Un membre ne peut pas être sélectionné deux fois.',
+                'A member cannot be selected twice.'
+            )
+        );
+    }
+
+    if(memberIds.some(
+        id=>!members.some(member=>member.id===id)
+    )) {
+        throw new Error(
+            tr(
+                'Tous les membres sélectionnés doivent être approuvés.',
+                'All selected members must be approved.'
+            )
+        );
+    }
+
+    const backups=selectedTeam.filter(
+        slot=>slot.assignment==='backup'
+    );
+
+    const reserves=selectedTeam.filter(
+        slot=>slot.assignment==='reserve'
+    );
+
+    if(publish) {
+        if(!selectedColorIds.length) {
+            throw new Error(
+                tr(
+                    'Sélectionnez au moins une couleur ou un motif.',
+                    'Select at least one color or pattern.'
+                )
+            );
+        }
+
+        if(
+            eventType==='regular' &&
+            (backups.length!==5 || reserves.length!==1)
+        ) {
+            throw new Error(
+                tr(
+                    'Un culte régulier nécessite 5 backups et 1 réserviste.',
+                    'A regular service requires 5 backup singers and 1 reserve.'
+                )
+            );
+        }
+
+        if(eventType==='special' && !backups.length) {
+            throw new Error(
+                tr(
+                    'Sélectionnez au moins un backup.',
+                    'Select at least one backup singer.'
+                )
+            );
+        }
+    }
+
+    const menImages=collectInspirationImages('men');
+
+    const womenImages=collectInspirationImages('women');
+
+    return {
+        payload:{
+            service_date:date,
+            event_type:eventType,
+            arrival_time:arrival,
+            title_fr:titleFr,
+            title_en:titleEn,
+
+            instructions_fr:
+                $('instructionsFr').value.trim() || null,
+
+            instructions_en:
+                $('instructionsEn').value.trim() || null,
+
+            inspiration_men_images:menImages,
+
+            inspiration_women_images:womenImages,
+
+            inspiration_men_url:
+                menImages[0]?.url || null,
+
+            inspiration_women_url:
+                womenImages[0]?.url || null,
+
+            published:false
+        },
+
+        team:selectedTeam.map(slot=>({...slot})),
+
+        outfitIds:[...selectedColorIds]
+    };
+}
+
+/* SAVE SCHEDULE */
+
+async function saveSchedule(publish) {
+    if(!isAdmin || saving) return;
+
+    $('formMessage').hidden=true;
+
+    let validated;
+
+    try {
+        validated=validateSchedule(publish);
+
+    } catch(error) {
+        formError(error.message);
+        return;
+    }
+
+    const previous=schedules.find(
+        schedule=>schedule.id===editingId
+    );
+
+    if(previous?.published) {
+        const accepted=window.confirm(
+            tr(
+                'Ce programme est déjà publié. Il sera temporairement dépublié pendant la modification. Continuer ?',
+                'This schedule is already published. It will be temporarily unpublished while saving changes. Continue?'
+            )
+        );
+
+        if(!accepted) return;
+    }
+
+    const {payload,team,outfitIds}=validated;
+
+    let scheduleId=editingId;
+
+    let scheduleWritten=false;
+
+    lockEditor(true);
+
+    try {
+        if(scheduleId) {
+            await checked(
+                db.from('sunday_schedules')
+                    .update(payload)
+                    .eq('id',scheduleId)
+                    .select('id')
+                    .single()
+            );
+
+            scheduleWritten=true;
+
+        } else {
+            const inserted=await checked(
+                db.from('sunday_schedules')
+                    .insert(payload)
+                    .select('id')
+                    .single()
+            );
+
+            scheduleId=inserted.id;
+
+            editingId=scheduleId;
+
+            scheduleWritten=true;
+        }
+
+        /* Preserve existing responses when appropriate */
+
+        const oldTeam=await checked(
+            db.from('sunday_team')
+                .select('*')
+                .eq('schedule_id',scheduleId)
+        ) || [];
+
+        const newIds=new Set(
+            team.map(slot=>slot.member_id)
+        );
+
+        const removed=oldTeam.filter(
+            person=>!newIds.has(person.member_id)
+        );
+
+        if(removed.length) {
+            await checked(
+                db.from('sunday_team')
+                    .delete()
+                    .in(
+                        'id',
+                        removed.map(person=>person.id)
+                    )
+            );
+        }
+
+        const oldMap=new Map(
+            oldTeam.map(person=>[
+                person.member_id,
+                person
+            ])
+        );
+
+        const positions={
+            backup:0,
+            reserve:0
+        };
+
+        const dateChanged=Boolean(
+            previous &&
+            previous.service_date!==payload.service_date
+        );
+
+        for(const slot of team) {
+            positions[slot.assignment]++;
+
+            const position=positions[slot.assignment];
+
+            const existing=oldMap.get(slot.member_id);
+
+            if(existing) {
+                const update={
+                    assignment:slot.assignment,
+                    position
+                };
+
+                if(
+                    dateChanged ||
+                    existing.assignment!==slot.assignment
+                ) {
+                    update.response='pending';
+
+                    update.responded_at=null;
+                }
+
+                await checked(
+                    db.from('sunday_team')
+                        .update(update)
+                        .eq('id',existing.id)
+                );
+
+            } else {
+                await checked(
+                    db.from('sunday_team')
+                        .insert({
+                            schedule_id:scheduleId,
+                            member_id:slot.member_id,
+                            assignment:slot.assignment,
+                            position,
+                            response:'pending'
+                        })
+                );
+            }
+        }
+
+        /* Save selected colors in their chosen order */
+
+        await checked(
+            db.from('sunday_outfits')
+                .delete()
+                .eq('schedule_id',scheduleId)
+        );
+
+        if(outfitIds.length) {
+            await checked(
+                db.from('sunday_outfits')
+                    .insert(
+                        outfitIds.map((id,index)=>({
+                            schedule_id:scheduleId,
+                            outfit_id:id,
+                            position:index+1
+                        }))
+                    )
+            );
+        }
+
+        /* Publish only after all selections are saved */
+
+        if(publish) {
+            await checked(
+                db.from('sunday_schedules')
+                    .update({published:true})
+                    .eq('id',scheduleId)
+                    .select('id')
+                    .single()
+            );
+        }
+
+        await loadData();
+
+        selectedScheduleId=publish
+            ? scheduleId
+            : selectedScheduleId;
+
+        renderLibrary();
+
+        renderScheduleLists();
+
+        lockEditor(false);
+
+        closeEditor();
+
+        showToast(
+            publish
+                ? tr(
+                    'Programme publié avec succès.',
+                    'Schedule published successfully.'
+                )
+                : tr(
+                    'Brouillon enregistré.',
+                    'Draft saved.'
+                )
+        );
+
+    } catch(error) {
+        console.error(error);
+
+        if(scheduleWritten) {
+            editingId=scheduleId;
+
+            setEditorTitle();
+
+            formError(
+                tr(
+                    'Le programme a été enregistré, mais une étape n’a pas abouti. Vérifiez les sélections avant de réessayer. ',
+                    'The schedule was saved, but one step did not complete. Review the selections before trying again. '
+                )+
+                (error.message || String(error))
+            );
+
+            try {
+                await loadData();
+
+                renderScheduleLists();
+
+            } catch(refreshError) {
+                console.error(refreshError);
+            }
+
+        } else {
+            formError(
+                error.message || String(error)
+            );
+        }
+
+    } finally {
+        lockEditor(false);
+    }
+}
+
+/* PUBLISH AND UNPUBLISH */
+
+async function togglePublication(id) {
+    if(!isAdmin || saving) return;
+
+    const schedule=schedules.find(
+        item=>item.id===id
+    );
+
+    if(!schedule) return;
+
+    const publish=!schedule.published;
+
+    const accepted=window.confirm(
+        publish
+            ? tr(
+                'Publier ce programme et informer les membres assignés ?',
+                'Publish this schedule and notify assigned members?'
+            )
+            : tr(
+                'Dépublier ce programme ?',
+                'Unpublish this schedule?'
+            )
+    );
+
+    if(!accepted) return;
+
+    saving=true;
+
+    try {
+        await checked(
+            db.from('sunday_schedules')
+                .update({
+                    published:publish
+                })
+                .eq('id',id)
+                .select('id')
+                .single()
+        );
+
+        await loadData();
+
+        renderScheduleLists();
+
+        showToast(
+            publish
+                ? tr(
+                    'Programme publié.',
+                    'Schedule published.'
+                )
+                : tr(
+                    'Programme dépublié.',
+                    'Schedule unpublished.'
+                )
+        );
+
+    } catch(error) {
+        showError(error);
+
+    } finally {
+        saving=false;
+    }
+}
+
+/* DELETE SCHEDULE */
+
+async function deleteSchedule(id) {
+    if(!isAdmin || saving) return;
+
+    const schedule=schedules.find(
+        item=>item.id===id
+    );
+
+    if(!schedule) return;
+
+    const accepted=window.confirm(
+        tr(
+            'Supprimer définitivement ce programme, ses couleurs et son équipe ?',
+            'Permanently delete this schedule, its colors and its team?'
+        )
+    );
+
+    if(!accepted) return;
+
+    saving=true;
+
+    try {
+        if(schedule.published) {
+            await checked(
+                db.from('sunday_schedules')
+                    .update({
+                        published:false
+                    })
+                    .eq('id',id)
+                    .select('id')
+                    .single()
+            );
+        }
+
+        await checked(
+            db.from('sunday_schedules')
+                .delete()
+                .eq('id',id)
+        );
+
+        if(selectedScheduleId===id) {
+            selectedScheduleId=null;
+        }
+
+        if(editingId===id) {
+            saving=false;
+
+            closeEditor();
+
+            saving=true;
+        }
+
+        await loadData();
+
+        renderScheduleLists();
+
+        showToast(
+            tr(
+                'Programme supprimé.',
+                'Schedule deleted.'
+            )
+        );
+
+    } catch(error) {
+        showError(error);
+
+        try {
+            await loadData();
+
+            renderScheduleLists();
+
+        } catch(refreshError) {
+            console.error(refreshError);
+        }
+
+    } finally {
+        saving=false;
+    }
+}
+
+/* PREVENT ACCIDENTAL FORM SUBMISSION */
+
+$('scheduleForm').addEventListener(
+    'submit',
+    event=>{
+        event.preventDefault();
+    }
+);
+
+/* FINAL LOOKBOOK STYLE ADJUSTMENTS */
+
+const finalStyles=document.createElement('style');
+
+finalStyles.textContent=`
+    .lookbook-track {
+        position:relative;
+        scroll-padding-left:10px;
+        overscroll-behavior-x:contain;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    .lookbook-slide {
+        overflow:hidden;
+    }
+
+    .lookbook-slide img {
+        background:linear-gradient(
+            145deg,
+            #ffffff0c,
+            #08292e
+        );
+        border:1px solid #ffffff20;
+    }
+
+    .lookbook-gallery {
+        padding-bottom:8px;
+    }
+
+    .lookbook-controls button:hover {
+        background:#d4b47730;
+        border-color:var(--gold);
+    }
+
+    .photo-entry {
+        background:linear-gradient(
+            145deg,
+            #ffffff09,
+            #ffffff02
+        );
+    }
+
+    .photo-entry-preview {
+        border:1px solid #ffffff25;
+    }
+
+    .image-error svg {
+        width:32px;
+        height:32px;
+        color:var(--gold);
+    }
+
+    .inspiration-info + .inspiration-info {
+        padding-top:0;
+    }
+
+    .schedule-card .section-header {
+        margin-bottom:8px;
+    }
+
+    .section-header > * {
+        min-width:0;
+    }
+
+    .glass {
+        background:
+            linear-gradient(
+                125deg,
+                rgba(255,255,255,.25),
+                rgba(255,255,255,.065) 28%,
+                rgba(255,255,255,.025) 60%,
+                rgba(212,180,119,.09)
+            ),
+            rgba(8,41,46,.30);
+
+        box-shadow:
+            inset 0 1px 2px rgba(255,255,255,.75),
+            inset 1px 0 1px rgba(255,255,255,.25),
+            inset 0 -1px 2px rgba(212,180,119,.35),
+            inset 0 0 28px rgba(255,255,255,.035),
+            0 16px 40px rgba(0,0,0,.28);
+    }
+
+    @media(max-width:760px) {
+        .lookbook-slide img {
+            height:370px;
+            max-height:70vh;
+        }
+
+        .section-header {
+            flex-wrap:wrap;
+        }
+
+        .photo-entry {
+            padding:10px;
+        }
+    }
+`;
+
+document.head.append(finalStyles);
+
+/* INITIALIZE WEBSITE */
+
+async function initialize() {
+    translatePage();
+
+    $('year').textContent=
+        new Date().getFullYear();
+
+    try {
+        const {data,error}=await db.auth.getUser();
+
+        if(error || !data?.user) {
+            window.location.replace('connexion.html');
+            return;
+        }
+
+        currentUser=data.user;
+
+        const profile=await checked(
+            db.from('profiles')
+                .select('id,status,role')
+                .eq('id',currentUser.id)
+                .single()
+        );
+
+        if(!profile || profile.status!=='approved') {
+            await db.auth.signOut({
+                scope:'local'
+            });
+
+            window.location.replace('connexion.html');
+
+            return;
+        }
+
+        isAdmin=Boolean(
+            await checked(
+                db.rpc('is_admin')
+            )
+        );
+
+        $('adminTab').hidden=!isAdmin;
+
+        $('addColorButton').hidden=!isAdmin;
+
+        if(
+            isAdmin &&
+            params.get('from')==='admin'
+        ) {
+            $('backLink').href='admin.html';
+        } else {
+            $('backLink').href='membre.html';
+        }
+
+        await loadData();
+
+        populateFamilies();
+
+        renderLibrary();
+
+        renderColorPicker();
+
+        renderTeamSelectors();
+
+        renderInspirationEditors();
+
+        renderScheduleLists();
+
+        const requested=params.get('id');
+
+        if(
+            requested &&
+            schedules.some(
+                schedule=>
+                    schedule.id===requested &&
+                    schedule.published
+            )
+        ) {
+            selectedScheduleId=requested;
+        }
+
+        $('loading').hidden=true;
+
+        $('app').hidden=false;
+
+        startPhotos();
+
+        if(
+            isAdmin &&
+            params.get('from')==='admin' &&
+            !selectedScheduleId
+        ) {
+            openTab('admin');
+
+        } else {
+            openTab('current');
+        }
+
+        icons();
+
+    } catch(error) {
+        console.error(error);
+
+        const loading=$('loading');
+
+        loading.replaceChildren();
+
+        loading.append(
+            icon('alert-circle'),
+
+            element(
+                'h2',
+                '',
+                tr(
+                    'Impossible de charger la page',
+                    'Unable to load the page'
+                )
+            ),
+
+            element(
+                'p',
+                '',
+                error.message || String(error)
+            ),
+
+            button(
+                tr('Réessayer','Try again'),
+                ()=>location.reload()
+            ),
+
+            button(
+                tr(
+                    'Retour à l’espace membre',
+                    'Return to member area'
+                ),
+                ()=>location.href='membre.html',
+                'btn secondary'
+            )
+        );
+
+        icons();
+    }
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
