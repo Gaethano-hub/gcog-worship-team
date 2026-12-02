@@ -1478,6 +1478,45 @@ document.getElementById('refreshButton')
 initializeAdmin();
 
 </script>
+<script>
 
+(() => {
+
+    const modules = document.querySelector('.modules');
+
+    if (!modules || document.getElementById('communityAdminCard')) return;
+
+    const card = document.createElement('button');
+
+    card.id = 'communityAdminCard';
+
+    card.className = 'module glass';
+
+    card.type = 'button';
+
+    card.innerHTML = `
+        <i data-lucide="messages-square"></i>
+
+        <h3>Notre communauté</h3>
+
+        <p>
+            Créez des sondages, gérez les suggestions
+            et modérez les messages de reconnaissance.
+        </p>
+    `;
+
+    card.addEventListener('click', () => {
+
+        location.href = 'communaute.html?from=admin';
+
+    });
+
+    modules.append(card);
+
+    if (window.lucide) lucide.createIcons();
+
+})();
+
+</script>
 </body>
 </html>
