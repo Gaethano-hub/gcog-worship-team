@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Foi & Croissance | Worship Team of GCOG</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+
+:root {
+    --gold:#d4b477;
+    --teal:#103b40;
+    --dark:#08292e;
+    --ivory:#f7f3e9;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+[hidden] {
+    display:none !important;
+}
+
+body {
+    background:var(--dark);
+    color:var(--ivory);
+    font-family:Montserrat,sans-serif;
+}
+
+button,input,textarea,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+button:disabled {
+    opacity:.5;
+    cursor:default;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    background:var(--ivory);
+    color:var(--teal);
+    padding:15px 6%;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand img {
+    width:60px;
+}
+
+.brand h2 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;
+}
+
+.brand span {
+    font-size:9px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.back {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:11px;
+}
+
+main {
+    min-height:85vh;
+    padding:55px 7% 90px;
+    background:
+        linear-gradient(
+            180deg,
+            #103b40,
+            #08292e 65%,
+            #08292ee0
+        ),
+        url('worship-bottom.jpg') center bottom / cover;
+}
+
+.container {
+    max-width:1100px;
+    margin:auto;
+}
+
+.hero {
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.eyebrow {
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+h1,h2,h3 {
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+}
+
+h1 {
+    font-size:clamp(43px,7vw,75px);
+    margin:15px 0;
+}
+
+h2 {
+    font-size:36px;
+    margin:20px 0;
+}
+
+h3 {
+    font-size:28px;
+    margin:12px 0;
+    overflow-wrap:anywhere;
+}
+
+p {
+    color:#c5d5d3;
+    font-size:13px;
+    line-height:1.9;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.glass {
+    background:linear-gradient(
+        135deg,
+        #ffffff25,
+        #ffffff07
+    );
+    border:1px solid #ffffff35;
+    border-radius:15px;
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    box-shadow:
+        inset 0 1px 1px #ffffff30,
+        0 10px 30px #00000020;
+}
+
+.tabs {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.tab {
+    padding:24px 12px;
+    color:var(--ivory);
+    font-size:12px;
+}
+
+.tab svg {
+    display:block;
+    margin:0 auto 12px;
+    width:28px;
+    height:28px;
+    color:var(--gold);
+}
+
+.tab.active {
+    border-color:var(--gold);
+    background:#d4b47720;
+}
+
+.cards {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+}
+
+.card {
+    padding:26px;
+    min-width:0;
+}
+
+.form-card {
+    padding:28px;
+    margin:25px 0;
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+}
+
+.full {
+    grid-column:1/-1;
+}
+
+label {
+    display:block;
+    color:var(--gold);
+    font-size:11px;
+    margin-bottom:8px;
+}
+
+input:not([type="checkbox"]),textarea,select {
+    width:100%;
+    padding:13px;
+    background:var(--dark);
+    color:var(--ivory);
+    border:1px solid #ffffff30;
+    border-radius:8px;
+    font-size:12px;
+}
+
+textarea {
+    min-height:120px;
+    resize:vertical;
+    line-height:1.8;
+}
+
+.check {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+input[type="checkbox"] {
+    accent-color:var(--gold);
+}
+
+.actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:12px 17px;
+    border:1px solid var(--gold);
+    border-radius:7px;
+    color:var(--gold);
+    background:transparent;
+    font-size:11px;
+    font-weight:600;
+}
+
+.primary {
+    background:var(--gold);
+    color:var(--dark);
+}
+
+.danger {
+    color:#ffb4b4;
+    border-color:#df8d8d;
+}
+
+.meta {
+    color:var(--gold);
+    font-size:10px;
+    line-height:1.8;
+    margin-top:15px;
+}
+
+.progress-card {
+    padding:25px;
+    margin:20px 0;
+}
+
+.track {
+    height:8px;
+    border-radius:10px;
+    background:#ffffff15;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.fill {
+    height:100%;
+    width:0;
+    background:var(--gold);
+    transition:width .4s;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin:25px 0;
+}
+
+.stat {
+    padding:25px 12px;
+    text-align:center;
+}
+
+.stat strong {
+    display:block;
+    color:var(--gold);
+    font-family:'Cormorant Garamond',serif;
+    font-size:48px;
+    font-weight:500;
+}
+
+.stat span {
+    font-size:11px;
+}
+
+.notice {
+    padding:15px;
+    margin:20px 0;
+    background:#24583f;
+    border-radius:8px;
+    font-size:12px;
+    line-height:1.8;
+}
+
+.notice.error {
+    background:#713b40;
+}
+
+.empty {
+    padding:25px;
+    text-align:center;
+    grid-column:1/-1;
+}
+
+.loading {
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    color:var(--gold);
+    font-size:12px;
+}
+
+footer {
+    background:var(--ivory);
+    color:var(--teal);
+    text-align:center;
+    padding:30px;
+}
+
+footer img {
+    width:55px;
+}
+
+footer p {
+    color:var(--teal);
+    font-size:10px;
+}
+
+@media(max-width:800px) {
+
+    main {
+        padding:35px 5% 70px;
+    }
+
+    .brand img {
+        width:45px;
+    }
+
+    .brand h2 {
+        font-size:18px;
+    }
+
+    .brand span {
+        font-size:7px;
+    }
+
+    .tabs {
+        gap:8px;
+    }
+
+    .tab {
+        padding:18px 5px;
+        font-size:10px;
+    }
+
+    .cards,.form-grid {
+        grid-template-columns:1fr;
+    }
+
+    .stats {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .card,.form-card {
+        padding:20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loading" class="loading">
+    CHARGEMENT DE VOTRE ESPACE
+</div>
+
+<div id="app" hidden>
+
+<header>
+
+    <div class="brand">
+        <img src="logo.png" alt="GCOG">
+
+        <div>
+            <h2>Worship Team of GCOG</h2>
+            <span>Foi & Croissance</span>
+        </div>
+    </div>
+
+    <a href="membre.html" id="backLink" class="back">
+        <i data-lucide="arrow-left"></i>
+        Retour
+    </a>
+
+</header>
+
+<main>
+
+<div class="container">
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            ✦ Grandir • Apprendre • Servir
+        </div>
+
+        <h1>Foi & Croissance</h1>
+
+        <p>
+            Développons nos talents, approfondissons notre foi
+            et célébrons notre parcours ensemble.
+        </p>
+
+    </section>
+
+    <nav class="tabs">
+
+        <button class="tab glass active" data-tab="bible">
+            <i data-lucide="book-open"></i>
+            Bible & Foi
+        </button>
+
+        <button class="tab glass" data-tab="academy">
+            <i data-lucide="graduation-cap"></i>
+            Worship Academy
+        </button>
+
+        <button class="tab glass" data-tab="recap">
+            <i data-lucide="sparkles"></i>
+            Rétrospective
+        </button>
+
+    </nav>
+
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <section id="sectionIntro">
+
+        <h2 id="sectionTitle">Grandir dans la Parole</h2>
+
+        <p id="sectionDescription"></p>
+
+        <div class="actions" id="bibleLinks">
+
+            <a class="btn"
+               href="https://www.bible.com/fr"
+               target="_blank"
+               rel="noopener noreferrer">
+                Lire la Bible
+            </a>
+
+            <a class="btn"
+               href="https://www.bible.com/fr/reading-plans"
+               target="_blank"
+               rel="noopener noreferrer">
+                Plans de lecture
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="progress-card glass" id="progressPanel">
+
+        <div class="eyebrow">Mon parcours personnel</div>
+
+        <h3 id="progressTitle">0 / 0</h3>
+
+        <p id="progressText">Votre progression</p>
+
+        <div class="track">
+            <div class="fill" id="progressFill"></div>
+        </div>
+
+    </section>
+
+    <section id="recapPanel" hidden>
+
+        <label for="recapYear">Année</label>
+
+        <select id="recapYear"></select>
+
+        <div class="stats">
+
+            <div class="stat glass">
+                <strong id="statServices">—</strong>
+                <span>Cultes organisés</span>
+            </div>
+
+            <div class="stat glass">
+                <strong id="statSongs">—</strong>
+                <span>Chants ajoutés</span>
+            </div>
+
+            <div class="stat glass">
+                <strong id="statInspirations">—</strong>
+                <span>Inspirations publiées</span>
+            </div>
+
+            <div class="stat glass">
+                <strong id="statAppreciations">—</strong>
+                <span>Messages de reconnaissance</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="adminSection" hidden>
+
+        <form id="resourceForm" class="form-card glass">
+
+            <div class="eyebrow">Administration</div>
+
+            <h3 id="editorTitle">Ajouter une ressource</h3>
+
+            <div class="form-grid">
+
+                <div class="full">
+                    <label for="title">Titre</label>
+                    <input id="title" required maxlength="200">
+                </div>
+
+                <div>
+                    <label for="category">Catégorie / Série</label>
+                    <input id="category"
+                           placeholder="Ex. Foi, technique vocale...">
+                </div>
+
+                <div>
+                    <label for="readingDate">Date (facultative)</label>
+                    <input type="date" id="readingDate">
+                </div>
+
+                <div class="full">
+                    <label for="content">Contenu</label>
+                    <textarea id="content" required></textarea>
+                </div>
+
+                <div class="full">
+                    <label for="reference">Référence</label>
+                    <input id="reference"
+                           placeholder="Ex. Psaume 100">
+                </div>
+
+                <div class="full">
+                    <label for="resourceUrl">
+                        Lien vidéo, Bible ou document
+                    </label>
+                    <input type="url" id="resourceUrl"
+                           placeholder="https://...">
+                </div>
+
+                <label class="check full">
+                    <input type="checkbox" id="published" checked>
+                    Publier cette ressource
+                </label>
+
+            </div>
+
+            <div class="actions">
+
+                <button class="btn primary" type="submit">
+                    Enregistrer
+                </button>
+
+                <button class="btn" type="button" id="resetForm">
+                    Réinitialiser
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <h2 id="collectionTitle">Nos lectures</h2>
+
+    <div class="cards" id="resourceList"></div>
+
+</div>
+
+</main>
+
+<footer>
+
+    <img src="logo.png" alt="GCOG">
+
+    <h3>Worship Team of GCOG</h3>
+
+    <p>Unis dans la foi, élevés par la louange.</p>
+
+</footer>
+
+</div>
+
+<script>
+
+const db = window.supabase.createClient(
+    'https://abijugtncrypyuqueoxw.supabase.co',
+    'sb_publishable_Soze6IRzsi5XNKH42uLnJA_sLRPx_wq'
+);
+
+const $ = id => document.getElementById(id);
+
+let userId = null;
+let isAdmin = false;
+let currentTab = 'bible';
+let editingId = null;
+let busy = false;
+let loadVersion = 0;
+
+const sections = {
+
+    bible: {
+        title:'Grandir dans la Parole',
+        description:'Découvrez les lectures bibliques proposées et avancez dans votre parcours spirituel.',
+        collection:'Nos lectures bibliques'
+    },
+
+    academy: {
+        title:'Worship Academy',
+        description:'Développez votre voix, votre musicalité et votre compréhension du ministère de louange.',
+        collection:'Formations & Ressources'
+    },
+
+    recap: {
+        title:'Notre année ensemble',
+        description:'Célébrons les moments marquants et le chemin parcouru en équipe.',
+        collection:'Moments marquants'
+    }
+
+};
+
+function el(tag,className,text) {
+
+    const node = document.createElement(tag);
+
+    if(className) node.className = className;
+
+    if(text !== undefined) node.textContent = text;
+
+    return node;
+
+}
+
+function message(text,error=false) {
+
+    $('notice').textContent = text;
+
+    $('notice').className =
+        'notice' + (error ? ' error' : '');
+
+    $('notice').hidden = false;
+
+}
+
+async function requireSuccess(query) {
+
+    const result = await query;
+
+    if(result.error) throw result.error;
+
+    return result.data;
+
+}
+
+function safeUrl(value) {
+
+    if(!value) return null;
+
+    try {
+
+        const url = new URL(value);
+
+        return url.protocol === 'https:'
+            ? url.href
+            : null;
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+
+function actionButton(text,callback,style='') {
+
+    const node = el('button','btn '+style,text);
+
+    node.type = 'button';
+
+    node.disabled = busy;
+
+    node.addEventListener('click',callback);
+
+    return node;
+
+}
+
+function resetEditor() {
+
+    editingId = null;
+
+    $('resourceForm').reset();
+
+    $('editorTitle').textContent =
+        'Ajouter une ressource';
+
+}
+
+async function perform(action,success) {
+
+    if(busy) return;
+
+    busy = true;
+
+    const controls = Array.from(
+        document.querySelectorAll(
+            'main button:not(:disabled), main input:not(:disabled), main select:not(:disabled), main textarea:not(:disabled)'
+        )
+    );
+
+    controls.forEach(control => control.disabled = true);
+
+    try {
+
+        await action();
+
+        message(success);
+
+        await loadResources();
+
+    } catch(error) {
+
+        console.error(error);
+
+        message(
+            "L'opération a échoué. Veuillez réessayer.",
+            true
+        );
+
+    } finally {
+
+        busy = false;
+
+        controls.forEach(control => control.disabled = false);
+
+        $('resourceList')
+            .querySelectorAll('button')
+            .forEach(button => button.disabled = false);
+
+    }
+
+}
+
+$('resourceForm').addEventListener('submit',event => {
+
+    event.preventDefault();
+
+    if(!isAdmin || busy) return;
+
+    const url = $('resourceUrl').value.trim();
+
+    if(url && !safeUrl(url)) {
+
+        message('Utilisez un lien HTTPS valide.',true);
+
+        return;
+
+    }
+
+    const values = {
+
+        section:currentTab,
+
+        title:$('title').value.trim(),
+
+        content:$('content').value.trim(),
+
+        category:$('category').value.trim() || null,
+
+        reference:$('reference').value.trim() || null,
+
+        resource_url:url || null,
+
+        reading_date:$('readingDate').value || null,
+
+        published:$('published').checked
+
+    };
+
+    if(!values.title || !values.content) {
+
+        message('Veuillez compléter le titre et le contenu.',true);
+
+        return;
+
+    }
+
+    perform(async () => {
+
+        const query = editingId
+
+            ? db.from('growth_resources')
+                .update(values)
+                .eq('id',editingId)
+
+            : db.from('growth_resources')
+                .insert(values);
+
+        await requireSuccess(
+            query.select('id').single()
+        );
+
+        resetEditor();
+
+    },'Ressource enregistrée.');
+
+});
+
+$('resetForm').addEventListener('click',resetEditor);
+
+function editResource(item) {
+
+    if(!isAdmin || busy) return;
+
+    editingId = item.id;
+
+    $('title').value = item.title;
+
+    $('content').value = item.content;
+
+    $('category').value = item.category || '';
+
+    $('reference').value = item.reference || '';
+
+    $('resourceUrl').value = item.resource_url || '';
+
+    $('readingDate').value = item.reading_date || '';
+
+    $('published').checked = item.published;
+
+    $('editorTitle').textContent =
+        'Modifier la ressource';
+
+    $('adminSection').scrollIntoView({
+        behavior:'smooth'
+    });
+
+}
+
+async function toggleProgress(item,completed) {
+
+    await perform(async () => {
+
+        if(completed) {
+
+            await requireSuccess(
+
+                db.from('growth_progress')
+                    .delete()
+                    .eq('resource_id',item.id)
+                    .eq('member_id',userId)
+
+            );
+
+        } else {
+
+            await requireSuccess(
+
+                db.from('growth_progress').insert({
+
+                    resource_id:item.id,
+
+                    member_id:userId
+
+                })
+
+            );
+
+        }
+
+    },completed
+        ? 'Progression mise à jour.'
+        : 'Bravo ! Étape terminée.'
+    );
+
+}
+
+async function togglePublished(item) {
+
+    if(!isAdmin) return;
+
+    await perform(async () => {
+
+        await requireSuccess(
+
+            db.from('growth_resources')
+                .update({published:!item.published})
+                .eq('id',item.id)
+                .select('id')
+                .single()
+
+        );
+
+    },'Ressource mise à jour.');
+
+}
+
+async function deleteResource(item) {
+
+    if(!isAdmin) return;
+
+    if(!confirm(
+        'Supprimer cette ressource et sa progression associée ?'
+    )) return;
+
+    await perform(async () => {
+
+        await requireSuccess(
+
+            db.from('growth_resources')
+                .delete()
+                .eq('id',item.id)
+                .select('id')
+                .single()
+
+        );
+
+        if(editingId === item.id) resetEditor();
+
+    },'Ressource supprimée.');
+
+}
+
+function renderResource(item,completed) {
+
+    const card = el('article','card glass');
+
+    card.append(
+
+        el('div','eyebrow',
+            item.category ||
+            (item.section === 'bible'
+                ? 'Lecture biblique'
+                : item.section === 'academy'
+                    ? 'Formation'
+                    : 'Souvenir')
+        ),
+
+        el('h3','',item.title),
+
+        el('p','',item.content)
+
+    );
+
+    if(item.reference) {
+
+        card.append(
+            el('div','meta',item.reference)
+        );
+
+    }
+
+    if(item.reading_date) {
+
+        const date = new Date(
+            item.reading_date+'T12:00:00Z'
+        ).toLocaleDateString('fr-FR',{
+            day:'numeric',
+            month:'long',
+            year:'numeric',
+            timeZone:'UTC'
+        });
+
+        card.append(el('div','meta',date));
+
+    }
+
+    const actions = el('div','actions');
+
+    const url = safeUrl(item.resource_url);
+
+    if(url) {
+
+        const link = el('a','btn','Ouvrir la ressource');
+
+        link.href = url;
+
+        link.target = '_blank';
+
+        link.rel = 'noopener noreferrer';
+
+        actions.append(link);
+
+    }
+
+    if(item.section !== 'recap' && item.published) {
+
+        actions.append(
+
+            actionButton(
+
+                completed
+                    ? '✓ Terminé — Annuler'
+                    : 'Marquer comme terminé',
+
+                () => toggleProgress(item,completed),
+
+                completed ? 'primary' : ''
+
+            )
+
+        );
+
+    }
+
+    if(isAdmin) {
+
+        card.append(
+
+            el('div','meta',
+                item.published
+                    ? 'Publié'
+                    : 'Brouillon'
+            )
+
+        );
+
+        actions.append(
+
+            actionButton(
+                'Modifier',
+                () => editResource(item)
+            ),
+
+            actionButton(
+                item.published ? 'Masquer' : 'Publier',
+                () => togglePublished(item)
+            ),
+
+            actionButton(
+                'Supprimer',
+                () => deleteResource(item),
+                'danger'
+            )
+
+        );
+
+    }
+
+    card.append(actions);
+
+    return card;
+
+}
+
+async function fetchAll(buildQuery) {
+
+    const rows = [];
+
+    const size = 500;
+
+    for(let offset=0;;offset+=size) {
+
+        const batch = await requireSuccess(
+
+            buildQuery().range(
+                offset,
+                offset+size-1
+            )
+
+        );
+
+        rows.push(...batch);
+
+        if(batch.length < size) break;
+
+    }
+
+    return rows;
+
+}
+
+async function loadResources() {
+
+    const version = ++loadVersion;
+
+    const tab = currentTab;
+
+    const year = Number($('recapYear').value);
+
+    const resources = await fetchAll(() => {
+
+        let query = db.from('growth_resources')
+            .select('*')
+            .eq('section',tab)
+            .order('reading_date',{
+                ascending:true,
+                nullsFirst:false
+            })
+            .order('created_at',{ascending:false})
+            .order('id');
+
+        if(!isAdmin) {
+
+            query = query.eq('published',true);
+
+        }
+
+        return query;
+
+    });
+
+    const progress = tab === 'recap'
+
+        ? []
+
+        : await fetchAll(() =>
+
+            db.from('growth_progress')
+                .select('resource_id')
+                .eq('member_id',userId)
+                .order('resource_id')
+
+        );
+
+    if(version !== loadVersion) return;
+
+    const completedIds = new Set(
+        progress.map(item => item.resource_id)
+    );
+
+    const visibleResources = tab === 'recap'
+
+        ? resources.filter(item => {
+
+            const itemYear = Number(
+                (item.reading_date || item.created_at)
+                    .slice(0,4)
+            );
+
+            return itemYear === year;
+
+        })
+
+        : resources;
+
+    const published = visibleResources.filter(
+        item => item.published
+    );
+
+    const completed = published.filter(
+        item => completedIds.has(item.id)
+    ).length;
+
+    const percent = published.length
+
+        ? Math.round(completed/published.length*100)
+
+        : 0;
+
+    $('progressTitle').textContent =
+        `${completed} / ${published.length}`;
+
+    $('progressText').textContent =
+        `${percent}% de votre parcours terminé`;
+
+    $('progressFill').style.width = percent+'%';
+
+    const container = $('resourceList');
+
+    container.replaceChildren();
+
+    if(!visibleResources.length) {
+
+        container.append(
+
+            el('p','empty',
+                'De nouvelles ressources seront bientôt disponibles.'
+            )
+
+        );
+
+    }
+
+    visibleResources.forEach(item => {
+
+        container.append(
+
+            renderResource(
+                item,
+                completedIds.has(item.id)
+            )
+
+        );
+
+    });
+
+    if(tab === 'recap') {
+
+        await loadRecap();
+
+    }
+
+}
+
+async function loadRecap() {
+
+    const year = Number($('recapYear').value);
+
+    const fields = {
+
+        statServices:'services',
+
+        statSongs:'songs',
+
+        statInspirations:'inspirations',
+
+        statAppreciations:'appreciations'
+
+    };
+
+    Object.keys(fields).forEach(id => {
+
+        $(id).textContent = '—';
+
+    });
+
+    try {
+
+        const data = await requireSuccess(
+
+            db.rpc('get_annual_recap',{
+                p_year:year
+            })
+
+        );
+
+        if(
+            currentTab !== 'recap' ||
+            Number($('recapYear').value) !== year
+        ) return;
+
+        Object.entries(fields).forEach(([id,key]) => {
+
+            $(id).textContent = data[key] ?? 0;
+
+        });
+
+    } catch(error) {
+
+        console.error(error);
+
+        message(
+            'Impossible de charger les statistiques annuelles.',
+            true
+        );
+
+    }
+
+}
+
+async function openTab(tab) {
+
+    if(busy || !sections[tab]) return;
+
+    currentTab = tab;
+
+    resetEditor();
+
+    $('notice').hidden = true;
+
+    $('sectionTitle').textContent =
+        sections[tab].title;
+
+    $('sectionDescription').textContent =
+        sections[tab].description;
+
+    $('collectionTitle').textContent =
+        sections[tab].collection;
+
+    $('bibleLinks').hidden = tab !== 'bible';
+
+    $('progressPanel').hidden = tab === 'recap';
+
+    $('recapPanel').hidden = tab !== 'recap';
+
+    document.querySelectorAll('.tab').forEach(button => {
+
+        button.classList.toggle(
+            'active',
+            button.dataset.tab === tab
+        );
+
+    });
+
+    $('resourceList').replaceChildren(
+        el('p','empty','Chargement...')
+    );
+
+    try {
+
+        await loadResources();
+
+    } catch(error) {
+
+        console.error(error);
+
+        message(
+            'Impossible de charger les ressources.',
+            true
+        );
+
+    }
+
+}
+
+document.querySelectorAll('.tab').forEach(button => {
+
+    button.addEventListener('click',() => {
+
+        openTab(button.dataset.tab);
+
+    });
+
+});
+
+$('recapYear').addEventListener('change',async () => {
+
+    try {
+
+        await loadResources();
+
+    } catch(error) {
+
+        console.error(error);
+
+        message('Chargement impossible.',true);
+
+    }
+
+});
+
+async function initialize() {
+
+    try {
+
+        const {
+            data:{user},
+            error
+        } = await db.auth.getUser();
+
+        if(error || !user) {
+
+            location.replace('connexion.html');
+
+            return;
+
+        }
+
+        userId = user.id;
+
+        const profile = await requireSuccess(
+
+            db.from('profiles')
+                .select('role,status')
+                .eq('id',userId)
+                .single()
+
+        );
+
+        if(profile.status !== 'approved') {
+
+            location.replace('membre.html');
+
+            return;
+
+        }
+
+        if(profile.role === 'admin') {
+
+            isAdmin = await requireSuccess(
+                db.rpc('is_admin')
+            ) === true;
+
+        }
+
+        $('adminSection').hidden = !isAdmin;
+
+        if(
+            isAdmin &&
+            new URLSearchParams(location.search)
+                .get('from') === 'admin'
+        ) {
+
+            $('backLink').href = 'admin.html';
+
+        }
+
+        const year = Number(
+
+            new Intl.DateTimeFormat('en-US',{
+                year:'numeric',
+                timeZone:'America/New_York'
+            }).format(new Date())
+
+        );
+
+        for(let y=year;y>=Math.max(2000,year-10);y--) {
+
+            const option = el('option','',String(y));
+
+            option.value = y;
+
+            $('recapYear').append(option);
+
+        }
+
+        $('loading').hidden = true;
+
+        $('app').hidden = false;
+
+        if(window.lucide) lucide.createIcons();
+
+        await openTab('bible');
+
+    } catch(error) {
+
+        console.error(error);
+
+        $('loading').textContent =
+            'Impossible de charger votre espace.';
+
+    }
+
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
