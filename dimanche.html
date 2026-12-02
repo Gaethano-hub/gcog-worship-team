@@ -4,34 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#103b40">
-
 <title>Organisation du dimanche | Worship Team of GCOG</title>
 
 <link rel="icon" href="logo.png">
-
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
-
 :root {
     --teal:#103b40;
     --dark:#08292e;
     --gold:#d4b477;
     --ivory:#f7f3e9;
-    --muted:#b9cecb;
-    --border:rgba(212,180,119,.25);
+    --muted:#c1d5d2;
+    --border:rgba(212,180,119,.35);
 }
 
-* {
-    box-sizing:border-box;
-}
-
-[hidden] {
-    display:none!important;
-}
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
 
 body {
     margin:0;
@@ -42,27 +34,10 @@ body {
     min-height:100vh;
 }
 
-button,input,select,textarea {
-    font:inherit;
-}
-
-button,a,input,select,textarea {
-    -webkit-tap-highlight-color:transparent;
-}
-
-button {
-    cursor:pointer;
-}
-
-button:disabled {
-    opacity:.45;
-    cursor:not-allowed;
-}
-
-a {
-    color:inherit;
-    text-decoration:none;
-}
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+button:disabled { opacity:.45;cursor:not-allowed; }
+a { color:inherit;text-decoration:none; }
 
 header {
     background:var(--ivory);
@@ -101,21 +76,21 @@ header {
 .header-actions {
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:12px;
 }
 
 .language {
+    display:flex;
     border:1px solid #103b4033;
     border-radius:30px;
-    display:flex;
     overflow:hidden;
 }
 
 .language button {
-    border:0;
-    padding:9px 12px;
     background:transparent;
+    border:0;
     color:var(--teal);
+    padding:9px 12px;
     font-size:11px;
     font-weight:600;
 }
@@ -133,28 +108,108 @@ header {
     font-weight:600;
 }
 
+/* BACKGROUND SLIDESHOW */
+
 main {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
     min-height:85vh;
-    padding:55px 6% 100px;
-    background:
-        linear-gradient(
-            180deg,
-            #103b40 0%,
-            #08292e 45%,
-            #08292ee8 80%,
-            #08292e80 100%
-        ),
-        url('worship-bottom.jpg') center bottom/cover no-repeat;
+    padding:65px 6% 120px;
+    background:linear-gradient(
+        160deg,
+        #20565a,
+        #103b40 35%,
+        #08292e 75%
+    );
+}
+
+.background-photos {
+    position:absolute;
+    inset:0 0 auto;
+    height:850px;
+    z-index:-3;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.background-photo {
+    position:absolute;
+    inset:0;
+    background-position:center 35%;
+    background-size:cover;
+    background-repeat:no-repeat;
+    opacity:0;
+    filter:saturate(.72);
+    transition:opacity 2.5s ease;
+    transform:translateZ(0);
+    will-change:opacity;
+
+    -webkit-mask-image:radial-gradient(
+        ellipse 85% 80% at 50% 25%,
+        black 5%,
+        rgba(0,0,0,.9) 35%,
+        transparent 90%
+    );
+
+    mask-image:radial-gradient(
+        ellipse 85% 80% at 50% 25%,
+        black 5%,
+        rgba(0,0,0,.9) 35%,
+        transparent 90%
+    );
+}
+
+.photo-one {
+    background-image:url('dimanche-1.webp');
+}
+
+.photo-two {
+    background-image:url('dimanche-2.jpeg');
+}
+
+.background-photo.active {
+    opacity:.60;
+}
+
+.background-overlay {
+    position:absolute;
+    inset:0;
+    z-index:-2;
+    pointer-events:none;
+    background:linear-gradient(
+        180deg,
+        rgba(8,41,46,.12),
+        rgba(8,41,46,.45) 350px,
+        rgba(8,41,46,.85) 750px,
+        transparent 1100px
+    );
+}
+
+.bottom-photo {
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    height:650px;
+    background:url('worship-bottom.jpg') center bottom/cover;
+    opacity:.22;
+    z-index:-3;
+    pointer-events:none;
+    -webkit-mask-image:linear-gradient(transparent,black);
+    mask-image:linear-gradient(transparent,black);
 }
 
 .container {
     max-width:1150px;
     margin:auto;
+    position:relative;
 }
 
 .hero {
     text-align:center;
-    margin-bottom:40px;
+    padding:55px 10px 45px;
+    margin-bottom:25px;
 }
 
 .eyebrow {
@@ -172,51 +227,99 @@ h1,h2,h3 {
 }
 
 h1 {
-    font-size:clamp(42px,6vw,68px);
-    margin:12px 0;
+    font-size:clamp(42px,7vw,78px);
     line-height:1;
+    margin:16px 0;
+    text-shadow:0 5px 25px #0007;
 }
 
-h2 {
-    font-size:32px;
-}
-
-h3 {
-    font-size:25px;
-}
+h2 { font-size:32px; }
+h3 { font-size:25px; }
 
 .hero p {
-    color:var(--muted);
+    color:#e1ebe7;
     font-size:13px;
     line-height:1.8;
+    text-shadow:0 2px 8px #0008;
 }
 
 .gold-line {
-    width:65px;
+    width:80px;
     height:1px;
-    background:var(--gold);
-    margin:20px auto;
+    margin:22px auto;
+    background:linear-gradient(
+        90deg,transparent,var(--gold),transparent
+    );
 }
 
+/* LUXURY CRYSTAL GLASS */
+
 .glass {
+    position:relative;
+    border-radius:22px;
+    border:1px solid rgba(255,255,255,.35);
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(255,255,255,.23),
+            rgba(255,255,255,.065) 30%,
+            rgba(255,255,255,.025) 55%,
+            rgba(212,180,119,.075) 100%
+        ),
+        rgba(8,41,46,.32);
+
+    backdrop-filter:blur(16px) saturate(145%);
+    -webkit-backdrop-filter:blur(16px) saturate(145%);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.65),
+        inset 1px 0 1px rgba(255,255,255,.18),
+        inset 0 -1px 1px rgba(212,180,119,.30),
+        inset 0 0 24px rgba(255,255,255,.035),
+        0 15px 40px rgba(0,0,0,.25);
+
+    transition:
+        border-color .35s,
+        box-shadow .35s;
+}
+
+.glass::before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:5%;
+    right:5%;
+    height:1px;
     background:linear-gradient(
-        135deg,
-        rgba(255,255,255,.12),
-        rgba(255,255,255,.035)
+        90deg,
+        transparent,
+        rgba(255,255,255,.95),
+        rgba(255,255,255,.2),
+        transparent
     );
-    border:1px solid var(--border);
-    border-radius:18px;
-    backdrop-filter:blur(15px);
-    -webkit-backdrop-filter:blur(15px);
-    box-shadow:0 12px 35px #00000020;
+    pointer-events:none;
+}
+
+.glass:hover {
+    border-color:rgba(212,180,119,.55);
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.65),
+        inset 0 0 30px rgba(255,255,255,.045),
+        0 18px 45px rgba(0,0,0,.30);
+}
+
+.panel {
+    padding:28px;
+    margin-bottom:22px;
 }
 
 .tabs {
     display:flex;
     flex-wrap:wrap;
     justify-content:center;
-    gap:9px;
-    margin-bottom:30px;
+    gap:10px;
+    margin-bottom:32px;
 }
 
 .tab {
@@ -225,27 +328,31 @@ h3 {
     justify-content:center;
     gap:8px;
     padding:13px 20px;
-    background:#ffffff08;
-    border:1px solid var(--border);
-    color:var(--muted);
+    background:linear-gradient(
+        150deg,#ffffff25,#ffffff05
+    );
+    border:1px solid #ffffff38;
+    color:var(--ivory);
     border-radius:30px;
+    box-shadow:inset 0 1px 1px #ffffff30;
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
     font-size:12px;
 }
 
 .tab.active {
-    background:var(--gold);
+    background:linear-gradient(
+        145deg,#f4dfb1,#c4a063
+    );
     color:var(--dark);
     font-weight:700;
+    border-color:#f1d9a5;
+    box-shadow:inset 0 1px 2px #fff9,0 5px 18px #0003;
 }
 
-.tab svg {
+.tab svg,.btn svg {
     width:16px;
     height:16px;
-}
-
-.panel {
-    padding:28px;
-    margin-bottom:22px;
 }
 
 .section-label {
@@ -275,24 +382,21 @@ h3 {
     margin:8px 0;
 }
 
-.service-heading p {
-    color:var(--muted);
-}
+.service-heading p { color:var(--muted); }
 
 .arrival {
     background:linear-gradient(
-        135deg,
-        #d4b47722,
-        #d4b47705
+        125deg,#d4b47735,#ffffff08,#d4b47710
     );
-    border:1px solid #d4b47766;
-    border-radius:15px;
+    border:1px solid #d4b47788;
+    border-radius:18px;
     padding:22px;
     display:flex;
     justify-content:center;
     align-items:center;
     gap:20px;
     margin-bottom:25px;
+    box-shadow:inset 0 1px 2px #ffffff35;
 }
 
 .arrival svg {
@@ -308,46 +412,82 @@ h3 {
     display:block;
 }
 
-.arrival small {
-    color:var(--ivory);
-    font-size:11px;
-}
+.arrival small { font-size:11px; }
 
-.two-columns {
+.two-columns,.form-grid {
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:22px;
+    gap:20px;
 }
+
+/* FABRIC AND COLOR LIBRARY */
 
 .outfit-grid {
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
-    gap:13px;
+    gap:14px;
     margin:20px 0;
 }
 
 .outfit-card {
-    border:1px solid #ffffff18;
-    border-radius:12px;
+    border:1px solid #ffffff38;
+    border-radius:15px;
     overflow:hidden;
-    background:#ffffff05;
+    background:linear-gradient(
+        145deg,#ffffff16,#ffffff03
+    );
     text-align:center;
+    box-shadow:0 7px 20px #0002;
+    transition:transform .25s,border-color .25s;
+}
+
+.outfit-card:hover {
+    transform:translateY(-3px);
+    border-color:var(--gold);
 }
 
 .swatch {
-    height:105px;
-    border-bottom:1px solid #ffffff22;
+    height:110px;
+    position:relative;
+    overflow:hidden;
     background-color:#ddd;
+    border-bottom:1px solid #ffffff35;
 }
 
-.swatch svg {
+.swatch::after,.mini-color::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+
+    background:
+        repeating-linear-gradient(
+            0deg,#ffffff09 0 1px,#00000008 1px 2px
+        ),
+        repeating-linear-gradient(
+            90deg,#ffffff08 0 1px,transparent 1px 3px
+        ),
+        linear-gradient(
+            115deg,#ffffff25,transparent 35%,
+            #00000012 65%,#ffffff15
+        );
+}
+
+.swatch svg,.mini-color svg {
     width:100%;
     height:100%;
     display:block;
 }
 
+.swatch img,.mini-color img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
 .outfit-name {
-    padding:12px 7px;
+    padding:13px 8px;
 }
 
 .outfit-name strong {
@@ -361,64 +501,211 @@ h3 {
     font-size:11px;
 }
 
+.library-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+    gap:15px;
+}
+
+.library-count {
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:18px;
+}
+
+.mini-colors {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:15px 0;
+}
+
+.mini-color {
+    position:relative;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    border:1px solid #ffffff66;
+    overflow:hidden;
+    flex-shrink:0;
+}
+
+/* LOOKBOOK AND MOODBOARDS */
+
 .inspiration-grid {
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:15px;
+    gap:18px;
     margin-top:20px;
 }
 
 .inspiration {
-    background:#ffffff05;
-    border:1px solid #ffffff18;
-    border-radius:13px;
+    background:linear-gradient(
+        140deg,#ffffff12,#ffffff03
+    );
+    border:1px solid #ffffff30;
+    border-radius:17px;
     overflow:hidden;
+    box-shadow:0 10px 25px #0002;
 }
 
-.inspiration img {
+.inspiration-photo {
+    position:relative;
+    height:350px;
+    background:#163b3e;
+}
+
+.inspiration-photo img {
     width:100%;
-    height:300px;
+    height:100%;
     object-fit:cover;
+    object-position:center;
     display:block;
 }
 
-.fashion-illustration {
-    height:300px;
-    background:#eae4d8;
+.photo-label {
+    position:absolute;
+    bottom:12px;
+    left:12px;
+    padding:8px 12px;
+    border:1px solid #ffffff40;
+    border-radius:30px;
+    background:#08292ecc;
+    color:var(--ivory);
+    font-size:10px;
 }
 
-.fashion-illustration svg {
+.photo-placeholder {
+    padding:24px;
+    text-align:center;
+    color:var(--muted);
+    background:linear-gradient(
+        145deg,#ffffff0c,#ffffff02
+    );
+    font-size:12px;
+    line-height:1.8;
+}
+
+.photo-placeholder svg {
+    width:30px;
+    height:30px;
+    color:var(--gold);
+    margin-bottom:8px;
+}
+
+.moodboard {
+    background:
+        radial-gradient(
+            ellipse at 20% 10%,
+            #fffaf1,#e7dfd0
+        );
+    color:#333;
+    padding:18px;
+}
+
+.moodboard-heading {
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:24px;
+    letter-spacing:2px;
+}
+
+.moodboard-subtitle {
+    text-align:center;
+    text-transform:uppercase;
+    font-size:8px;
+    letter-spacing:2px;
+    margin:5px 0 10px;
+    color:#716657;
+}
+
+.moodboard svg {
     width:100%;
-    height:100%;
+    display:block;
+}
+
+.moodboard-palette {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:12px 0 5px;
+}
+
+.moodboard-palette .mini-color {
+    border-color:#9c927f;
 }
 
 .inspiration-info {
-    padding:16px;
+    padding:20px;
 }
 
 .inspiration-info h3 {
-    font-size:23px;
-    margin-bottom:8px;
+    font-size:25px;
+    margin-bottom:10px;
 }
 
 .inspiration-info p {
     color:var(--muted);
     font-size:12px;
-    line-height:1.8;
-    margin:0;
+    line-height:1.9;
+    margin:8px 0;
 }
+
+.style-option {
+    padding:12px 0;
+    border-bottom:1px solid #ffffff15;
+}
+
+.style-option:last-child {
+    border-bottom:0;
+}
+
+.style-option strong {
+    font-size:11px;
+    color:var(--gold);
+    letter-spacing:1px;
+}
+
+.live-preview {
+    padding:20px;
+    margin-top:22px;
+    border-radius:17px;
+    border:1px solid #d4b47755;
+    background:#08292e40;
+}
+
+.live-indicator {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+
+.live-indicator::before {
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#a5d9b6;
+    box-shadow:0 0 10px #a5d9b6;
+}
+
+/* TEAM */
 
 .member-row {
     display:flex;
     align-items:center;
     gap:12px;
     padding:13px 0;
-    border-bottom:1px solid #ffffff10;
+    border-bottom:1px solid #ffffff15;
 }
 
-.member-row:last-child {
-    border-bottom:0;
-}
+.member-row:last-child { border-bottom:0; }
 
 .avatar {
     width:46px;
@@ -426,7 +713,7 @@ h3 {
     border-radius:50%;
     flex-shrink:0;
     background:#d4b47720;
-    border:1px solid #d4b47744;
+    border:1px solid #d4b47755;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -476,16 +763,11 @@ h3 {
     background:#b6323230;
 }
 
-.badge.pending {
-    color:#ead09b;
-    background:#d4b47718;
-}
-
 .personal-assignment {
     padding:20px;
     border:1px solid #d4b47766;
     background:#d4b47710;
-    border-radius:13px;
+    border-radius:15px;
     margin-bottom:22px;
 }
 
@@ -493,6 +775,8 @@ h3 {
     color:var(--muted);
     line-height:1.8;
 }
+
+/* BUTTONS AND FORMS */
 
 .actions {
     display:flex;
@@ -502,10 +786,12 @@ h3 {
 }
 
 .btn {
-    border:1px solid var(--gold);
-    border-radius:9px;
+    border:1px solid #e8cb93;
+    border-radius:10px;
     padding:12px 18px;
-    background:var(--gold);
+    background:linear-gradient(
+        145deg,#f0dcb1,#c5a264
+    );
     color:var(--dark);
     font-weight:600;
     font-size:12px;
@@ -513,15 +799,13 @@ h3 {
     align-items:center;
     justify-content:center;
     gap:8px;
-}
-
-.btn svg {
-    width:16px;
-    height:16px;
+    box-shadow:inset 0 1px 1px #ffffff90;
 }
 
 .btn.secondary {
-    background:transparent;
+    background:linear-gradient(
+        145deg,#ffffff10,#ffffff02
+    );
     color:var(--gold);
     border-color:var(--border);
 }
@@ -549,14 +833,20 @@ h3 {
     min-width:180px;
 }
 
+.filters select {
+    width:auto;
+    max-width:100%;
+}
+
 input,select,textarea {
     width:100%;
     color:var(--ivory);
-    background:#08292e;
+    background:#08292ed9;
     border:1px solid #d4b47744;
-    border-radius:9px;
+    border-radius:10px;
     padding:12px;
     outline:none;
+    box-shadow:inset 0 2px 5px #0002;
 }
 
 input:focus,select:focus,textarea:focus {
@@ -568,8 +858,7 @@ input[type="color"] {
     padding:5px;
 }
 
-input[type="date"],
-input[type="time"] {
+input[type="date"],input[type="time"] {
     color-scheme:dark;
 }
 
@@ -583,77 +872,13 @@ option {
     color:var(--ivory);
 }
 
-.filters select {
-    width:auto;
-    max-width:100%;
-}
-
-.library-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
-    gap:14px;
-}
-
-.library-grid .swatch {
-    height:100px;
-}
-
-.library-count {
-    color:var(--muted);
-    font-size:12px;
-    margin-bottom:18px;
-}
-
-.schedule-card {
-    padding:22px;
-    margin-bottom:15px;
-}
-
-.schedule-card h3 {
-    margin:7px 0;
-}
-
-.schedule-card p {
-    color:var(--muted);
-    line-height:1.7;
-    font-size:12px;
-}
-
-.mini-colors {
-    display:flex;
-    flex-wrap:wrap;
-    gap:7px;
-    margin:15px 0;
-}
-
-.mini-color {
-    width:32px;
-    height:32px;
-    border-radius:50%;
-    border:1px solid #ffffff44;
-    overflow:hidden;
-}
-
-.mini-color svg {
-    width:100%;
-    height:100%;
-}
-
-.form-grid {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:17px;
-}
-
 .field {
     display:flex;
     flex-direction:column;
     gap:8px;
 }
 
-.field.full {
-    grid-column:1/-1;
-}
+.field.full { grid-column:1/-1; }
 
 .field label {
     color:var(--gold);
@@ -694,19 +919,19 @@ option {
 }
 
 .picker {
-    max-height:280px;
+    max-height:300px;
     overflow:auto;
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(105px,1fr));
     gap:9px;
-    padding:5px;
+    padding:10px 3px;
 }
 
 .picker button {
     color:var(--ivory);
     background:#ffffff06;
-    border:1px solid #ffffff20;
-    border-radius:9px;
+    border:1px solid #ffffff25;
+    border-radius:10px;
     padding:6px;
     font-size:10px;
     line-height:1.5;
@@ -714,12 +939,12 @@ option {
 
 .picker button.selected {
     border:2px solid var(--gold);
-    background:#d4b47715;
+    background:#d4b47720;
 }
 
 .picker .swatch {
-    height:48px;
-    border-radius:5px;
+    height:55px;
+    border-radius:6px;
     margin-bottom:6px;
 }
 
@@ -742,8 +967,17 @@ option {
     min-width:0;
 }
 
-.team-select-row button {
-    flex-shrink:0;
+.schedule-card {
+    padding:22px;
+    margin-bottom:15px;
+}
+
+.schedule-card h3 { margin:7px 0; }
+
+.schedule-card p {
+    color:var(--muted);
+    line-height:1.7;
+    font-size:12px;
 }
 
 .empty {
@@ -777,12 +1011,6 @@ option {
     color:#ffc5c5;
 }
 
-.notice.success {
-    background:#278f4520;
-    border-color:#278f4588;
-    color:#b2efc6;
-}
-
 #toast {
     position:fixed;
     bottom:25px;
@@ -791,7 +1019,7 @@ option {
     width:max-content;
     max-width:90%;
     padding:16px 22px;
-    background:#f7f3e9;
+    background:var(--ivory);
     color:var(--dark);
     border-radius:12px;
     z-index:100;
@@ -808,6 +1036,8 @@ option {
     align-items:center;
     gap:20px;
     color:var(--gold);
+    padding:25px;
+    text-align:center;
 }
 
 .spinner {
@@ -842,104 +1072,62 @@ footer p {
 }
 
 @media(max-width:760px) {
+    header { padding:12px 4%; }
+    .brand img { width:42px;height:42px; }
+    .brand strong { font-size:17px; }
+    .brand small,.back span { display:none; }
+    .header-actions { gap:8px; }
 
-    header {
-        padding:12px 4%;
-    }
-
-    .brand img {
-        width:42px;
-        height:42px;
-    }
-
-    .brand strong {
-        font-size:17px;
-    }
-
-    .brand small {
-        display:none;
-    }
-
-    .back span {
-        display:none;
-    }
-
-    .header-actions {
-        gap:8px;
-    }
-
-    main {
-        padding:35px 4% 65px;
-    }
+    main { padding:25px 4% 65px; }
 
     .hero {
-        margin-bottom:25px;
+        padding:80px 0 25px;
+        margin-bottom:20px;
     }
 
-    .tabs {
-        gap:7px;
+    .background-photos { height:650px; }
+
+    .background-photo {
+        background-position:center top;
+        -webkit-mask-image:linear-gradient(
+            black 5%,rgba(0,0,0,.8) 35%,transparent 95%
+        );
+        mask-image:linear-gradient(
+            black 5%,rgba(0,0,0,.8) 35%,transparent 95%
+        );
     }
 
-    .tab {
-        font-size:10px;
-        padding:11px 12px;
-    }
+    .background-photo.active { opacity:.50; }
 
-    .panel {
-        padding:18px;
-    }
+    .tabs { gap:7px; }
+    .tab { font-size:10px;padding:11px 12px; }
+    .panel { padding:18px; }
 
-    .two-columns,
-    .form-grid {
+    .two-columns,.form-grid,.inspiration-grid {
         grid-template-columns:1fr;
     }
 
-    .service-heading h2 {
-        font-size:32px;
-    }
-
-    .arrival strong {
-        font-size:35px;
-    }
+    .service-heading h2 { font-size:32px; }
+    .arrival strong { font-size:35px; }
 
     .library-grid {
         grid-template-columns:repeat(2,minmax(0,1fr));
     }
 
-    .inspiration img,
-    .fashion-illustration {
-        height:220px;
-    }
-
-    .inspiration-info {
-        padding:12px;
-    }
-
-    .inspiration-info h3 {
-        font-size:20px;
-    }
-
-    .team-select-row label {
-        width:75px;
-    }
-
-    .member-row {
-        gap:9px;
-    }
-
-    .badge {
-        font-size:9px;
-    }
-
+    .inspiration-photo { height:300px; }
+    .team-select-row label { width:75px; }
+    .member-row { gap:9px; }
+    .badge { font-size:9px; }
+    .live-preview { padding:12px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
     * {
         animation:none!important;
+        transition:none!important;
         scroll-behavior:auto!important;
     }
 }
-
 </style>
 </head>
 
@@ -957,12 +1145,12 @@ footer p {
         <img src="logo.png" alt="GCOG">
         <div>
             <strong>Worship Team of GCOG</strong>
-            <small>UNE FAMILLE • UNE VOIX • UNE FOI</small>
+            <small data-fr="UNE FAMILLE • UNE VOIX • UNE FOI"
+                   data-en="ONE FAMILY • ONE VOICE • ONE FAITH"></small>
         </div>
     </a>
 
     <div class="header-actions">
-
         <div class="language">
             <button id="frButton" onclick="setLanguage('fr')">FR</button>
             <button id="enButton" onclick="setLanguage('en')">EN</button>
@@ -970,132 +1158,123 @@ footer p {
 
         <a id="backLink" class="back" href="membre.html">
             <i data-lucide="arrow-left"></i>
-            <span data-fr="Retour" data-en="Back">Retour</span>
+            <span data-fr="Retour" data-en="Back"></span>
         </a>
-
     </div>
 </header>
 
 <main>
+
+<div class="background-photos" aria-hidden="true">
+    <div class="background-photo photo-one"></div>
+    <div class="background-photo photo-two"></div>
+</div>
+
+<div class="background-overlay" aria-hidden="true"></div>
+<div class="bottom-photo" aria-hidden="true"></div>
+
 <div class="container">
 
     <div class="hero">
         <div class="eyebrow"
              data-fr="Excellence • Unité • Louange"
-             data-en="Excellence • Unity • Worship">
-             Excellence • Unité • Louange
-        </div>
+             data-en="Excellence • Unity • Worship"></div>
 
         <h1 data-fr="Organisation du dimanche"
-            data-en="Sunday Schedule">
-            Organisation du dimanche
-        </h1>
+            data-en="Sunday Schedule"></h1>
 
         <div class="gold-line"></div>
 
         <p data-fr="Une équipe préparée, une louange unie."
-           data-en="A prepared team, united in worship.">
-           Une équipe préparée, une louange unie.
-        </p>
+           data-en="A prepared team, united in worship."></p>
     </div>
 
     <nav class="tabs">
-
-        <button class="tab active"
-                data-tab="current"
+        <button class="tab active" data-tab="current"
                 onclick="openTab('current')">
             <i data-lucide="calendar-check"></i>
             <span data-fr="Prochain culte"
-                  data-en="Next service">Prochain culte</span>
+                  data-en="Next service"></span>
         </button>
 
-        <button class="tab"
-                data-tab="library"
+        <button class="tab" data-tab="library"
                 onclick="openTab('library')">
             <i data-lucide="palette"></i>
-            <span data-fr="Couleurs"
-                  data-en="Colors">Couleurs</span>
+            <span data-fr="Couleurs & motifs"
+                  data-en="Colors & patterns"></span>
         </button>
 
-        <button class="tab"
-                data-tab="calendar"
+        <button class="tab" data-tab="calendar"
                 onclick="openTab('calendar')">
             <i data-lucide="calendar-days"></i>
-            <span data-fr="Calendrier"
-                  data-en="Calendar">Calendrier</span>
+            <span data-fr="Calendrier" data-en="Calendar"></span>
         </button>
 
-        <button class="tab"
-                data-tab="history"
+        <button class="tab" data-tab="history"
                 onclick="openTab('history')">
             <i data-lucide="history"></i>
-            <span data-fr="Historique"
-                  data-en="History">Historique</span>
+            <span data-fr="Historique" data-en="History"></span>
         </button>
 
-        <button class="tab"
-                id="adminTab"
-                data-tab="admin"
-                onclick="openTab('admin')"
-                hidden>
+        <button class="tab" id="adminTab" data-tab="admin"
+                onclick="openTab('admin')" hidden>
             <i data-lucide="settings"></i>
             <span data-fr="Administration"
-                  data-en="Administration">Administration</span>
+                  data-en="Administration"></span>
         </button>
-
     </nav>
 
     <section id="currentView"></section>
 
     <section id="libraryView" hidden>
-
         <div class="glass panel">
 
             <div class="section-header">
                 <h2 data-fr="Bibliothèque de couleurs"
-                    data-en="Color library">
-                    Bibliothèque de couleurs
-                </h2>
+                    data-en="Color library"></h2>
 
-                <button id="addColorButton"
-                        class="btn small"
-                        onclick="toggleColorForm()"
-                        hidden>
+                <button id="addColorButton" class="btn small"
+                        onclick="toggleColorForm()" hidden>
                     <i data-lucide="plus"></i>
-                    <span data-fr="Ajouter" data-en="Add">Ajouter</span>
+                    <span data-fr="Ajouter" data-en="Add"></span>
                 </button>
             </div>
 
             <p class="notice"
-               data-fr="Découvrez les couleurs et motifs en français et en anglais. Les nuances peuvent varier selon les tissus et les écrans."
-               data-en="Explore colors and patterns in French and English. Shades may vary between fabrics and screens.">
-            </p>
+               data-fr="Explorez les couleurs et les motifs. Les textures sont des représentations indicatives des tissus."
+               data-en="Explore colors and patterns. Textures are illustrative representations of fabrics."></p>
 
             <form id="colorForm" hidden>
-
                 <div class="form-grid">
-
                     <div class="field">
-                        <label data-fr="Nom français" data-en="French name"></label>
+                        <label data-fr="Nom français"
+                               data-en="French name"></label>
                         <input id="newColorFr" required maxlength="100">
                     </div>
 
                     <div class="field">
-                        <label data-fr="Nom anglais" data-en="English name"></label>
+                        <label data-fr="Nom anglais"
+                               data-en="English name"></label>
                         <input id="newColorEn" required maxlength="100">
                     </div>
 
                     <div class="field">
                         <label>Type</label>
-                        <select id="newColorType" onchange="updateColorForm()">
-                            <option value="color" data-fr="Couleur" data-en="Color">Couleur</option>
-                            <option value="pattern" data-fr="Motif" data-en="Pattern">Motif</option>
+                        <select id="newColorType"
+                                onchange="updateColorForm()">
+                            <option value="color"
+                                    data-fr="Couleur"
+                                    data-en="Color"></option>
+                            <option value="pattern"
+                                    data-fr="Motif"
+                                    data-en="Pattern"></option>
                         </select>
                     </div>
 
                     <div class="field" id="hexField">
                         <label data-fr="Nuance" data-en="Shade"></label>
-                        <input type="color" id="newColorHex" value="#673147">
+                        <input type="color" id="newColorHex"
+                               value="#673147">
                     </div>
 
                     <div class="field">
@@ -1120,7 +1299,6 @@ footer p {
                                data-en="Styling advice (EN)"></label>
                         <textarea id="newColorStyleEn"></textarea>
                     </div>
-
                 </div>
 
                 <div class="actions">
@@ -1128,14 +1306,13 @@ footer p {
                             data-fr="Enregistrer"
                             data-en="Save"></button>
                 </div>
-
             </form>
 
             <div class="filters">
                 <input id="librarySearch"
                        oninput="renderLibrary()"
-                       data-placeholder-fr="Rechercher une couleur..."
-                       data-placeholder-en="Search for a color...">
+                       data-placeholder-fr="Rechercher une couleur ou un motif..."
+                       data-placeholder-en="Search for a color or pattern...">
 
                 <select id="familyFilter"
                         onchange="renderLibrary()"></select>
@@ -1143,18 +1320,14 @@ footer p {
 
             <div id="libraryCount" class="library-count"></div>
             <div id="libraryGrid" class="library-grid"></div>
-
         </div>
-
     </section>
 
     <section id="calendarView" hidden></section>
     <section id="historyView" hidden></section>
 
     <section id="adminView" hidden>
-
         <div class="glass panel">
-
             <div class="section-header">
                 <h2 data-fr="Gestion des cultes"
                     data-en="Manage services"></h2>
@@ -1166,31 +1339,28 @@ footer p {
             </div>
 
             <div id="adminSchedules"></div>
-
         </div>
 
         <div id="editorPanel" class="glass panel" hidden>
-
             <div class="section-header">
                 <h2 id="editorTitle"></h2>
                 <button class="btn secondary small"
-                        onclick="closeEditor()">
-                    <i data-lucide="x"></i>
-                </button>
+                        onclick="closeEditor()">✕</button>
             </div>
 
             <form id="scheduleForm">
-
                 <div class="form-grid">
-
                     <div class="field">
-                        <label data-fr="Date du culte" data-en="Service date"></label>
+                        <label data-fr="Date du culte"
+                               data-en="Service date"></label>
                         <input type="date" id="serviceDate" required>
                     </div>
 
                     <div class="field">
-                        <label data-fr="Type de culte" data-en="Service type"></label>
-                        <select id="eventType" onchange="changeEventType()">
+                        <label data-fr="Type de culte"
+                               data-en="Service type"></label>
+                        <select id="eventType"
+                                onchange="changeEventType()">
                             <option value="regular"
                                     data-fr="Culte régulier"
                                     data-en="Regular service"></option>
@@ -1201,29 +1371,31 @@ footer p {
                     </div>
 
                     <div class="field">
-                        <label data-fr="Titre français" data-en="French title"></label>
+                        <label data-fr="Titre français"
+                               data-en="French title"></label>
                         <input id="titleFr" required maxlength="150">
                     </div>
 
                     <div class="field">
-                        <label data-fr="Titre anglais" data-en="English title"></label>
+                        <label data-fr="Titre anglais"
+                               data-en="English title"></label>
                         <input id="titleEn" required maxlength="150">
                     </div>
 
                     <div class="field full">
                         <label data-fr="Heure d'arrivée obligatoire"
                                data-en="Mandatory arrival time"></label>
-                        <input type="time" id="arrivalTime" value="09:30" required>
+                        <input type="time" id="arrivalTime"
+                               value="09:30" required>
                     </div>
-
                 </div>
 
                 <div class="form-section">
-
                     <h3 data-fr="Tenue du dimanche"
                         data-en="Sunday outfit"></h3>
 
-                    <div id="selectedColors" class="selected-colors"></div>
+                    <div id="selectedColors"
+                         class="selected-colors"></div>
 
                     <input id="pickerSearch"
                            oninput="renderColorPicker()"
@@ -1231,122 +1403,105 @@ footer p {
                            data-placeholder-en="Search for a color or pattern...">
 
                     <div id="colorPicker" class="picker"></div>
-
                 </div>
 
                 <div class="form-section">
-
-                    <h3 data-fr="Photos d'inspiration"
-                        data-en="Outfit inspiration photos"></h3>
+                    <h3 data-fr="Lookbook & inspirations"
+                        data-en="Lookbook & inspirations"></h3>
 
                     <p class="notice"
-                       data-fr="Ajoutez des photos autorisées représentant les couleurs choisies. Sans photo, des illustrations de tenues seront affichées automatiquement."
-                       data-en="Add authorized photos representing the selected colors. Without photos, outfit illustrations will appear automatically."></p>
+                       data-fr="Les planches de style s'adaptent automatiquement aux couleurs choisies. Ajoutez des liens vers des photos autorisées pour compléter le lookbook."
+                       data-en="Style boards automatically adapt to your selected colors. Add authorized photo links to complete the lookbook."></p>
 
                     <div class="form-grid">
-
                         <div class="field">
-                            <label data-fr="Inspiration homme — URL"
-                                   data-en="Men's inspiration — URL"></label>
-                            <input type="url" id="menImage">
+                            <label data-fr="Photo homme — URL"
+                                   data-en="Men's photo — URL"></label>
+                            <input type="url" id="menImage"
+                                   oninput="renderLivePreview()">
                         </div>
 
                         <div class="field">
-                            <label data-fr="Inspiration femme — URL"
-                                   data-en="Women's inspiration — URL"></label>
-                            <input type="url" id="womenImage">
+                            <label data-fr="Photo femme — URL"
+                                   data-en="Women's photo — URL"></label>
+                            <input type="url" id="womenImage"
+                                   oninput="renderLivePreview()">
                         </div>
-
                     </div>
 
+                    <div class="live-preview">
+                        <div class="live-indicator"
+                             data-fr="Aperçu en direct"
+                             data-en="Live preview"></div>
+
+                        <div id="livePreview"></div>
+                    </div>
                 </div>
 
                 <div class="form-section">
-
                     <div class="section-header">
                         <h3 data-fr="Équipe de backup"
                             data-en="Backup team"></h3>
 
-                        <button type="button"
-                                id="addBackupButton"
+                        <button type="button" id="addBackupButton"
                                 class="btn secondary small"
-                                onclick="addTeamSlot('backup')"
-                                hidden>
-                            <i data-lucide="plus"></i>
-                            <span data-fr="Ajouter" data-en="Add"></span>
+                                onclick="addTeamSlot('backup')" hidden>
+                            + <span data-fr="Ajouter"
+                                    data-en="Add"></span>
                         </button>
                     </div>
 
                     <div id="backupSelectors"></div>
 
                     <div class="section-header" style="margin-top:25px">
-
                         <h3 data-fr="Réservistes"
                             data-en="Reserves"></h3>
 
-                        <button type="button"
-                                id="addReserveButton"
+                        <button type="button" id="addReserveButton"
                                 class="btn secondary small"
-                                onclick="addTeamSlot('reserve')"
-                                hidden>
-                            <i data-lucide="plus"></i>
-                            <span data-fr="Ajouter" data-en="Add"></span>
+                                onclick="addTeamSlot('reserve')" hidden>
+                            + <span data-fr="Ajouter"
+                                    data-en="Add"></span>
                         </button>
-
                     </div>
 
                     <div id="reserveSelectors"></div>
-
                     <div id="teamCount" class="notice"></div>
-
                 </div>
 
                 <div class="form-section">
-
                     <div class="form-grid">
-
                         <div class="field">
-                            <label data-fr="Instructions (FR)"
-                                   data-en="Instructions (FR)"></label>
+                            <label>Instructions (FR)</label>
                             <textarea id="instructionsFr"></textarea>
                         </div>
 
                         <div class="field">
-                            <label data-fr="Instructions (EN)"
-                                   data-en="Instructions (EN)"></label>
+                            <label>Instructions (EN)</label>
                             <textarea id="instructionsEn"></textarea>
                         </div>
-
                     </div>
-
                 </div>
 
-                <div id="formMessage" class="notice" hidden></div>
+                <div id="formMessage" class="notice error" hidden></div>
 
                 <div class="actions">
-
-                    <button type="button"
-                            class="btn secondary"
+                    <button type="button" class="btn secondary"
                             onclick="saveSchedule(false)">
                         <i data-lucide="save"></i>
                         <span data-fr="Enregistrer le brouillon"
                               data-en="Save draft"></span>
                     </button>
 
-                    <button type="button"
-                            class="btn"
+                    <button type="button" class="btn"
                             onclick="saveSchedule(true)">
                         <i data-lucide="send"></i>
                         <span data-fr="Enregistrer et publier"
                               data-en="Save and publish"></span>
                     </button>
-
                 </div>
-
             </form>
-
         </div>
-
     </section>
 
 </div>
@@ -1365,7 +1520,6 @@ footer p {
 <div id="toast" role="status" hidden></div>
 
 <script>
-
 const SUPABASE_URL =
     'https://abijugtncrypyuqueoxw.supabase.co';
 
@@ -1383,8 +1537,7 @@ let language = 'fr';
 
 try {
     language = localStorage.getItem('gcog_language') === 'en'
-        ? 'en'
-        : 'fr';
+        ? 'en' : 'fr';
 } catch (_) {}
 
 let currentUser = null;
@@ -1400,6 +1553,9 @@ let selectedScheduleId = null;
 let saving = false;
 let renderingVersion = 0;
 let toastTimer;
+let svgCounter = 0;
+let responding = false;
+let editorVersion = 0;
 
 const params = new URLSearchParams(location.search);
 
@@ -1423,54 +1579,40 @@ const families = {
 };
 
 function tr(fr,en) {
-    return language === 'en' ? en : fr;
+    return language==='en' ? en : fr;
 }
 
 function icons() {
     if(window.lucide) lucide.createIcons();
 }
 
-function element(tag, className, text) {
-
-    const node = document.createElement(tag);
-
-    if(className) node.className = className;
-
-    if(text !== undefined && text !== null) {
-        node.textContent = String(text);
+function element(tag,className,text) {
+    const node=document.createElement(tag);
+    if(className) node.className=className;
+    if(text!==undefined && text!==null) {
+        node.textContent=String(text);
     }
-
     return node;
 }
 
-function button(text, action, style='btn') {
-
-    const node = element('button',style,text);
-
-    node.type = 'button';
+function button(text,action,style='btn') {
+    const node=element('button',style,text);
+    node.type='button';
     node.addEventListener('click',action);
-
     return node;
 }
 
 function icon(name) {
-    const node = document.createElement('i');
-    node.dataset.lucide = name;
+    const node=document.createElement('i');
+    node.dataset.lucide=name;
     return node;
 }
 
 function safeUrl(value) {
-
     if(!value) return null;
-
     try {
-
-        const url = new URL(value);
-
-        return url.protocol === 'https:'
-            ? url.href
-            : null;
-
+        const url=new URL(value);
+        return url.protocol==='https:' ? url.href : null;
     } catch (_) {
         return null;
     }
@@ -1484,26 +1626,29 @@ function normalize(value) {
 }
 
 function today() {
-
-    const parts = new Intl.DateTimeFormat('en-US',{
+    const parts=new Intl.DateTimeFormat('en-US',{
         timeZone:'America/New_York',
         year:'numeric',
         month:'2-digit',
         day:'2-digit'
     }).formatToParts(new Date());
 
-    const get = type =>
-        parts.find(p => p.type === type).value;
-
+    const get=type=>parts.find(p=>p.type===type).value;
     return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
+function nextSunday() {
+    const date=new Date(today()+'T12:00:00Z');
+    date.setUTCDate(
+        date.getUTCDate()+(7-date.getUTCDay())%7
+    );
+    return date.toISOString().slice(0,10);
+}
+
 function formatDate(value) {
-
     if(!value) return '';
-
     return new Intl.DateTimeFormat(
-        language === 'fr' ? 'fr-FR' : 'en-US',
+        tr('fr-FR','en-US'),
         {
             weekday:'long',
             month:'long',
@@ -1515,98 +1660,128 @@ function formatDate(value) {
 }
 
 function formatTime(value) {
-
-    const parts = String(value || '09:30').split(':');
-
-    const hour = Number(parts[0]);
-    const minute = parts[1] || '00';
-
-    return `${hour % 12 || 12}:${minute} ${hour >= 12 ? 'PM' : 'AM'}`;
+    const parts=String(value || '09:30').split(':');
+    const hour=Number(parts[0]);
+    return `${hour%12 || 12}:${parts[1] || '00'} ${hour>=12?'PM':'AM'}`;
 }
 
 function nameOf(person) {
-
-    return [
-        person.first_name,
-        person.last_name
-    ].filter(Boolean).join(' ') ||
-    person.nickname ||
-    tr('Membre','Member');
+    return [person.first_name,person.last_name]
+        .filter(Boolean).join(' ') ||
+        person.nickname || tr('Membre','Member');
 }
 
 function colorName(color) {
-    return language === 'en'
-        ? color.name_en
-        : color.name_fr;
+    return tr(color.name_fr,color.name_en);
 }
 
 function scheduleTitle(schedule) {
-    return language === 'en'
-        ? schedule.title_en
-        : schedule.title_fr;
+    return tr(schedule.title_fr,schedule.title_en);
 }
 
 function statusName(value) {
-
-    const labels = {
+    return {
         confirmed:tr('Confirmé','Confirmed'),
         declined:tr('Indisponible','Unavailable'),
         pending:tr('En attente','Pending')
-    };
-
-    return labels[value] || '';
+    }[value] || '';
 }
 
 function showToast(message) {
-
     clearTimeout(toastTimer);
-
-    $('toast').textContent = message;
-    $('toast').hidden = false;
-
-    toastTimer = setTimeout(()=>{
-        $('toast').hidden = true;
+    $('toast').textContent=message;
+    $('toast').hidden=false;
+    toastTimer=setTimeout(()=>{
+        $('toast').hidden=true;
     },4500);
 }
 
 function showError(error) {
-
     console.error(error);
-
     showToast(
-        tr('Erreur : ','Error: ') +
+        tr('Erreur : ','Error: ')+
         (error.message || String(error))
     );
 }
 
-function translatePage() {
+function startPhotos() {
+    const files=[
+        'dimanche-1.webp',
+        'dimanche-2.jpeg'
+    ];
 
-    document.documentElement.lang = language;
+    const photos=[
+        document.querySelector('.photo-one'),
+        document.querySelector('.photo-two')
+    ];
+
+    Promise.all(files.map(src=>
+        new Promise(resolve=>{
+            const image=new Image();
+            image.onload=()=>resolve(true);
+            image.onerror=()=>resolve(false);
+            image.src=src;
+        })
+    )).then(results=>{
+        const available=photos.filter(
+            (_,i)=>results[i]
+        );
+
+        if(!available.length) return;
+
+        let index=0;
+        available[0].classList.add('active');
+
+        if(
+            available.length<2 ||
+            window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches
+        ) return;
+
+        setInterval(()=>{
+            if(document.hidden) return;
+
+            available[index].classList.remove('active');
+            index=(index+1)%available.length;
+            available[index].classList.add('active');
+        },8500);
+    });
+}
+
+function translatePage() {
+    document.documentElement.lang=language;
 
     document.querySelectorAll('[data-fr][data-en]')
-        .forEach(node => {
-            node.textContent = node.dataset[language];
+        .forEach(node=>{
+            node.textContent=node.dataset[language];
         });
 
     document.querySelectorAll('[data-placeholder-fr]')
-        .forEach(node => {
-            node.placeholder = language === 'fr'
+        .forEach(node=>{
+            node.placeholder=language==='fr'
                 ? node.dataset.placeholderFr
                 : node.dataset.placeholderEn;
         });
 
-    $('frButton').classList.toggle('active',language==='fr');
-    $('enButton').classList.toggle('active',language==='en');
+    $('frButton').classList.toggle(
+        'active',language==='fr'
+    );
 
-    document.title = tr(
+    $('enButton').classList.toggle(
+        'active',language==='en'
+    );
+
+    document.title=tr(
         'Organisation du dimanche',
         'Sunday Schedule'
-    ) + ' | Worship Team of GCOG';
+    )+' | Worship Team of GCOG';
 }
 
 function setLanguage(value) {
+    if(saving) return;
 
-    language = value === 'en' ? 'en' : 'fr';
+    language=value==='en'?'en':'fr';
 
     try {
         localStorage.setItem('gcog_language',language);
@@ -1619,12 +1794,10 @@ function setLanguage(value) {
     renderTeamSelectors();
     renderScheduleLists();
 
-    if(activeTab === 'current') {
-        renderCurrent();
-    }
+    if(activeTab==='current') renderCurrent();
 
     if(!$('editorPanel').hidden) {
-        $('editorTitle').textContent = editingId
+        $('editorTitle').textContent=editingId
             ? tr('Modifier le programme','Edit schedule')
             : tr('Nouveau programme','New schedule');
     }
@@ -1632,16 +1805,19 @@ function setLanguage(value) {
     icons();
 }
 
-async function fetchAll(factory) {
+async function checked(query) {
+    const {data,error}=await query;
+    if(error) throw error;
+    return data;
+}
 
-    let rows = [];
+async function fetchAll(factory) {
+    const rows=[];
 
     for(let offset=0;;offset+=500) {
-
-        const {data,error} = await factory()
-            .range(offset,offset+499);
-
-        if(error) throw error;
+        const data=await checked(
+            factory().range(offset,offset+499)
+        );
 
         rows.push(...(data || []));
 
@@ -1652,55 +1828,50 @@ async function fetchAll(factory) {
 }
 
 async function loadData() {
-
-    colors = await fetchAll(() =>
+    colors=await fetchAll(()=>
         db.from('outfit_library')
             .select('*')
             .order('name_en')
             .order('id')
     );
 
-    schedules = await fetchAll(() =>
+    schedules=await fetchAll(()=>
         db.from('sunday_schedules')
             .select('*')
             .order('service_date')
     );
 
-    const outfits = await fetchAll(() =>
+    const outfits=await fetchAll(()=>
         db.from('sunday_outfits')
             .select('*')
             .order('position')
             .order('id')
     );
 
-    const colorMap = new Map(
+    const colorMap=new Map(
         colors.map(c=>[c.id,c])
     );
 
-    const outfitMap = new Map();
+    const outfitMap=new Map();
 
     outfits.forEach(row=>{
-
         if(!outfitMap.has(row.schedule_id)) {
             outfitMap.set(row.schedule_id,[]);
         }
 
-        const color = colorMap.get(row.outfit_id);
+        const color=colorMap.get(row.outfit_id);
 
         if(color) {
             outfitMap.get(row.schedule_id).push(color);
         }
-
     });
 
     schedules.forEach(schedule=>{
-        schedule.outfits =
-            outfitMap.get(schedule.id) || [];
+        schedule.outfits=outfitMap.get(schedule.id) || [];
     });
 
     if(isAdmin) {
-
-        members = await fetchAll(() =>
+        members=await fetchAll(()=>
             db.from('profiles')
                 .select(
                     'id,first_name,last_name,nickname,voice_type,profile_photo'
@@ -1709,192 +1880,333 @@ async function loadData() {
                 .order('first_name')
                 .order('id')
         );
-
     }
 }
 
 function validHex(value) {
-
     return /^#[0-9a-f]{6}$/i.test(value || '')
-        ? value
-        : '#d4b477';
+        ? value : '#d4b477';
 }
 
+/* INDIVIDUAL FABRIC PATTERNS */
+
 function patternSvg(name) {
+    const uid='fabric'+(++svgCounter);
 
-    const patterns = {
+    const rect=(fill,w=120,h=80)=>
+        `<rect width="${w}" height="${h}" fill="${fill}"/>`;
 
-        Cheetah:`
-            <rect width="120" height="80" fill="#c99b58"/>
-            <g fill="#38291f">
-                <ellipse cx="10" cy="12" rx="5" ry="4"/>
-                <ellipse cx="33" cy="25" rx="6" ry="4"/>
-                <ellipse cx="62" cy="9" rx="5" ry="6"/>
-                <ellipse cx="94" cy="23" rx="6" ry="5"/>
-                <ellipse cx="113" cy="5" rx="4" ry="5"/>
-                <ellipse cx="14" cy="48" rx="5" ry="6"/>
-                <ellipse cx="49" cy="57" rx="6" ry="4"/>
-                <ellipse cx="78" cy="43" rx="4" ry="6"/>
-                <ellipse cx="107" cy="65" rx="6" ry="4"/>
-                <ellipse cx="29" cy="76" rx="4" ry="5"/>
-                <ellipse cx="81" cy="77" rx="6" ry="4"/>
-            </g>`,
+    const repeat=(count,fn)=>
+        Array.from({length:count},(_,i)=>fn(i)).join('');
 
-        Leopard:`
-            <rect width="120" height="80" fill="#cda46b"/>
-            <g fill="#a66b38" stroke="#39291d"
-               stroke-width="4" stroke-dasharray="9 4">
-                <ellipse cx="15" cy="15" rx="9" ry="7"/>
-                <ellipse cx="53" cy="12" rx="8" ry="10"/>
-                <ellipse cx="92" cy="23" rx="11" ry="7"/>
-                <ellipse cx="26" cy="50" rx="9" ry="10"/>
-                <ellipse cx="66" cy="49" rx="10" ry="7"/>
-                <ellipse cx="106" cy="64" rx="8" ry="10"/>
-                <ellipse cx="47" cy="78" rx="9" ry="7"/>
-            </g>`,
+    const patterns={
 
-        Zebra:`
-            <rect width="120" height="80" fill="#f5f1e8"/>
-            <g fill="none" stroke="#202020" stroke-width="10">
-                <path d="M0 5 Q40 25 10 80"/>
-                <path d="M28 -10 Q75 30 38 80"/>
-                <path d="M60 -10 Q105 30 70 80"/>
-                <path d="M94 -10 Q140 30 100 80"/>
-            </g>`,
+        'Cheetah':
+            rect('#c99b58')+
+            repeat(32,i=>{
+                const x=(i*37+9)%120;
+                const y=(i*23+8)%80;
+                return `<ellipse cx="${x}" cy="${y}"
+                    rx="${3+i%3}" ry="${2+i%4}"
+                    transform="rotate(${i*29} ${x} ${y})"
+                    fill="#302219"/>`;
+            }),
 
-        Tiger:`
-            <rect width="120" height="80" fill="#d58a37"/>
-            <g fill="#32231b">
-                <path d="M0 0 L65 10 L0 20Z"/>
-                <path d="M120 15 L48 35 L120 30Z"/>
-                <path d="M0 38 L80 53 L0 55Z"/>
-                <path d="M120 58 L40 78 L120 80Z"/>
-            </g>`,
+        'Leopard':
+            rect('#d2aa70')+
+            repeat(20,i=>{
+                const x=(i*31+10)%120;
+                const y=(i*19+8)%80;
+                return `<ellipse cx="${x}" cy="${y}"
+                    rx="${6+i%4}" ry="${5+i%3}"
+                    fill="#a46c38" stroke="#35251d"
+                    stroke-width="3.5"
+                    stroke-dasharray="10 3 6 3"
+                    transform="rotate(${i*31} ${x} ${y})"/>`;
+            }),
 
-        'Polka Dots':`
-            <rect width="120" height="80" fill="#f4eee5"/>
-            <g fill="#242424">
-                <circle cx="15" cy="15" r="7"/>
-                <circle cx="55" cy="15" r="7"/>
-                <circle cx="95" cy="15" r="7"/>
-                <circle cx="35" cy="45" r="7"/>
-                <circle cx="75" cy="45" r="7"/>
-                <circle cx="115" cy="45" r="7"/>
-                <circle cx="15" cy="75" r="7"/>
-                <circle cx="55" cy="75" r="7"/>
-                <circle cx="95" cy="75" r="7"/>
-            </g>`,
+        'Zebra':
+            rect('#f4f0e7')+
+            repeat(7,i=>
+                `<path d="M${i*21-15} -10
+                    Q${i*21+30} 15 ${i*21+5} 42
+                    T${i*21+15} 90"
+                    fill="none" stroke="#202020"
+                    stroke-width="${7+i%3}"/>`
+            ),
 
-        Stripes:`
-            <rect width="120" height="80" fill="#f7f3e9"/>
-            <g fill="#233d52">
-                <rect width="12" height="80" x="10"/>
-                <rect width="12" height="80" x="40"/>
-                <rect width="12" height="80" x="70"/>
-                <rect width="12" height="80" x="100"/>
-            </g>`,
+        'Tiger':
+            rect('#d99442')+
+            repeat(8,i=>
+                `<path d="M${i%2?120:0} ${i*12-8}
+                    Q60 ${i*12+7} ${i%2?22:98} ${i*12+4}
+                    L${i%2?120:0} ${i*12+12}Z"
+                    fill="#342219"/>`
+            ),
 
-        Pinstripe:`
-            <rect width="120" height="80" fill="#243444"/>
-            <path d="M10 0V80 M25 0V80 M40 0V80
-                     M55 0V80 M70 0V80 M85 0V80
-                     M100 0V80 M115 0V80"
-                  stroke="#eee" stroke-width="1"/>`,
+        'Snakeskin':
+            rect('#b3a38a')+
+            repeat(90,i=>{
+                const x=(i%10)*13-6;
+                const y=Math.floor(i/10)*10-5;
+                return `<path d="M${x} ${y}
+                    l7 -5 7 5 -7 9Z"
+                    fill="${['#d3c4a8','#8d806c','#5f594c'][i%3]}"
+                    stroke="#514a40" stroke-width=".7"/>`;
+            }),
 
-        Floral:`
-            <rect width="120" height="80" fill="#e9ddcf"/>
-            <g fill="#a96380">
-                <circle cx="22" cy="20" r="13"/>
-                <circle cx="85" cy="48" r="16"/>
-                <circle cx="110" cy="8" r="11"/>
-                <circle cx="35" cy="72" r="12"/>
-            </g>
-            <g fill="#e9b36a">
-                <circle cx="22" cy="20" r="5"/>
-                <circle cx="85" cy="48" r="6"/>
-                <circle cx="110" cy="8" r="4"/>
-                <circle cx="35" cy="72" r="4"/>
-            </g>
-            <g fill="#668465">
-                <ellipse cx="43" cy="26" rx="10" ry="4"/>
-                <ellipse cx="65" cy="66" rx="10" ry="4"/>
-            </g>`,
-
-        Chevron:`
-            <rect width="120" height="80" fill="#e7e0d4"/>
-            <g stroke="#344c53" stroke-width="8" fill="none">
-                <path d="M-20 0L30 30L80 0L130 30"/>
-                <path d="M-20 25L30 55L80 25L130 55"/>
-                <path d="M-20 50L30 80L80 50L130 80"/>
-            </g>`,
-
-        Gingham:`
-            <rect width="120" height="80" fill="#fff"/>
-            <g fill="#597e9a" opacity=".5">
-                <path d="M0 0H20V80H0Z M40 0H60V80H40Z
-                         M80 0H100V80H80Z"/>
-                <path d="M0 0H120V20H0Z M0 40H120V60H0Z"/>
-            </g>`,
-
-        Tartan:`
-            <rect width="120" height="80" fill="#783b40"/>
-            <g stroke="#203b36" stroke-width="14">
-                <path d="M20 0V80 M80 0V80"/>
-                <path d="M0 20H120 M0 65H120"/>
-            </g>
-            <g stroke="#d5b36c" stroke-width="2">
-                <path d="M40 0V80 M100 0V80"/>
-                <path d="M0 40H120"/>
-            </g>`,
-
-        Plaid:`
-            <rect width="120" height="80" fill="#d8c8ae"/>
-            <g stroke="#655344" stroke-width="6" opacity=".8">
-                <path d="M20 0V80 M70 0V80 M110 0V80"/>
-                <path d="M0 20H120 M0 65H120"/>
-            </g>`,
-
-        Houndstooth:`
-            <rect width="120" height="80" fill="#eee"/>
-            <g fill="#222">
-                ${Array.from({length:24},(_,i)=>{
-                    const x=(i%6)*20;
-                    const y=Math.floor(i/6)*20;
-                    return `<path transform="translate(${x} ${y})"
-                        d="M0 0H10V5L20 15H10L5 20V10H0Z"/>`;
-                }).join('')}
-            </g>`,
-
-        Camouflage:`
-            <rect width="120" height="80" fill="#89936c"/>
-            <path d="M0 0Q50 20 20 40T0 80Z" fill="#48563c"/>
-            <path d="M60 0Q25 40 80 45T120 20V0Z" fill="#655844"/>
-            <path d="M30 80Q45 35 90 65L120 80Z" fill="#b6ab84"/>`,
-
-        Giraffe:`
-            <rect width="120" height="80" fill="#e8cc98"/>
-            <g fill="#9a6139">
-                <path d="M3 3L35 5L40 27L18 35L0 22Z"/>
+        'Giraffe':
+            rect('#e6c997')+
+            `<g fill="#9b6138">
+                <path d="M2 2L35 5L41 27L18 35L0 22Z"/>
                 <path d="M45 0L75 0L88 24L64 36L44 22Z"/>
-                <path d="M92 3L120 0V35L100 30Z"/>
+                <path d="M94 2L120 0V35L101 30Z"/>
                 <path d="M0 45L28 39L40 64L18 80H0Z"/>
                 <path d="M46 45L80 40L91 67L62 80L42 63Z"/>
                 <path d="M100 42L120 44V80H100L92 65Z"/>
-            </g>`
+            </g>`,
 
+        'Houndstooth':
+            rect('#f1eee8')+
+            repeat(48,i=>
+                `<path transform="translate(${i%8*16} ${Math.floor(i/8)*16})"
+                    d="M0 0H8V4L16 12H8L4 16V8H0Z"
+                    fill="#262626"/>`
+            ),
+
+        'Glen Plaid':
+            rect('#bdbbb6')+
+            repeat(16,i=>
+                `<path d="M${i*8} 0V80"
+                    stroke="#363636"
+                    stroke-width="${i%4===0?3:1}"/>`
+            )+
+            repeat(12,i=>
+                `<path d="M0 ${i*7}H120"
+                    stroke="#444"
+                    stroke-width="${i%4===0?3:1}"/>`
+            )+
+            `<path d="M30 0V80M90 0V80M0 25H120M0 65H120"
+                stroke="#95616a" stroke-width="1.5"/>`,
+
+        'Plaid':
+            rect('#d6c6a8')+
+            `<path d="M20 0V80M70 0V80M110 0V80
+                M0 20H120M0 65H120"
+                stroke="#655344" stroke-width="9" opacity=".65"/>
+             <path d="M34 0V80M84 0V80M0 34H120"
+                stroke="#9e8064" stroke-width="3"/>`,
+
+        'Tartan':
+            rect('#8a303d')+
+            `<path d="M20 0V80M80 0V80
+                M0 20H120M0 65H120"
+                stroke="#203b36" stroke-width="17"/>
+             <path d="M40 0V80M100 0V80M0 40H120"
+                stroke="#d5b36c" stroke-width="2"/>
+             <path d="M10 0V80M70 0V80M0 10H120"
+                stroke="#252a2b" stroke-width="4"/>`,
+
+        'Gingham':
+            rect('#ffffff')+
+            `<g fill="#597e9a" opacity=".55">
+                <path d="M0 0H15V80H0Z
+                    M30 0H45V80H30Z
+                    M60 0H75V80H60Z
+                    M90 0H105V80H90Z"/>
+                <path d="M0 0H120V15H0Z
+                    M0 30H120V45H0Z
+                    M0 60H120V75H0Z"/>
+            </g>`,
+
+        'Stripes':
+            rect('#f7f3e9')+
+            repeat(5,i=>
+                `<rect x="${i*28}" width="13"
+                    height="80" fill="#29495e"/>`
+            ),
+
+        'Pinstripe':
+            rect('#243444')+
+            repeat(12,i=>
+                `<path d="M${i*11} 0V80"
+                    stroke="#e4e3de" stroke-width=".8"/>`
+            ),
+
+        'Polka Dots':
+            rect('#f4eee5')+
+            repeat(20,i=>
+                `<circle cx="${i%5*26+(Math.floor(i/5)%2)*13}"
+                    cy="${Math.floor(i/5)*24}"
+                    r="5.5" fill="#242424"/>`
+            ),
+
+        'Chevron':
+            rect('#e7e0d4')+
+            repeat(5,i=>
+                `<path d="M-20 ${i*23-25}
+                    l35 23 35 -23 35 23 35 -23 35 23"
+                    stroke="#344c53" stroke-width="8"
+                    fill="none"/>`
+            ),
+
+        'Floral':
+            rect('#e9ddcf')+
+            repeat(8,i=>{
+                const x=(i*43+15)%120;
+                const y=(i*27+12)%80;
+                return `<g transform="translate(${x} ${y})">
+                    <ellipse cx="11" cy="8" rx="10" ry="4"
+                        fill="#638166" transform="rotate(30)"/>
+                    ${repeat(5,j=>
+                        `<ellipse cx="0" cy="-7" rx="5" ry="9"
+                            transform="rotate(${j*72})"
+                            fill="${i%2?'#b76d83':'#cf9d9b'}"/>`
+                    )}
+                    <circle r="4" fill="#d8b268"/>
+                </g>`;
+            }),
+
+        'Paisley':
+            rect('#3c5559')+
+            repeat(8,i=>
+                `<g transform="translate(${i%4*36-5} ${Math.floor(i/4)*44})
+                    rotate(${i%2?25:-20} 16 20)">
+                    <path d="M16 2C35 8 32 29 20 36
+                        C-5 49 -7 15 8 14Q24 13 16 2Z"
+                        fill="#c3a47a" stroke="#eee0c4"/>
+                    <path d="M16 13Q31 25 15 31Q2 34 5 23
+                        Q9 15 16 20" fill="none"
+                        stroke="#784d55" stroke-width="3"/>
+                    <circle cx="13" cy="24" r="3"
+                        fill="#3c5559"/>
+                </g>`
+            ),
+
+        'Geometric':
+            rect('#e0c9a6')+
+            repeat(24,i=>
+                `<g transform="translate(${i%6*22} ${Math.floor(i/6)*22})">
+                    <path d="M0 11L11 0L22 11L11 22Z"
+                        fill="${i%2?'#365d60':'#ad7754'}"/>
+                    <path d="M6 11L11 6L16 11L11 16Z"
+                        fill="#e8d7ba"/>
+                </g>`
+            ),
+
+        'Abstract':
+            rect('#e9c6ad')+
+            `<path d="M0 0Q90 15 30 80H0Z" fill="#355a63"/>
+             <path d="M30 0Q120 10 75 55T120 80V0Z"
+                fill="#b36c5d"/>
+             <path d="M0 50Q65 0 120 60"
+                stroke="#e2b960" stroke-width="13" fill="none"/>
+             <circle cx="78" cy="24" r="17" fill="#e7e0ce"/>
+             <path d="M20 0Q90 50 10 80"
+                stroke="#423a46" stroke-width="3" fill="none"/>`,
+
+        'Marble':
+            rect('#eeeae3')+
+            `<g fill="none">
+                <path d="M-10 0C50 0 20 25 70 35
+                    S80 60 130 70"
+                    stroke="#8f9295" stroke-width="5" opacity=".3"/>
+                <path d="M-10 0C50 0 20 25 70 35
+                    S80 60 130 70"
+                    stroke="#676e75" stroke-width="1.2"/>
+                <path d="M15 -5Q80 20 50 45T110 90"
+                    stroke="#b6a99d" stroke-width="2"/>
+                <path d="M0 50Q30 15 65 70T130 20"
+                    stroke="#a5a7a5" stroke-width=".8"/>
+                <path d="M40 30Q70 0 90 12"
+                    stroke="#969b9c" stroke-width=".6"/>
+            </g>`,
+
+        'Ombre':
+            `<defs>
+                <linearGradient id="${uid}ombre" x1="0" y1="0"
+                                x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f4e5e7"/>
+                    <stop offset="35%" stop-color="#cf9abb"/>
+                    <stop offset="70%" stop-color="#865a99"/>
+                    <stop offset="100%" stop-color="#372b65"/>
+                </linearGradient>
+             </defs>
+             <rect width="120" height="80"
+                   fill="url(#${uid}ombre)"/>`,
+
+        'Camouflage':
+            rect('#89936c')+
+            `<path d="M0 0Q50 20 20 40T0 80Z"
+                fill="#48563c"/>
+             <path d="M60 0Q25 40 80 45T120 20V0Z"
+                fill="#655844"/>
+             <path d="M30 80Q45 35 90 65L120 80Z"
+                fill="#b6ab84"/>
+             <path d="M100 0Q65 25 110 45L120 30Z"
+                fill="#333d30"/>`,
+
+        'African Print':
+            rect('#d8a137')+
+            repeat(15,i=>
+                `<g transform="translate(${i%5*27} ${Math.floor(i/5)*30})">
+                    <circle cx="12" cy="12" r="12"
+                        fill="#263c56" stroke="#9e4238"/>
+                    <circle cx="12" cy="12" r="8"
+                        fill="none" stroke="#e9c56c" stroke-width="2"/>
+                    <path d="M12 2L15 9L22 12L15 15
+                        L12 22L9 15L2 12L9 9Z"
+                        fill="#b54b38"/>
+                </g>`
+            ),
+
+        'Ankara':
+            rect('#294b58')+
+            repeat(12,i=>
+                `<g transform="translate(${i%4*33} ${Math.floor(i/4)*30})">
+                    <path d="M15 0Q40 15 15 30Q-10 15 15 0Z"
+                        fill="#dc813d" stroke="#e9c66e"/>
+                    <path d="M15 4V26M15 10L5 15M15 18L25 15"
+                        stroke="#293c4a" stroke-width="2" fill="none"/>
+                </g>`
+            ),
+
+        'Kente':
+            rect('#d8a42e')+
+            repeat(24,i=>{
+                const x=i%6*20;
+                const y=Math.floor(i/6)*20;
+                return `<g transform="translate(${x} ${y})">
+                    <rect width="20" height="20"
+                        fill="${['#dca62b','#b83c32','#36704c','#26382e'][i%4]}"/>
+                    <path d="M0 4H20M0 10H20M0 16H20"
+                        stroke="#e7c77c" stroke-width="2"/>
+                    <path d="M5 0V20M15 0V20"
+                        stroke="#262c28" stroke-width="2"/>
+                </g>`;
+            }),
+
+        'Madras':
+            rect('#e6d7a7')+
+            `<g opacity=".65">
+                <path d="M10 0V80M75 0V80"
+                    stroke="#d87e5a" stroke-width="24"/>
+                <path d="M35 0V80M100 0V80"
+                    stroke="#477f82" stroke-width="14"/>
+                <path d="M0 12H120M0 58H120"
+                    stroke="#b74855" stroke-width="18"/>
+                <path d="M0 32H120M0 78H120"
+                    stroke="#e3af46" stroke-width="12"/>
+                <path d="M22 0V80M90 0V80M0 45H120"
+                    stroke="#f8eee1" stroke-width="3"/>
+            </g>`
     };
 
-    const pattern = patterns[name] || `
-        <rect width="120" height="80" fill="#cbb68f"/>
-        <g fill="#536b65" opacity=".75">
-            <path d="M0 0L40 40L0 80Z"/>
-            <path d="M40 0L80 40L40 80Z"/>
-            <path d="M80 0L120 40L80 80Z"/>
-        </g>
-        <g fill="#885d60" opacity=".7">
-            <circle cx="40" cy="40" r="12"/>
-            <circle cx="80" cy="40" r="12"/>
-        </g>`;
+    const pattern=Object.prototype.hasOwnProperty.call(
+        patterns,name
+    ) ? patterns[name] : rect('#bcb4a5')+
+        `<path d="M0 80L120 0M0 0L120 80"
+            stroke="#847b6c" stroke-width="1"/>`;
 
     return `<svg xmlns="http://www.w3.org/2000/svg"
                  viewBox="0 0 120 80"
@@ -1904,73 +2216,53 @@ function patternSvg(name) {
 }
 
 function makeSwatch(color,mini=false) {
-
-    const node = element(
-        'div',
-        mini ? 'mini-color' : 'swatch'
+    const node=element(
+        'div',mini?'mini-color':'swatch'
     );
 
-    node.title = color.name_fr+' / '+color.name_en;
+    node.title=color.name_fr+' / '+color.name_en;
 
-    if(color.item_type === 'pattern') {
-
-        const url = safeUrl(color.image_url);
+    if(color.item_type==='pattern') {
+        const url=safeUrl(color.image_url);
 
         if(url) {
+            const image=document.createElement('img');
+            image.loading='lazy';
+            image.src=url;
+            image.alt=colorName(color);
+            image.referrerPolicy='no-referrer';
 
-            const image = document.createElement('img');
-
-            image.src = url;
-            image.alt = colorName(color);
-            image.style.width = '100%';
-            image.style.height = '100%';
-            image.style.objectFit = 'cover';
-
-            image.onerror = ()=>{
-                node.innerHTML = patternSvg(color.name_en);
+            image.onerror=()=>{
+                node.innerHTML=patternSvg(color.name_en);
             };
 
             node.append(image);
-
         } else {
-
-            node.innerHTML = patternSvg(color.name_en);
-
+            node.innerHTML=patternSvg(color.name_en);
         }
-
     } else {
-
-        node.style.backgroundColor =
-            validHex(color.hex_code);
-
+        node.style.backgroundColor=validHex(color.hex_code);
     }
 
     return node;
 }
 
 function outfitCard(color) {
-
-    const card = element('div','outfit-card');
-    const info = element('div','outfit-name');
+    const card=element('div','outfit-card');
+    const info=element('div','outfit-name');
 
     info.append(
         element('strong','',colorName(color)),
-        element('small','',
-            language==='fr'
-                ? color.name_en
-                : color.name_fr
-        )
+        element('small','',tr(color.name_en,color.name_fr))
     );
 
     card.append(makeSwatch(color),info);
-
     return card;
 }
 
 function populateFamilies() {
-
-    const filterValue = $('familyFilter').value;
-    const newValue = $('newColorFamily').value;
+    const filter=$('familyFilter').value;
+    const previous=$('newColorFamily').value;
 
     $('familyFilter').replaceChildren(
         new Option(tr('Toutes les familles','All families'),'')
@@ -1979,24 +2271,20 @@ function populateFamilies() {
     $('newColorFamily').replaceChildren();
 
     Object.entries(families).forEach(([key,labels])=>{
-
-        const label = labels[language==='fr'?0:1];
-
+        const label=tr(labels[0],labels[1]);
         $('familyFilter').append(new Option(label,key));
         $('newColorFamily').append(new Option(label,key));
-
     });
 
-    $('familyFilter').value = filterValue;
-    $('newColorFamily').value = newValue || 'Purple';
+    $('familyFilter').value=filter;
+    $('newColorFamily').value=previous || 'Purple';
 }
 
 function renderLibrary() {
+    const search=normalize($('librarySearch').value);
+    const family=$('familyFilter').value;
 
-    const search = normalize($('librarySearch').value);
-    const family = $('familyFilter').value;
-
-    const filtered = colors.filter(color=>
+    const filtered=colors.filter(color=>
         (!family || color.family===family) &&
         normalize(
             color.name_fr+' '+color.name_en+' '+
@@ -2004,7 +2292,7 @@ function renderLibrary() {
         ).includes(search)
     );
 
-    $('libraryCount').textContent =
+    $('libraryCount').textContent=
         filtered.length+' / '+colors.length+' '+
         tr('couleurs et motifs','colors and patterns');
 
@@ -2013,139 +2301,358 @@ function renderLibrary() {
     );
 
     if(!filtered.length) {
-
         $('libraryGrid').append(
-            element('p','empty',
-                tr('Aucun résultat','No results')
-            )
+            element('p','empty',tr('Aucun résultat','No results'))
         );
-
     }
 }
 
-function fashionSvg(gender,primary,secondary) {
+function toggleColorForm() {
+    if(!isAdmin || saving) return;
+    $('colorForm').hidden=!$('colorForm').hidden;
+}
 
-    const skin = gender==='men'
-        ? '#70472f'
-        : '#895b40';
+function updateColorForm() {
+    const pattern=$('newColorType').value==='pattern';
+    $('hexField').hidden=pattern;
+    $('newColorFamily').value=pattern?'Classic':'Purple';
+}
 
-    const main = validHex(primary);
-    const accent = validHex(secondary);
+$('colorForm').addEventListener('submit',async event=>{
+    event.preventDefault();
 
-    const man = `
-        <ellipse cx="150" cy="57" rx="27" ry="34" fill="${skin}"/>
-        <path d="M123 48Q121 14 151 17Q182 17 177 49
-                 Q155 30 123 48Z" fill="#211b19"/>
-        <rect x="139" y="82" width="22" height="24" rx="6" fill="${skin}"/>
-        <path d="M108 209L150 205L146 326L110 326Z" fill="${main}"/>
-        <path d="M150 205L192 209L190 326L154 326Z" fill="${main}"/>
-        <path d="M105 321H146V338H94Q88 329 105 321Z" fill="#24211e"/>
-        <path d="M154 321H193Q212 330 205 338H154Z" fill="#24211e"/>
-        <path d="M111 105L76 122L59 215L83 223L109 158Z" fill="${main}"/>
-        <path d="M189 105L224 122L241 215L217 223L191 158Z" fill="${main}"/>
-        <rect x="61" y="215" width="20" height="23" rx="8" fill="${skin}"/>
-        <rect x="219" y="215" width="20" height="23" rx="8" fill="${skin}"/>
-        <path d="M110 101L190 101L199 223L101 223Z" fill="${main}"/>
-        <path d="M132 101L168 101L150 194Z" fill="${accent}"/>
-        <path d="M131 101L115 131L137 144L150 194Z"
-              fill="#000" opacity=".16"/>
-        <path d="M169 101L185 131L163 144L150 194Z"
-              fill="#000" opacity=".16"/>
-        <path d="M146 111L154 111L157 153L150 166L143 153Z" fill="${main}"/>
-        <circle cx="150" cy="196" r="3" fill="#c5ad7d"/>
-        <circle cx="150" cy="211" r="3" fill="#c5ad7d"/>
-        <path d="M164 145H181V150H164Z" fill="${accent}"/>
+    if(!isAdmin || saving) return;
+
+    const image=$('newColorImage').value.trim();
+
+    if(image && !safeUrl(image)) {
+        showToast(tr(
+            'Utilisez une URL HTTPS.',
+            'Use an HTTPS URL.'
+        ));
+        return;
+    }
+
+    const type=$('newColorType').value;
+
+    const payload={
+        name_fr:$('newColorFr').value.trim(),
+        name_en:$('newColorEn').value.trim(),
+        item_type:type,
+        hex_code:type==='color'
+            ? $('newColorHex').value : null,
+        family:$('newColorFamily').value,
+        image_url:safeUrl(image),
+        styling_fr:$('newColorStyleFr').value.trim() || null,
+        styling_en:$('newColorStyleEn').value.trim() || null
+    };
+
+    if(!payload.name_fr || !payload.name_en) return;
+
+    saving=true;
+    const submit=event.currentTarget.querySelector(
+        'button[type="submit"]'
+    );
+    submit.disabled=true;
+
+    try {
+        await checked(
+            db.from('outfit_library').insert(payload)
+        );
+
+        $('colorForm').reset();
+        $('colorForm').hidden=true;
+        updateColorForm();
+
+        await refresh();
+
+        showToast(tr('Élément ajouté.','Item added.'));
+    } catch(error) {
+        showError(error);
+    } finally {
+        saving=false;
+        submit.disabled=false;
+    }
+});
+
+/* AUTOMATIC FASHION MOODBOARDS */
+
+function moodboardSvg(gender,primary,secondary,accent,pattern) {
+    const id='look'+(++svgCounter);
+
+    const a=validHex(primary);
+    const b=validHex(secondary);
+    const c=validHex(accent);
+
+    let fabricDefinition='';
+    let fabric=a;
+
+    if(pattern) {
+        const patternMarkup=patternSvg(pattern.name_en);
+
+        const dataUrl=
+            'data:image/svg+xml;charset=utf-8,'+
+            encodeURIComponent(patternMarkup);
+
+        fabricDefinition=`
+            <pattern id="${id}fabric"
+                     width="42" height="28"
+                     patternUnits="userSpaceOnUse">
+                <image href="${dataUrl}"
+                       width="42" height="28"/>
+            </pattern>`;
+
+        fabric=`url(#${id}fabric)`;
+    }
+
+    const mens=`
+        <!-- Tailored jacket -->
+        <g filter="url(#${id}shadow)">
+            <path d="M35 30L75 15L105 15L145 30
+                L165 145L137 151L125 85L125 176
+                L55 176L55 85L43 151L15 145Z"
+                fill="${a}" stroke="#000" stroke-opacity=".18"/>
+            <path d="M75 15L90 85L105 15Z" fill="${b}"/>
+            <path d="M75 15L58 45L76 62L67 76L90 108
+                L90 85Z" fill="#000" opacity=".17"/>
+            <path d="M105 15L122 45L104 62L113 76
+                L90 108L90 85Z" fill="#000" opacity=".17"/>
+            <path d="M90 108V176" stroke="#000" opacity=".25"/>
+            <path d="M99 85H118V91H99Z" fill="${c}"/>
+            <path d="M60 136H80M101 136H121"
+                stroke="#000" opacity=".3" stroke-width="2"/>
+            <circle cx="94" cy="124" r="2.8" fill="#b6a17d"/>
+            <circle cx="94" cy="146" r="2.8" fill="#b6a17d"/>
+        </g>
+
+        <!-- Trousers -->
+        <g filter="url(#${id}shadow)">
+            <path d="M202 20H283L290 205H252
+                L243 75L232 205H194Z"
+                fill="${a}" stroke="#000" stroke-opacity=".2"/>
+            <path d="M201 35H284M218 38L212 198
+                M267 38L272 198"
+                stroke="#000" opacity=".18" fill="none"/>
+            <rect x="201" y="20" width="82" height="9"
+                fill="#000" opacity=".15"/>
+        </g>
+
+        <!-- Shirt -->
+        <g transform="translate(20 205)"
+           filter="url(#${id}shadow)">
+            <path d="M30 8L54 0H80L104 8L120 65
+                L100 70L90 35V108H44V35L34 70L14 65Z"
+                fill="${b}" stroke="#000" stroke-opacity=".16"/>
+            <path d="M54 0L67 20L80 0L83 15L67 30L51 15Z"
+                fill="#fff" opacity=".35"/>
+            <path d="M67 28V108" stroke="#000" opacity=".18"/>
+            <circle cx="70" cy="45" r="1.8" fill="#8f887b"/>
+            <circle cx="70" cy="65" r="1.8" fill="#8f887b"/>
+            <circle cx="70" cy="85" r="1.8" fill="#8f887b"/>
+        </g>
+
+        <!-- Tie -->
+        <g transform="translate(161 215)"
+           filter="url(#${id}shadow)">
+            <path d="M0 0H19L23 12L13 23H6L-4 12Z"
+                fill="${pattern?fabric:c}"/>
+            <path d="M6 22H13L23 92L10 108L-3 92Z"
+                fill="${pattern?fabric:c}"
+                stroke="#000" stroke-opacity=".15"/>
+        </g>
+
+        <!-- Dress shoes -->
+        <g fill="#342b27" filter="url(#${id}shadow)">
+            <path d="M218 250Q232 235 242 252
+                L252 285Q264 307 241 310
+                L210 310Q195 301 208 288Z"/>
+            <path d="M270 250Q284 235 294 252
+                L304 285Q316 307 293 310
+                L262 310Q247 301 260 288Z"/>
+        </g>
+
+        <path d="M218 265H241M216 272H244
+            M270 265H293M268 272H296"
+            stroke="#c4b5a3" stroke-width="1.5"/>
     `;
 
-    const woman = `
-        <path d="M119 70Q101 18 149 12Q198 14 182 82
-                 L174 111H119Z" fill="#241d1a"/>
-        <ellipse cx="150" cy="57" rx="25" ry="32" fill="${skin}"/>
-        <path d="M125 48Q123 19 150 20Q175 19 177 49
-                 Q151 36 125 48Z" fill="#241d1a"/>
-        <rect x="139" y="81" width="22" height="23" rx="6" fill="${skin}"/>
-        <path d="M125 285L146 285L141 326L120 326Z" fill="${skin}"/>
-        <path d="M154 285L175 285L180 326L159 326Z" fill="${skin}"/>
-        <path d="M119 322L141 322L141 338H107Z" fill="#29221e"/>
-        <path d="M159 322L181 322L193 338H159Z" fill="#29221e"/>
-        <path d="M116 173L184 173L217 300L83 300Z" fill="${main}"/>
-        <path d="M118 103L91 117L72 207L93 212L115 150Z" fill="${accent}"/>
-        <path d="M182 103L209 117L228 207L207 212L185 150Z" fill="${accent}"/>
-        <rect x="73" y="205" width="18" height="24" rx="7" fill="${skin}"/>
-        <rect x="209" y="205" width="18" height="24" rx="7" fill="${skin}"/>
-        <path d="M116 101L184 101L193 179L107 179Z" fill="${accent}"/>
-        <path d="M137 101L150 126L163 101" fill="none"
-              stroke="${main}" stroke-width="4"/>
-        <rect x="111" y="174" width="78" height="8" fill="${main}"/>
-        <rect x="144" y="174" width="12" height="8" fill="#c5ad7d"/>
-        <circle cx="124" cy="72" r="3" fill="#d4b477"/>
-        <circle cx="176" cy="72" r="3" fill="#d4b477"/>
+    const womens=`
+        <!-- Blouse -->
+        <g filter="url(#${id}shadow)">
+            <path d="M45 24L72 10H103L130 24
+                L157 100L133 112L119 65
+                L119 143H56V65L42 112L18 100Z"
+                fill="${b}" stroke="#000" stroke-opacity=".15"/>
+            <path d="M72 10Q87 43 103 10"
+                fill="none" stroke="${c}" stroke-width="4"/>
+            <path d="M87 39V140" stroke="#000" opacity=".12"/>
+            <path d="M56 135H119" stroke="#000" opacity=".15"/>
+            <circle cx="90" cy="60" r="2" fill="#b6a17d"/>
+            <circle cx="90" cy="85" r="2" fill="#b6a17d"/>
+            <circle cx="90" cy="110" r="2" fill="#b6a17d"/>
+        </g>
+
+        <!-- Midi skirt -->
+        <g filter="url(#${id}shadow)">
+            <path d="M207 20H272L308 185
+                Q239 199 171 185Z"
+                fill="${pattern?fabric:a}"
+                stroke="#000" stroke-opacity=".2"/>
+            <path d="M207 20H272V33H207Z" fill="${a}"/>
+            <path d="M219 35L202 185
+                M239 35V190M259 35L278 185"
+                stroke="#000" stroke-opacity=".14"
+                fill="none" stroke-width="2"/>
+        </g>
+
+        <!-- Handbag -->
+        <g transform="translate(20 205)"
+           filter="url(#${id}shadow)">
+            <path d="M32 28V16Q65 -10 98 16V28"
+                fill="none" stroke="${a}" stroke-width="7"/>
+            <rect x="10" y="25" width="110" height="82"
+                rx="10" fill="${a}" stroke="#000" stroke-opacity=".2"/>
+            <path d="M10 36L65 65L120 36"
+                fill="none" stroke="#000" opacity=".15"/>
+            <rect x="58" y="58" width="15" height="11"
+                rx="2" fill="#c6a36b"/>
+        </g>
+
+        <!-- Heels -->
+        <g transform="translate(174 230)"
+           filter="url(#${id}shadow)">
+            <path d="M0 0Q18 22 45 42L74 51
+                Q85 62 68 65H25L10 30L9 65H3Z"
+                fill="${c}" stroke="#000" stroke-opacity=".2"/>
+            <path d="M52 -10Q70 12 97 32L126 41
+                Q137 52 120 55H77L62 20L61 55H55Z"
+                fill="${c}" stroke="#000" stroke-opacity=".2"/>
+        </g>
+
+        <!-- Jewelry -->
+        <g stroke="#b79550" fill="none" stroke-width="3">
+            <circle cx="165" cy="175" r="12"/>
+            <circle cx="165" cy="205" r="9"/>
+            <path d="M20 170Q65 215 110 170"/>
+        </g>
+        <circle cx="65" cy="194" r="5" fill="#b79550"/>
     `;
 
     return `
         <svg xmlns="http://www.w3.org/2000/svg"
-             viewBox="0 0 300 360">
-            <rect width="300" height="360" fill="#eae4d8"/>
-            <ellipse cx="150" cy="342" rx="85" ry="8"
-                     fill="#bdb4a4" opacity=".4"/>
-            ${gender==='men'?man:woman}
-        </svg>
-    `;
+             viewBox="0 0 330 340"
+             role="img">
+            <defs>
+                <filter id="${id}shadow"
+                        x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="2" dy="5"
+                        stdDeviation="4" flood-opacity=".2"/>
+                </filter>
+                ${fabricDefinition}
+            </defs>
+            ${gender==='men'?mens:womens}
+        </svg>`;
 }
 
 function inspirationCard(schedule,gender) {
+    const card=element('div','inspiration');
 
-    const card = element('div','inspiration');
-    const palette = schedule.outfits.filter(
+    const palette=schedule.outfits.filter(
         c=>c.item_type==='color'
     );
 
-    const primary = palette[0]?.hex_code || '#302c29';
+    const patterns=schedule.outfits.filter(
+        c=>c.item_type==='pattern'
+    );
 
-    const secondary = palette[1]?.hex_code ||
+    const primary=palette[0]?.hex_code || '#343d40';
+
+    const secondary=palette[1]?.hex_code ||
         (primary.toLowerCase()==='#ffffff'
-            ? '#263b40'
-            : '#f7f3e9');
+            ? '#263b40' : '#f7f3e9');
 
-    const url = safeUrl(
+    const accent=palette[2]?.hex_code || primary;
+
+    const url=safeUrl(
         gender==='men'
             ? schedule.inspiration_men_url
             : schedule.inspiration_women_url
     );
 
-    function illustration() {
-
-        const node = element('div','fashion-illustration');
-
-        node.innerHTML = fashionSvg(
-            gender,primary,secondary
+    function placeholder(message) {
+        const node=element('div','photo-placeholder');
+        node.append(
+            icon('image'),
+            element('div','',message)
         );
-
         return node;
     }
 
     if(url) {
+        const photo=element('div','inspiration-photo');
+        const image=document.createElement('img');
 
-        const image = document.createElement('img');
+        image.src=url;
+        image.loading='lazy';
+        image.referrerPolicy='no-referrer';
+        image.alt=gender==='men'
+            ? tr('Tenue homme','Men’s outfit')
+            : tr('Tenue femme','Women’s outfit');
 
-        image.src = url;
-        image.alt = gender==='men'
-            ? tr('Inspiration homme','Men’s inspiration')
-            : tr('Inspiration femme','Women’s inspiration');
-
-        image.onerror = ()=>{
-            image.replaceWith(illustration());
+        image.onerror=()=>{
+            photo.replaceWith(
+                placeholder(tr(
+                    'Photo indisponible. La planche de style reste disponible.',
+                    'Photo unavailable. The style board is still available.'
+                ))
+            );
+            icons();
         };
 
-        card.append(image);
+        photo.append(
+            image,
+            element('span','photo-label','LOOKBOOK')
+        );
 
+        card.append(photo);
     } else {
-
-        card.append(illustration());
-
+        card.append(placeholder(tr(
+            'Lookbook — photo de référence à ajouter',
+            'Lookbook — reference photo to be added'
+        )));
     }
 
-    const info = element('div','inspiration-info');
+    const board=element('div','moodboard');
+
+    board.append(
+        element('div','moodboard-heading',
+            gender==='men'
+                ? tr('Élégance Homme','Gentleman Style')
+                : tr('Élégance Femme','Ladies Style')
+        ),
+        element('div','moodboard-subtitle',
+            tr('Planche de style illustrative','Illustrative style board')
+        )
+    );
+
+    const drawing=element('div');
+
+    drawing.innerHTML=moodboardSvg(
+        gender,primary,secondary,accent,patterns[0]
+    );
+
+    board.append(drawing);
+
+    const swatches=element('div','moodboard-palette');
+
+    schedule.outfits.forEach(color=>{
+        swatches.append(makeSwatch(color,true));
+    });
+
+    board.append(swatches);
+    card.append(board);
+
+    const info=element('div','inspiration-info');
 
     info.append(
         element('h3','',
@@ -2155,75 +2662,116 @@ function inspirationCard(schedule,gender) {
         )
     );
 
-    const names = palette.map(colorName);
+    const first=palette[0]
+        ? colorName(palette[0])
+        : tr('un ton neutre','a neutral shade');
 
-    let suggestion;
+    const second=palette[1]
+        ? colorName(palette[1])
+        : tr('un ton neutre assorti','a matching neutral');
 
-    if(names.length) {
-
-        const first = names[0];
-        const second = names[1] ||
-            tr('un ton neutre assorti','a matching neutral');
-
-        suggestion = gender==='men'
-            ? tr(
-                `Costume ou pantalon ${first}, avec une chemise ${second}.`,
-                `A ${first} suit or trousers with a ${second} shirt.`
-            )
-            : tr(
-                `Jupe ou robe ${first}, associée à un haut ou des accessoires ${second}.`,
-                `A ${first} skirt or dress paired with a ${second} top or accessories.`
-            );
-
-    } else {
-
-        suggestion = tr(
-            'Une tenue élégante avec le motif sélectionné.',
-            'An elegant outfit featuring the selected pattern.'
-        );
-
-    }
-
-    const patternAdvice = schedule.outfits
-        .filter(c=>c.item_type==='pattern')
-        .map(c=>
-            language==='fr'
-                ? c.styling_fr
-                : c.styling_en
-        )
-        .filter(Boolean);
-
-    if(patternAdvice.length) {
-        suggestion += ' '+patternAdvice.join(' ');
-    }
-
-    info.append(element('p','',suggestion));
-
-    if(!url) {
-
-        const note = element(
-            'p','',
+    const suggestions=gender==='men'
+        ? [
             tr(
-                'Illustration indicative',
-                'Illustrative outfit'
+                `Costume ${first}, chemise ${second} et chaussures habillées.`,
+                `${first} suit, ${second} shirt and dress shoes.`
+            ),
+            tr(
+                `Pantalon ${first}, blazer coordonné et cravate assortie.`,
+                `${first} trousers, coordinated blazer and matching tie.`
             )
+        ]
+        : [
+            tr(
+                `Jupe midi ${first}, blouse ${second} et accessoires élégants.`,
+                `${first} midi skirt, ${second} blouse and elegant accessories.`
+            ),
+            tr(
+                `Robe ${first} avec veste ou accessoires coordonnés.`,
+                `${first} dress with a coordinated jacket or accessories.`
+            )
+        ];
+
+    suggestions.forEach((text,i)=>{
+        const option=element('div','style-option');
+
+        option.append(
+            element('strong','',
+                i===0
+                    ? tr('LOOK 01 — CLASSIQUE','LOOK 01 — CLASSIC')
+                    : tr('LOOK 02 — MODERNE','LOOK 02 — MODERN')
+            ),
+            element('p','',text)
         );
 
-        note.style.marginTop='10px';
-        note.style.fontSize='10px';
+        info.append(option);
+    });
 
-        info.append(note);
+    if(patterns.length) {
+        const names=patterns.map(colorName).join(', ');
 
+        info.append(element('p','',tr(
+            'Motifs sélectionnés : '+names+
+            '. Utilisez-les sur une pièce principale ou un accessoire.',
+            'Selected patterns: '+names+
+            '. Feature them on one main garment or accessory.'
+        )));
     }
+
+    const advice=patterns.map(c=>
+        tr(c.styling_fr,c.styling_en)
+    ).filter(Boolean);
+
+    advice.forEach(text=>{
+        info.append(element('p','',text));
+    });
 
     card.append(info);
-
     return card;
 }
 
-function emptyState(message) {
+function renderInspirations(schedule) {
+    const grid=element('div','inspiration-grid');
 
-    const node = element('div','glass empty');
+    grid.append(
+        inspirationCard(schedule,'men'),
+        inspirationCard(schedule,'women')
+    );
+
+    return grid;
+}
+
+function renderLivePreview() {
+    const view=$('livePreview');
+    if(!view) return;
+
+    const selected=selectedColorIds
+        .map(id=>colors.find(c=>c.id===id))
+        .filter(Boolean);
+
+    view.replaceChildren();
+
+    if(!selected.length) {
+        view.append(element('p','notice',tr(
+            'Sélectionnez une couleur ou un motif pour voir les inspirations.',
+            'Select a color or pattern to see outfit inspirations.'
+        )));
+        return;
+    }
+
+    view.append(renderInspirations({
+        outfits:selected,
+        inspiration_men_url:$('menImage').value,
+        inspiration_women_url:$('womenImage').value
+    }));
+
+    icons();
+}
+
+/* SUNDAY SERVICE */
+
+function emptyState(message) {
+    const node=element('div','glass empty');
 
     node.append(
         icon('calendar-days'),
@@ -2234,10 +2782,9 @@ function emptyState(message) {
 }
 
 function memberRow(person) {
+    const row=element('div','member-row');
 
-    const row = element('div','member-row');
-
-    const avatar = element('div','avatar',
+    const avatar=element('div','avatar',
         (
             (person.first_name || '').charAt(0)+
             (person.last_name || '').charAt(0)
@@ -2245,28 +2792,23 @@ function memberRow(person) {
     );
 
     if(person.profile_photo) {
-
         db.storage.from('profile-photos')
             .createSignedUrl(person.profile_photo,300)
             .then(({data,error})=>{
-
                 if(error || !data?.signedUrl) return;
 
-                const img = document.createElement('img');
+                const img=document.createElement('img');
+                img.src=data.signedUrl;
+                img.alt=nameOf(person);
 
-                img.src = data.signedUrl;
-                img.alt = nameOf(person);
-
-                img.onload = ()=>{
+                img.onload=()=>{
                     avatar.replaceChildren(img);
                 };
-
             })
             .catch(()=>{});
-
     }
 
-    const details = element('div','member-details');
+    const details=element('div','member-details');
 
     details.append(
         element('strong','',nameOf(person)),
@@ -2280,34 +2822,54 @@ function memberRow(person) {
     row.append(avatar,details);
 
     if(person.response) {
-
-        row.append(
-            element(
-                'span',
-                'badge '+person.response,
-                statusName(person.response)
-            )
-        );
-
-    } else if(person.assignment==='reserve') {
-
-        row.append(
-            element('span','badge',
-                tr('Réserve','Reserve')
-            )
-        );
-
+        row.append(element(
+            'span',
+            'badge '+person.response,
+            statusName(person.response)
+        ));
     }
 
     return row;
 }
 
+async function respondToAssignment(id,response) {
+    if(responding) return;
+
+    if(response==='declined' &&
+        !window.confirm(tr(
+            'Confirmer votre indisponibilité ?',
+            'Confirm that you are unavailable?'
+        ))
+    ) return;
+
+    responding=true;
+
+    try {
+        await checked(
+            db.rpc('respond_to_sunday',{
+                p_assignment_id:id,
+                p_response:response
+            })
+        );
+
+        showToast(tr(
+            'Votre réponse a été enregistrée.',
+            'Your response has been saved.'
+        ));
+
+        await renderCurrent();
+    } catch(error) {
+        showError(error);
+    } finally {
+        responding=false;
+    }
+}
+
 async function renderCurrent() {
+    const version=++renderingVersion;
+    const view=$('currentView');
 
-    const version = ++renderingVersion;
-    const view = $('currentView');
-
-    const schedule = schedules.find(s=>
+    const schedule=schedules.find(s=>
         s.id===selectedScheduleId && s.published
     ) || schedules.find(s=>
         s.published && s.service_date>=today()
@@ -2316,280 +2878,254 @@ async function renderCurrent() {
     view.replaceChildren();
 
     if(!schedule) {
-
-        view.append(emptyState(
-            tr(
-                'Aucun prochain culte publié pour le moment.',
-                'No upcoming service has been published yet.'
-            )
-        ));
+        view.append(emptyState(tr(
+            'Aucun prochain culte publié pour le moment.',
+            'No upcoming service has been published yet.'
+        )));
 
         icons();
         return;
-
     }
 
-    const panel = element('div','glass panel');
+    const panel=element('div','glass panel');
 
-    const heading = element('div','service-heading');
+    const heading=element('div','service-heading');
 
     heading.append(
         element('div','section-label',
             schedule.event_type==='special'
                 ? tr('Événement spécial','Special event')
-                : tr('Programme du dimanche','Sunday schedule')
+                : tr('Culte du dimanche','Sunday service')
         ),
-        element('h2','',formatDate(schedule.service_date)),
-        element('p','',scheduleTitle(schedule))
+        element('h2','',scheduleTitle(schedule)),
+        element('p','',formatDate(schedule.service_date))
     );
 
     panel.append(heading);
 
-    const arrival = element('div','arrival');
-    const arrivalText = element('div');
+    const arrival=element('div','arrival');
+    const time=element('div');
 
-    arrivalText.append(
-        element('strong','',formatTime(schedule.arrival_time)),
-        element('small','',
-            tr(
-                'Heure d’arrivée obligatoire',
-                'Mandatory arrival time'
-            )
-        )
+    time.append(
+        element('small','',tr(
+            'HEURE D’ARRIVÉE OBLIGATOIRE',
+            'MANDATORY ARRIVAL TIME'
+        )),
+        element('strong','',formatTime(schedule.arrival_time))
     );
 
-    arrival.append(icon('clock'),arrivalText);
+    arrival.append(icon('clock'),time);
     panel.append(arrival);
 
-    panel.append(element('h2','',
-        tr('Tenue du dimanche','Sunday outfit')
-    ));
+    panel.append(element('h2','',tr(
+        'Les couleurs du dimanche',
+        'Sunday colors'
+    )));
 
-    const outfitGrid = element('div','outfit-grid');
+    const grid=element('div','outfit-grid');
 
     schedule.outfits.forEach(color=>{
-        outfitGrid.append(outfitCard(color));
+        grid.append(outfitCard(color));
     });
 
-    panel.append(outfitGrid);
+    panel.append(grid);
 
-    panel.append(element('h3','',
-        tr('Idées de tenues','Outfit inspirations')
-    ));
-
-    const inspiration = element('div','inspiration-grid');
-
-    inspiration.append(
-        inspirationCard(schedule,'men'),
-        inspirationCard(schedule,'women')
-    );
-
-    panel.append(inspiration);
-
-    const instructions = language==='fr'
-        ? schedule.instructions_fr
-        : schedule.instructions_en;
+    const instructions=tr(
+        schedule.instructions_fr,
+        schedule.instructions_en
+    ) || schedule.instructions_fr || schedule.instructions_en;
 
     if(instructions) {
-
-        const notice = element('div','notice',instructions);
-
+        const notice=element('div','notice');
         notice.style.whiteSpace='pre-wrap';
-
+        notice.textContent=instructions;
         panel.append(notice);
-
     }
 
-    view.append(panel);
+    const lookbook=element('div','form-section');
 
-    const teamPanel = element('div','glass panel');
-
-    teamPanel.append(
-        element('h2','',
-            tr('Équipe de backup','Backup team')
-        ),
-        element('p','notice',
-            tr('Chargement de l’équipe...','Loading team...')
-        )
+    lookbook.append(
+        element('div','section-label','GCOG STYLE GUIDE'),
+        element('h2','',tr(
+            'Lookbook & inspirations',
+            'Lookbook & inspirations'
+        )),
+        renderInspirations(schedule)
     );
 
+    panel.append(lookbook);
+    view.append(panel);
+
+    const teamPanel=element('div','glass panel');
+
+    teamPanel.append(
+        element('h2','',tr(
+            'Équipe sélectionnée',
+            'Selected team'
+        ))
+    );
+
+    const loading=element('p','notice',tr(
+        'Chargement de l’équipe...',
+        'Loading team...'
+    ));
+
+    teamPanel.append(loading);
     view.append(teamPanel);
     icons();
 
     try {
-
-        const {data,error} = await db.rpc(
-            'get_sunday_team',
-            {p_schedule_id:schedule.id}
-        );
-
-        if(error) throw error;
+        const team=await checked(
+            db.rpc('get_sunday_team',{
+                p_schedule_id:schedule.id
+            })
+        ) || [];
 
         if(version!==renderingVersion) return;
 
-        const team = data || [];
+        loading.remove();
 
-        teamPanel.replaceChildren();
-
-        const personal = team.find(
-            p=>p.member_id===currentUser.id
+        const mine=team.find(
+            person=>person.member_id===currentUser.id
         );
 
-        if(personal) {
-
-            const assignment = element(
-                'div','personal-assignment'
-            );
+        if(mine) {
+            const assignment=element('div','personal-assignment');
 
             assignment.append(
-                element('h3','',
-                    personal.assignment==='reserve'
-                        ? tr(
-                            'Vous êtes réserviste !',
-                            'You are scheduled as a reserve!'
-                        )
-                        : tr(
-                            'Vous êtes programmé(e) !',
-                            'You are scheduled!'
-                        )
-                ),
+                element('h3','',tr(
+                    'Votre participation',
+                    'Your participation'
+                )),
                 element('p','',
-                    tr(
-                        'Votre réponse : ',
-                        'Your response: '
-                    )+statusName(personal.response)
+                    (
+                        mine.assignment==='reserve'
+                            ? tr(
+                                'Vous êtes sélectionné comme réserviste.',
+                                'You have been selected as a reserve.'
+                            )
+                            : tr(
+                                'Vous faites partie de l’équipe de backup.',
+                                'You are part of the backup team.'
+                            )
+                    )+' '+statusName(mine.response)
                 )
             );
 
             if(schedule.service_date>=today()) {
-
-                const actions = element('div','actions');
+                const actions=element('div','actions');
 
                 actions.append(
                     button(
                         tr('Je confirme','I confirm'),
-                        ()=>respond(personal.assignment_id,'confirmed')
+                        ()=>respondToAssignment(
+                            mine.assignment_id,'confirmed'
+                        )
                     ),
                     button(
-                        tr('Je suis indisponible','I am unavailable'),
-                        ()=>respond(personal.assignment_id,'declined'),
-                        'btn secondary'
+                        tr('Indisponible','Unavailable'),
+                        ()=>respondToAssignment(
+                            mine.assignment_id,'declined'
+                        ),
+                        'btn danger'
                     )
                 );
 
                 assignment.append(actions);
-
             }
 
             teamPanel.append(assignment);
-
         }
 
-        const backups = team.filter(
-            p=>p.assignment==='backup'
-        );
+        const columns=element('div','two-columns');
 
-        const reserves = team.filter(
-            p=>p.assignment==='reserve'
-        );
+        ['backup','reserve'].forEach(role=>{
+            const column=element('div');
 
-        const columns = element('div','two-columns');
+            column.append(element('h3','',
+                role==='backup'
+                    ? tr('Équipe de backup','Backup team')
+                    : tr('Réservistes','Reserves')
+            ));
 
-        const backupColumn = element('div');
-        const reserveColumn = element('div');
+            const people=team.filter(
+                person=>person.assignment===role
+            );
 
-        backupColumn.append(
-            element('h2','',
-                tr('Équipe de backup','Backup team')+
-                ' ('+backups.length+')'
-            )
-        );
+            people.forEach(person=>{
+                column.append(memberRow(person));
+            });
 
-        backups.forEach(person=>{
-            backupColumn.append(memberRow(person));
+            if(!people.length) {
+                column.append(element('p','notice',tr(
+                    'Aucun membre sélectionné.',
+                    'No members selected.'
+                )));
+            }
+
+            columns.append(column);
         });
 
-        reserveColumn.append(
-            element('h2','',
-                tr('Réservistes','Reserves')+
-                ' ('+reserves.length+')'
-            )
-        );
-
-        reserves.forEach(person=>{
-            reserveColumn.append(memberRow(person));
-        });
-
-        columns.append(backupColumn,reserveColumn);
         teamPanel.append(columns);
-
         icons();
 
     } catch(error) {
-
         if(version!==renderingVersion) return;
-
-        teamPanel.replaceChildren(
-            element('p','notice error',error.message)
-        );
-
+        loading.textContent=error.message;
+        loading.classList.add('error');
     }
 }
 
-async function respond(id,response) {
+function openTab(tab,keepSelection=false) {
+    if(tab==='admin' && !isAdmin) return;
 
-    try {
+    if(!['current','library','calendar','history','admin']
+        .includes(tab)) return;
 
-        const {error} = await db.rpc(
-            'respond_to_sunday',
-            {
-                p_assignment_id:id,
-                p_response:response
-            }
+    activeTab=tab;
+
+    ['current','library','calendar','history','admin']
+        .forEach(name=>{
+            $(name+'View').hidden=name!==tab;
+        });
+
+    document.querySelectorAll('.tab').forEach(node=>{
+        node.classList.toggle(
+            'active',node.dataset.tab===tab
         );
+    });
 
-        if(error) throw error;
-
-        showToast(tr(
-            'Votre réponse a été enregistrée.',
-            'Your response has been saved.'
-        ));
-
-        await renderCurrent();
-
-    } catch(error) {
-
-        showError(error);
-
+    if(tab==='current') {
+        if(!keepSelection) selectedScheduleId=null;
+        renderCurrent();
     }
+
+    if(tab==='library') renderLibrary();
+
+    if(['calendar','history','admin'].includes(tab)) {
+        renderScheduleLists();
+    }
+
+    icons();
+}
+
+function viewSchedule(id) {
+    selectedScheduleId=id;
+    openTab('current',true);
+
+    $('currentView').scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+    });
 }
 
 function scheduleCard(schedule,admin=false) {
-
-    const card = element('div','glass schedule-card');
-
-    const top = element('div','section-header');
-
-    top.append(
-        element('div','section-label',
-            formatDate(schedule.service_date)
-        )
-    );
-
-    if(admin) {
-
-        top.append(element(
-            'span',
-            'badge '+(schedule.published?'confirmed':'pending'),
-            schedule.published
-                ? tr('Publié','Published')
-                : tr('Brouillon','Draft')
-        ));
-
-    }
+    const card=element('div','glass schedule-card');
 
     card.append(
-        top,
+        element('div','section-label',
+            formatDate(schedule.service_date)
+        ),
         element('h3','',scheduleTitle(schedule)),
         element('p','',
             tr('Arrivée : ','Arrival: ')+
@@ -2597,7 +3133,16 @@ function scheduleCard(schedule,admin=false) {
         )
     );
 
-    const swatches = element('div','mini-colors');
+    if(admin) {
+        card.append(element(
+            'span','badge',
+            schedule.published
+                ? tr('Publié','Published')
+                : tr('Brouillon','Draft')
+        ));
+    }
+
+    const swatches=element('div','mini-colors');
 
     schedule.outfits.forEach(color=>{
         swatches.append(makeSwatch(color,true));
@@ -2605,19 +3150,22 @@ function scheduleCard(schedule,admin=false) {
 
     card.append(swatches);
 
-    card.append(element('p','',
-        schedule.outfits.map(colorName).join(' + ')
-    ));
+    const actions=element('div','actions');
 
-    const actions = element('div','actions');
+    if(schedule.published) {
+        actions.append(button(
+            tr('Voir le programme','View schedule'),
+            ()=>viewSchedule(schedule.id),
+            'btn small'
+        ));
+    }
 
     if(admin) {
-
         actions.append(
             button(
                 tr('Modifier','Edit'),
-                ()=>editSchedule(schedule.id),
-                'btn small'
+                ()=>editSchedule(schedule),
+                'btn secondary small'
             ),
             button(
                 schedule.published
@@ -2632,239 +3180,93 @@ function scheduleCard(schedule,admin=false) {
                 'btn danger small'
             )
         );
-
-    } else {
-
-        actions.append(
-            button(
-                tr('Voir le programme','View schedule'),
-                ()=>{
-                    selectedScheduleId=schedule.id;
-                    openTab('current',true);
-                    window.scrollTo({top:0,behavior:'smooth'});
-                },
-                'btn secondary small'
-            )
-        );
-
     }
 
     card.append(actions);
-
     return card;
 }
 
 function renderScheduleLists() {
-
-    const upcoming = schedules.filter(s=>
+    const upcoming=schedules.filter(s=>
         s.published && s.service_date>=today()
     );
 
-    const past = schedules.filter(s=>
+    const history=schedules.filter(s=>
         s.published && s.service_date<today()
     ).reverse();
 
-    $('calendarView').replaceChildren(
-        ...upcoming.map(s=>scheduleCard(s))
-    );
+    const calendarView=$('calendarView');
+    const historyView=$('historyView');
 
-    $('historyView').replaceChildren(
-        ...past.map(s=>scheduleCard(s))
-    );
+    calendarView.replaceChildren();
+    historyView.replaceChildren();
 
-    if(!upcoming.length) {
+    const calendarHeading=element('div','glass panel');
 
-        $('calendarView').append(emptyState(
-            tr(
-                'Aucun prochain culte publié.',
-                'No upcoming published services.'
-            )
-        ));
+    calendarHeading.append(element('h2','',tr(
+        'Prochains cultes','Upcoming services'
+    )));
 
+    calendarView.append(calendarHeading);
+
+    if(upcoming.length) {
+        upcoming.forEach(schedule=>{
+            calendarView.append(scheduleCard(schedule));
+        });
+    } else {
+        calendarView.append(emptyState(tr(
+            'Aucun culte à venir.',
+            'No upcoming services.'
+        )));
     }
 
-    if(!past.length) {
+    const historyHeading=element('div','glass panel');
 
-        $('historyView').append(emptyState(
-            tr(
-                'Aucun programme précédent.',
-                'No previous schedules.'
-            )
-        ));
+    historyHeading.append(element('h2','',tr(
+        'Historique des cultes','Service history'
+    )));
 
+    historyView.append(historyHeading);
+
+    if(history.length) {
+        history.forEach(schedule=>{
+            historyView.append(scheduleCard(schedule));
+        });
+    } else {
+        historyView.append(emptyState(tr(
+            'Aucun historique disponible.',
+            'No service history available.'
+        )));
     }
 
     if(isAdmin) {
-
-        $('adminSchedules').replaceChildren(
-            ...[...schedules].reverse()
-                .map(s=>scheduleCard(s,true))
-        );
+        const admin=$('adminSchedules');
+        admin.replaceChildren();
 
         if(!schedules.length) {
-
-            $('adminSchedules').append(
-                element('p','notice',
-                    tr(
-                        'Créez votre premier programme.',
-                        'Create your first schedule.'
-                    )
-                )
-            );
-
+            admin.append(element('p','notice',tr(
+                'Créez votre premier programme.',
+                'Create your first schedule.'
+            )));
         }
 
-    }
-}
-
-function openTab(tab,keepSelection=false) {
-
-    if(tab==='admin' && !isAdmin) return;
-
-    activeTab = tab;
-
-    ['current','library','calendar','history','admin']
-        .forEach(name=>{
-
-            $(name+'View').hidden = name!==tab;
-
-            document.querySelector(
-                `[data-tab="${name}"]`
-            ).classList.toggle('active',name===tab);
-
+        [...schedules].reverse().forEach(schedule=>{
+            admin.append(scheduleCard(schedule,true));
         });
-
-    if(tab==='current') {
-
-        if(!keepSelection) {
-            selectedScheduleId=null;
-        }
-
-        renderCurrent();
-
     }
-
-    if(tab==='library') renderLibrary();
-
-    icons();
 }
 
-function toggleColorForm() {
-
-    if(!isAdmin) return;
-
-    $('colorForm').hidden = !$('colorForm').hidden;
-}
-
-function updateColorForm() {
-
-    $('hexField').hidden =
-        $('newColorType').value==='pattern';
-}
-
-$('colorForm').addEventListener('submit',async event=>{
-
-    event.preventDefault();
-
-    if(!isAdmin || saving) return;
-
-    saving=true;
-
-    try {
-
-        const type=$('newColorType').value;
-        const rawImage=$('newColorImage').value.trim();
-
-        if(rawImage && !safeUrl(rawImage)) {
-
-            throw new Error(
-                tr('Utilisez une URL HTTPS.','Use an HTTPS URL.')
-            );
-
-        }
-
-        const payload={
-
-            name_fr:$('newColorFr').value.trim(),
-            name_en:$('newColorEn').value.trim(),
-            item_type:type,
-            hex_code:type==='color'
-                ? $('newColorHex').value
-                : null,
-            family:$('newColorFamily').value,
-            image_url:safeUrl(rawImage),
-            styling_fr:$('newColorStyleFr').value.trim() || null,
-            styling_en:$('newColorStyleEn').value.trim() || null
-
-        };
-
-        if(!payload.name_fr || !payload.name_en) {
-            throw new Error(tr('Nom requis.','Name required.'));
-        }
-
-        const {error}=await db.from('outfit_library')
-            .insert(payload);
-
-        if(error) throw error;
-
-        $('colorForm').reset();
-        $('colorForm').hidden=true;
-
-        await refresh();
-
-        showToast(tr(
-            'Couleur ajoutée.',
-            'Color added.'
-        ));
-
-    } catch(error) {
-
-        showError(error);
-
-    } finally {
-
-        saving=false;
-
-    }
-
-});
+/* ADMIN COLOR PICKER */
 
 function renderColorPicker() {
+    const selected=$('selectedColors');
+    const picker=$('colorPicker');
 
-    const search=normalize($('pickerSearch').value);
-
-    const list=colors.filter(color=>
-        normalize(
-            color.name_fr+' '+color.name_en
-        ).includes(search)
-    );
-
-    $('colorPicker').replaceChildren();
-
-    list.forEach(color=>{
-
-        const item=button('',()=>{
-            toggleSelectedColor(color.id);
-        },selectedColorIds.includes(color.id)
-            ? 'selected'
-            : ''
-        );
-
-        item.append(
-            makeSwatch(color),
-            element('div','',colorName(color))
-        );
-
-        $('colorPicker').append(item);
-
-    });
-
-    $('selectedColors').replaceChildren();
+    selected.replaceChildren();
+    picker.replaceChildren();
 
     selectedColorIds.forEach(id=>{
-
         const color=colors.find(c=>c.id===id);
-
         if(!color) return;
 
         const chip=element('div','color-chip');
@@ -2872,175 +3274,179 @@ function renderColorPicker() {
         chip.append(
             makeSwatch(color,true),
             element('span','',colorName(color)),
-            button('×',()=>toggleSelectedColor(id),'')
+            button('×',()=>{
+                if(saving) return;
+
+                selectedColorIds=selectedColorIds.filter(
+                    value=>value!==id
+                );
+
+                renderColorPicker();
+            },'')
         );
 
-        $('selectedColors').append(chip);
-
+        selected.append(chip);
     });
 
-}
+    const search=normalize($('pickerSearch').value);
 
-function toggleSelectedColor(id) {
+    colors.filter(color=>
+        normalize(
+            color.name_fr+' '+color.name_en
+        ).includes(search)
+    ).forEach(color=>{
+        const node=button('',()=>{
+            if(saving) return;
 
-    if(selectedColorIds.includes(id)) {
+            if(selectedColorIds.includes(color.id)) {
+                selectedColorIds=selectedColorIds.filter(
+                    id=>id!==color.id
+                );
+            } else {
+                selectedColorIds.push(color.id);
+            }
 
-        selectedColorIds=selectedColorIds.filter(
-            value=>value!==id
+            renderColorPicker();
+        },selectedColorIds.includes(color.id)?'selected':'');
+
+        node.append(
+            makeSwatch(color),
+            element('span','',colorName(color))
         );
 
-    } else {
+        picker.append(node);
+    });
 
-        selectedColorIds.push(id);
-
-    }
-
-    renderColorPicker();
+    renderLivePreview();
 }
 
-function nextSunday() {
+/* TEAM SELECTION */
 
-    const date=new Date(today()+'T12:00:00Z');
-
-    const difference=(7-date.getUTCDay())%7;
-
-    date.setUTCDate(date.getUTCDate()+difference);
-
-    return date.toISOString().slice(0,10);
-}
-
-function newSchedule() {
-
-    if(!isAdmin || saving) return;
-
-    editingId=null;
-    selectedColorIds=[];
-    teamSlots=[];
-
-    $('scheduleForm').reset();
-
-    $('serviceDate').value=nextSunday();
-    $('eventType').value='regular';
-    $('arrivalTime').value='09:30';
-    $('titleFr').value='Culte du dimanche';
-    $('titleEn').value='Sunday Service';
-
-    for(let i=0;i<5;i++) {
-
-        teamSlots.push({
+function defaultSlots() {
+    return [
+        ...Array.from({length:5},()=>({
             assignment:'backup',
             member_id:''
-        });
-
-    }
-
-    teamSlots.push({
-        assignment:'reserve',
-        member_id:''
-    });
-
-    $('editorTitle').textContent=
-        tr('Nouveau programme','New schedule');
-
-    $('formMessage').hidden=true;
-    $('editorPanel').hidden=false;
-
-    changeEventType();
-    renderColorPicker();
-
-    $('editorPanel').scrollIntoView({
-        behavior:'smooth',
-        block:'start'
-    });
+        })),
+        {
+            assignment:'reserve',
+            member_id:''
+        }
+    ];
 }
 
-async function editSchedule(id) {
-
-    if(!isAdmin || saving) return;
-
-    const schedule=schedules.find(s=>s.id===id);
-
-    if(!schedule) return;
-
-    try {
-
-        const {data,error}=await db.from('sunday_team')
-            .select('*')
-            .eq('schedule_id',id)
-            .order('position');
-
-        if(error) throw error;
-
-        editingId=id;
-
-        selectedColorIds=schedule.outfits.map(c=>c.id);
-
-        teamSlots=(data || []).map(row=>({
-
-            assignment:row.assignment,
-            member_id:row.member_id
-
-        }));
-
-        $('serviceDate').value=schedule.service_date;
-        $('eventType').value=schedule.event_type;
-        $('titleFr').value=schedule.title_fr;
-        $('titleEn').value=schedule.title_en;
-        $('arrivalTime').value=schedule.arrival_time.slice(0,5);
-
-        $('instructionsFr').value=
-            schedule.instructions_fr || '';
-
-        $('instructionsEn').value=
-            schedule.instructions_en || '';
-
-        $('menImage').value=
-            schedule.inspiration_men_url || '';
-
-        $('womenImage').value=
-            schedule.inspiration_women_url || '';
-
-        $('editorTitle').textContent=
-            tr('Modifier le programme','Edit schedule');
-
-        $('formMessage').hidden=true;
-        $('editorPanel').hidden=false;
-
-        changeEventType();
-        renderColorPicker();
-
-        $('editorPanel').scrollIntoView({
-            behavior:'smooth',
-            block:'start'
-        });
-
-    } catch(error) {
-
-        showError(error);
-
-    }
-
-}
-
-function closeEditor() {
-
-    if(saving) return;
-
-    $('editorPanel').hidden=true;
-    editingId=null;
-}
-
-function changeEventType() {
-
+function renderTeamSelectors() {
     const special=$('eventType').value==='special';
 
-    $('arrivalTime').readOnly=!special;
+    $('backupSelectors').replaceChildren();
+    $('reserveSelectors').replaceChildren();
 
     $('addBackupButton').hidden=!special;
     $('addReserveButton').hidden=!special;
 
-    if(!special) {
+    ['backup','reserve'].forEach(role=>{
+        const target=role==='backup'
+            ? $('backupSelectors')
+            : $('reserveSelectors');
 
+        let count=0;
+
+        teamSlots.forEach((slot,index)=>{
+            if(slot.assignment!==role) return;
+            count++;
+
+            const row=element('div','team-select-row');
+
+            row.append(element('label','',
+                (
+                    role==='backup'
+                        ? 'Backup'
+                        : tr('Réserve','Reserve')
+                )+' '+count
+            ));
+
+            const select=document.createElement('select');
+
+            select.append(new Option(
+                tr('Choisir un membre','Choose a member'),''
+            ));
+
+            members.forEach(member=>{
+                const option=new Option(
+                    nameOf(member)+
+                    (member.voice_type
+                        ? ' — '+member.voice_type : ''),
+                    member.id
+                );
+
+                option.disabled=teamSlots.some(
+                    (other,i)=>
+                        i!==index &&
+                        other.member_id===member.id
+                );
+
+                select.append(option);
+            });
+
+            select.value=slot.member_id;
+
+            select.addEventListener('change',()=>{
+                if(saving) return;
+
+                slot.member_id=select.value;
+                renderTeamSelectors();
+            });
+
+            row.append(select);
+
+            if(special) {
+                row.append(button('×',()=>{
+                    if(saving) return;
+
+                    teamSlots.splice(index,1);
+                    renderTeamSelectors();
+                },'btn danger small'));
+            }
+
+            target.append(row);
+        });
+    });
+
+    const backups=teamSlots.filter(
+        s=>s.assignment==='backup' && s.member_id
+    ).length;
+
+    const reserves=teamSlots.filter(
+        s=>s.assignment==='reserve' && s.member_id
+    ).length;
+
+    $('teamCount').textContent=special
+        ? `${backups} backup • ${reserves} `+
+            tr('réserviste(s)','reserve(s)')
+        : `${backups}/5 backup • ${reserves}/1 `+
+            tr('réserviste','reserve');
+}
+
+function addTeamSlot(role) {
+    if(!isAdmin || saving ||
+        $('eventType').value!=='special') return;
+
+    teamSlots.push({
+        assignment:role,
+        member_id:''
+    });
+
+    renderTeamSelectors();
+}
+
+function changeEventType() {
+    if(saving) return;
+
+    const regular=$('eventType').value==='regular';
+
+    $('arrivalTime').readOnly=regular;
+
+    if(regular) {
         $('arrivalTime').value='09:30';
 
         const backups=teamSlots.filter(
@@ -3052,321 +3458,265 @@ function changeEventType() {
         ).slice(0,1);
 
         while(backups.length<5) {
-
             backups.push({
                 assignment:'backup',
                 member_id:''
             });
-
         }
 
-        while(reserves.length<1) {
-
+        if(!reserves.length) {
             reserves.push({
                 assignment:'reserve',
                 member_id:''
             });
-
         }
 
         teamSlots=[...backups,...reserves];
-
     }
 
     renderTeamSelectors();
 }
 
-function addTeamSlot(assignment) {
-
-    if($('eventType').value!=='special') return;
-
-    teamSlots.push({
-        assignment,
-        member_id:''
-    });
-
-    renderTeamSelectors();
-}
-
-function renderTeamSelectors() {
-
-    $('backupSelectors').replaceChildren();
-    $('reserveSelectors').replaceChildren();
-
-    const special=$('eventType').value==='special';
-
-    let backupNumber=0;
-    let reserveNumber=0;
-
-    teamSlots.forEach((slot,index)=>{
-
-        const row=element('div','team-select-row');
-
-        const label=element('label','',
-            slot.assignment==='backup'
-                ? tr('Choriste ','Singer ')+(++backupNumber)
-                : tr('Réserve ','Reserve ')+(++reserveNumber)
-        );
-
-        const select=document.createElement('select');
-
-        select.append(
-            new Option(
-                tr('Choisir un membre','Select a member'),
-                ''
-            )
-        );
-
-        members.forEach(person=>{
-
-            const option=new Option(
-                nameOf(person),
-                person.id
-            );
-
-            option.disabled=teamSlots.some(
-                (other,i)=>
-                    i!==index &&
-                    other.member_id===person.id
-            );
-
-            select.append(option);
-
-        });
-
-        if(slot.member_id &&
-            !members.some(m=>m.id===slot.member_id)) {
-
-            select.append(
-                new Option(
-                    tr(
-                        'Membre non approuvé',
-                        'Unapproved member'
-                    ),
-                    slot.member_id
-                )
-            );
-
-        }
-
-        select.value=slot.member_id;
-
-        select.onchange=()=>{
-
-            slot.member_id=select.value;
-            renderTeamSelectors();
-
-        };
-
-        row.append(label,select);
-
-        if(special) {
-
-            row.append(
-                button('×',()=>{
-
-                    teamSlots.splice(index,1);
-                    renderTeamSelectors();
-
-                },'btn danger small')
-            );
-
-        }
-
-        $(slot.assignment==='backup'
-            ? 'backupSelectors'
-            : 'reserveSelectors'
-        ).append(row);
-
-    });
-
-    const assigned=teamSlots.filter(s=>s.member_id);
-
-    const backups=assigned.filter(
-        s=>s.assignment==='backup'
-    ).length;
-
-    const reserves=assigned.filter(
-        s=>s.assignment==='reserve'
-    ).length;
-
-    $('teamCount').textContent=
-        backups+' '+tr('choristes','backup singers')+
-        ' • '+reserves+' '+tr('réservistes','reserves')+
-        ' • '+assigned.length+' '+tr('personnes','people');
-
-}
-
-function formMessage(message,type='error') {
-
+function formMessage(message) {
     $('formMessage').textContent=message;
-    $('formMessage').className='notice '+type;
-    $('formMessage').hidden=false;
+    $('formMessage').hidden=!message;
 }
 
-async function checked(query) {
-
-    const result=await query;
-
-    if(result.error) throw result.error;
-
-    return result.data;
+function closeEditor() {
+    if(saving) return;
+    editorVersion++;
+    $('editorPanel').hidden=true;
+    editingId=null;
 }
+
+function showEditor() {
+    $('editorPanel').hidden=false;
+
+    $('editorTitle').textContent=editingId
+        ? tr('Modifier le programme','Edit schedule')
+        : tr('Nouveau programme','New schedule');
+
+    formMessage('');
+    changeEventType();
+    renderColorPicker();
+
+    $('editorPanel').scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+    });
+}
+
+function newSchedule() {
+    if(!isAdmin || saving) return;
+
+    editorVersion++;
+    editingId=null;
+
+    $('scheduleForm').reset();
+
+    $('serviceDate').value=nextSunday();
+    $('eventType').value='regular';
+    $('titleFr').value='Culte du dimanche';
+    $('titleEn').value='Sunday Service';
+    $('arrivalTime').value='09:30';
+
+    selectedColorIds=[];
+    teamSlots=defaultSlots();
+
+    showEditor();
+}
+
+async function editSchedule(schedule) {
+    if(!isAdmin || saving) return;
+
+    const version=++editorVersion;
+
+    try {
+        const team=await checked(
+            db.from('sunday_team')
+                .select('*')
+                .eq('schedule_id',schedule.id)
+                .order('position')
+        ) || [];
+
+        if(version!==editorVersion || saving) return;
+
+        editingId=schedule.id;
+
+        $('serviceDate').value=schedule.service_date;
+        $('eventType').value=schedule.event_type;
+        $('titleFr').value=schedule.title_fr;
+        $('titleEn').value=schedule.title_en;
+
+        $('arrivalTime').value=String(
+            schedule.arrival_time || '09:30'
+        ).slice(0,5);
+
+        $('menImage').value=schedule.inspiration_men_url || '';
+        $('womenImage').value=schedule.inspiration_women_url || '';
+        $('instructionsFr').value=schedule.instructions_fr || '';
+        $('instructionsEn').value=schedule.instructions_en || '';
+        $('pickerSearch').value='';
+
+        selectedColorIds=schedule.outfits.map(c=>c.id);
+
+        teamSlots=team.map(person=>({
+            assignment:person.assignment,
+            member_id:person.member_id
+        }));
+
+        showEditor();
+
+    } catch(error) {
+        showError(error);
+    }
+}
+
+/* SAVE AND PUBLISH */
 
 async function saveSchedule(publish) {
-
     if(!isAdmin || saving) return;
+
+    formMessage('');
 
     if(!$('scheduleForm').reportValidity()) return;
 
-    $('formMessage').hidden=true;
-
-    const assigned=teamSlots.filter(s=>s.member_id);
-
-    const ids=assigned.map(s=>s.member_id);
-
     const type=$('eventType').value;
 
+    const assigned=teamSlots
+        .filter(slot=>slot.member_id)
+        .map(slot=>({...slot}));
+
+    const ids=assigned.map(slot=>slot.member_id);
+    const outfitIds=[...selectedColorIds];
+
     const backups=assigned.filter(
-        s=>s.assignment==='backup'
+        slot=>slot.assignment==='backup'
     ).length;
 
     const reserves=assigned.filter(
-        s=>s.assignment==='reserve'
+        slot=>slot.assignment==='reserve'
     ).length;
 
     if(new Set(ids).size!==ids.length) {
-
         formMessage(tr(
-            'Un membre ne peut pas être sélectionné deux fois.',
+            'Un membre ne peut être sélectionné deux fois.',
             'A member cannot be selected twice.'
         ));
-
         return;
     }
 
     if(ids.some(id=>!members.some(m=>m.id===id))) {
-
         formMessage(tr(
             'Sélectionnez uniquement des membres approuvés.',
             'Select approved members only.'
         ));
-
         return;
     }
 
-    if(publish && !selectedColorIds.length) {
-
+    if(publish && !outfitIds.length) {
         formMessage(tr(
             'Sélectionnez au moins une couleur ou un motif.',
             'Select at least one color or pattern.'
         ));
-
         return;
     }
 
     if(publish && type==='regular' &&
-       (backups!==5 || reserves!==1)) {
+        (backups!==5 || reserves!==1)) {
 
         formMessage(tr(
-            'Il faut exactement 5 choristes et 1 réserviste.',
+            'Il faut exactement 5 backups et 1 réserviste.',
             'Exactly 5 backup singers and 1 reserve are required.'
         ));
-
         return;
     }
 
     if(publish && type==='special' && backups<1) {
-
         formMessage(tr(
             'Sélectionnez au moins un choriste.',
             'Select at least one backup singer.'
         ));
-
         return;
     }
 
     if(type==='regular' &&
-       new Date(
-           $('serviceDate').value+'T12:00:00Z'
-       ).getUTCDay()!==0) {
+        new Date(
+            $('serviceDate').value+'T12:00:00Z'
+        ).getUTCDay()!==0) {
 
         formMessage(tr(
             'Un culte régulier doit avoir lieu le dimanche.',
             'A regular service must take place on Sunday.'
         ));
-
         return;
     }
 
     const menUrl=$('menImage').value.trim();
     const womenUrl=$('womenImage').value.trim();
 
-    if((menUrl && !safeUrl(menUrl)) ||
-       (womenUrl && !safeUrl(womenUrl))) {
-
+    if(
+        (menUrl && !safeUrl(menUrl)) ||
+        (womenUrl && !safeUrl(womenUrl))
+    ) {
         formMessage(tr(
             'Utilisez des liens HTTPS pour les photos.',
             'Use HTTPS links for photos.'
         ));
+        return;
+    }
 
+    const payload={
+        service_date:$('serviceDate').value,
+        title_fr:$('titleFr').value.trim(),
+        title_en:$('titleEn').value.trim(),
+        event_type:type,
+        arrival_time:type==='regular'
+            ? '09:30' : $('arrivalTime').value,
+        instructions_fr:$('instructionsFr').value.trim() || null,
+        instructions_en:$('instructionsEn').value.trim() || null,
+        inspiration_men_url:safeUrl(menUrl),
+        inspiration_women_url:safeUrl(womenUrl),
+        published:false
+    };
+
+    if(!payload.title_fr || !payload.title_en) {
+        formMessage(tr('Titre requis.','Title required.'));
         return;
     }
 
     const previous=schedules.find(s=>s.id===editingId);
 
     if(previous?.published) {
-
-        const confirmed=window.confirm(tr(
-            'Ce programme est déjà publié. Il sera temporairement dépublié pendant la modification. Continuer ?',
-            'This schedule is already published. It will temporarily be unpublished while editing. Continue?'
-        ));
-
-        if(!confirmed) return;
-
+        if(!window.confirm(tr(
+            'Ce programme sera temporairement dépublié pendant la modification. Continuer ?',
+            'This schedule will temporarily be unpublished while editing. Continue?'
+        ))) return;
     }
 
     saving=true;
 
-    const controls=$('scheduleForm').querySelectorAll('button');
+    const controls=[
+        ...$('scheduleForm').querySelectorAll(
+            'button,input,select,textarea'
+        )
+    ];
 
-    controls.forEach(b=>b.disabled=true);
+    const oldStates=controls.map(node=>node.disabled);
+
+    controls.forEach(node=>node.disabled=true);
 
     let id=editingId;
+    let savedSuccessfully=false;
 
     try {
-
-        const payload={
-
-            service_date:$('serviceDate').value,
-            title_fr:$('titleFr').value.trim(),
-            title_en:$('titleEn').value.trim(),
-            event_type:type,
-            arrival_time:type==='regular'
-                ? '09:30'
-                : $('arrivalTime').value,
-            instructions_fr:$('instructionsFr').value.trim() || null,
-            instructions_en:$('instructionsEn').value.trim() || null,
-            inspiration_men_url:safeUrl(menUrl),
-            inspiration_women_url:safeUrl(womenUrl),
-            published:false
-
-        };
-
-        if(!payload.title_fr || !payload.title_en) {
-            throw new Error(tr('Titre requis.','Title required.'));
-        }
-
         if(id) {
-
             await checked(
                 db.from('sunday_schedules')
                     .update(payload)
                     .eq('id',id)
             );
-
         } else {
-
             const data=await checked(
                 db.from('sunday_schedules')
                     .insert(payload)
@@ -3376,33 +3726,30 @@ async function saveSchedule(publish) {
 
             id=data.id;
             editingId=id;
-
         }
 
         const existingTeam=await checked(
             db.from('sunday_team')
                 .select('*')
                 .eq('schedule_id',id)
+        ) || [];
+
+        const removed=existingTeam.filter(
+            row=>!ids.includes(row.member_id)
         );
 
-        const removed=(existingTeam || [])
-            .filter(row=>!ids.includes(row.member_id));
-
         if(removed.length) {
-
             await checked(
                 db.from('sunday_team')
                     .delete()
                     .in('id',removed.map(row=>row.id))
             );
-
         }
 
         for(let i=0;i<assigned.length;i++) {
-
             const slot=assigned[i];
 
-            const existing=(existingTeam || []).find(
+            const existing=existingTeam.find(
                 row=>row.member_id===slot.member_id
             );
 
@@ -3414,14 +3761,13 @@ async function saveSchedule(publish) {
             };
 
             if(existing) {
-
-                if(existing.assignment!==slot.assignment ||
-                   (previous &&
-                    previous.service_date!==payload.service_date)) {
-
+                if(
+                    existing.assignment!==slot.assignment ||
+                    (previous &&
+                     previous.service_date!==payload.service_date)
+                ) {
                     row.response='pending';
                     row.responded_at=null;
-
                 }
 
                 await checked(
@@ -3429,15 +3775,11 @@ async function saveSchedule(publish) {
                         .update(row)
                         .eq('id',existing.id)
                 );
-
             } else {
-
                 await checked(
                     db.from('sunday_team').insert(row)
                 );
-
             }
-
         }
 
         await checked(
@@ -3446,56 +3788,58 @@ async function saveSchedule(publish) {
                 .eq('schedule_id',id)
         );
 
-        if(selectedColorIds.length) {
-
+        if(outfitIds.length) {
             await checked(
-                db.from('sunday_outfits')
-                    .insert(
-                        selectedColorIds.map((colorId,index)=>({
-                            schedule_id:id,
-                            outfit_id:colorId,
-                            position:index+1
-                        }))
-                    )
+                db.from('sunday_outfits').insert(
+                    outfitIds.map((colorId,index)=>({
+                        schedule_id:id,
+                        outfit_id:colorId,
+                        position:index+1
+                    }))
+                )
             );
-
         }
 
         if(publish) {
-
             await checked(
                 db.from('sunday_schedules')
                     .update({published:true})
                     .eq('id',id)
             );
-
         }
+
+        savedSuccessfully=true;
 
         $('editorPanel').hidden=true;
         editingId=null;
 
         await refresh();
 
-        showToast(
-            publish
-                ? tr(
-                    'Programme publié. Notifications envoyées dans le site.',
-                    'Schedule published. In-site notifications sent.'
-                )
-                : tr(
-                    'Brouillon enregistré.',
-                    'Draft saved.'
-                )
+        showToast(publish
+            ? tr(
+                'Programme publié. Notifications envoyées dans le site.',
+                'Schedule published. In-site notifications sent.'
+            )
+            : tr(
+                'Brouillon enregistré.',
+                'Draft saved.'
+            )
         );
 
     } catch(error) {
-
-        formMessage(
-            error.message+' '+tr(
-                'Si une partie a été enregistrée, le programme reste en brouillon. Corrigez puis réessayez.',
-                'If changes were partially saved, the schedule remains a draft. Correct the issue and try again.'
-            )
-        );
+        if(savedSuccessfully) {
+            showToast(tr(
+                'Programme enregistré, mais actualisation impossible. Rechargez la page.',
+                'Schedule saved, but refresh failed. Reload the page.'
+            ));
+        } else {
+            formMessage(
+                error.message+' '+tr(
+                    'Des modifications partielles peuvent avoir été enregistrées. Vérifiez le programme avant de réessayer.',
+                    'Partial changes may have been saved. Check the schedule before retrying.'
+                )
+            );
+        }
 
         try {
             await loadData();
@@ -3503,35 +3847,42 @@ async function saveSchedule(publish) {
         } catch (_) {}
 
     } finally {
-
         saving=false;
-        controls.forEach(b=>b.disabled=false);
 
+        controls.forEach((node,index)=>{
+            node.disabled=oldStates[index];
+        });
     }
 }
 
 async function togglePublication(schedule) {
-
     if(!isAdmin || saving) return;
 
     if(!window.confirm(
         schedule.published
-            ? tr('Dépublier ce programme ?','Unpublish this schedule?')
+            ? tr(
+                'Dépublier ce programme ?',
+                'Unpublish this schedule?'
+            )
             : tr(
                 'Publier et notifier les membres sélectionnés ?',
-                'Publish and notify the selected members?'
+                'Publish and notify selected members?'
             )
     )) return;
 
     saving=true;
 
     try {
-
         await checked(
             db.from('sunday_schedules')
                 .update({published:!schedule.published})
                 .eq('id',schedule.id)
         );
+
+        if(editingId===schedule.id) {
+            $('editorPanel').hidden=true;
+            editingId=null;
+        }
 
         await refresh();
 
@@ -3541,18 +3892,13 @@ async function togglePublication(schedule) {
         ));
 
     } catch(error) {
-
         showError(error);
-
     } finally {
-
         saving=false;
-
     }
 }
 
 async function deleteSchedule(schedule) {
-
     if(!isAdmin || saving) return;
 
     if(!window.confirm(tr(
@@ -3563,7 +3909,6 @@ async function deleteSchedule(schedule) {
     saving=true;
 
     try {
-
         await checked(
             db.from('sunday_schedules')
                 .update({published:false})
@@ -3577,10 +3922,8 @@ async function deleteSchedule(schedule) {
         );
 
         if(editingId===schedule.id) {
-
             $('editorPanel').hidden=true;
             editingId=null;
-
         }
 
         await refresh();
@@ -3591,18 +3934,13 @@ async function deleteSchedule(schedule) {
         ));
 
     } catch(error) {
-
         showError(error);
-
     } finally {
-
         saving=false;
-
     }
 }
 
 async function refresh() {
-
     await loadData();
 
     populateFamilies();
@@ -3621,17 +3959,15 @@ $('scheduleForm').addEventListener('submit',event=>{
     event.preventDefault();
 });
 
+/* AUTHENTICATION */
+
 async function initialize() {
-
     try {
-
         const {data,error}=await db.auth.getUser();
 
         if(error || !data?.user) {
-
             location.replace('connexion.html');
             return;
-
         }
 
         currentUser=data.user;
@@ -3644,27 +3980,19 @@ async function initialize() {
         );
 
         if(profile.status!=='approved') {
-
             location.replace('connexion.html');
             return;
-
         }
 
-        const adminResult=await db.rpc('is_admin');
-
-        if(adminResult.error) {
-            throw adminResult.error;
-        }
-
-        isAdmin=adminResult.data===true;
+        isAdmin=await checked(
+            db.rpc('is_admin')
+        )===true;
 
         $('adminTab').hidden=!isAdmin;
         $('addColorButton').hidden=!isAdmin;
 
         if(isAdmin && params.get('from')==='admin') {
-
             $('backLink').href='admin.html';
-
         }
 
         $('year').textContent=new Date().getFullYear();
@@ -3680,10 +4008,11 @@ async function initialize() {
         $('loading').hidden=true;
         $('app').hidden=false;
 
+        startPhotos();
+
         const requestedId=params.get('id');
 
         if(requestedId) {
-
             const requested=schedules.find(
                 s=>s.id===requestedId && s.published
             );
@@ -3700,20 +4029,18 @@ async function initialize() {
             openTab('current',true);
 
         } else if(isAdmin && params.get('from')==='admin') {
-
             openTab('admin');
-
         } else {
-
             openTab('current');
-
         }
 
         icons();
 
     } catch(error) {
-
         console.error(error);
+
+        $('app').hidden=true;
+        $('loading').hidden=false;
 
         $('loading').replaceChildren(
             element('p','',tr(
@@ -3731,12 +4058,10 @@ async function initialize() {
                 'btn secondary'
             )
         );
-
     }
 }
 
 initialize();
-
 </script>
 
 </body>
