@@ -1642,6 +1642,54 @@ async function initialize() {
 initialize();
 
 </script>
+<script>
 
+(() => {
+
+    const tab = new URLSearchParams(
+        location.search
+    ).get('tab');
+
+    if (!['polls','ideas','wall'].includes(tab)) return;
+
+    const app = document.getElementById('app');
+
+    function navigate() {
+
+        openTab(tab);
+
+    }
+
+    if (app.hidden) {
+
+        const observer = new MutationObserver(() => {
+
+            if (!app.hidden) {
+
+                observer.disconnect();
+
+                navigate();
+
+            }
+
+        });
+
+        observer.observe(app, {
+
+            attributes:true,
+
+            attributeFilter:['hidden']
+
+        });
+
+    } else {
+
+        navigate();
+
+    }
+
+})();
+
+</script>
 </body>
 </html>
