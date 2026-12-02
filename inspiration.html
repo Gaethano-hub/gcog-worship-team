@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inspiration du jour | Worship Team of GCOG</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+
+:root {
+    --teal: #103b40;
+    --dark: #08292e;
+    --gold: #d4b477;
+    --ivory: #f7f3e9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: var(--dark);
+    color: var(--ivory);
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    background: var(--ivory);
+    color: var(--teal);
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.brand h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+}
+
+.brand span {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.back {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+}
+
+.back svg {
+    width: 17px;
+}
+
+main {
+    min-height: 85vh;
+    padding: 60px 7% 100px;
+    background:
+        linear-gradient(
+            180deg,
+            #103b40,
+            #08292e 60%,
+            rgba(8,41,46,.85)
+        ),
+        url('worship-bottom.jpg') center bottom / cover;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px,7vw,76px);
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: #c5d5d3;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.glass {
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.16),
+        rgba(255,255,255,.035)
+    );
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 16px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.25),
+        0 12px 35px rgba(0,0,0,.2);
+}
+
+.today-card {
+    margin: 35px 0;
+    padding: 45px;
+    text-align: center;
+    border-color: rgba(212,180,119,.45);
+}
+
+.today-card svg {
+    width: 35px;
+    height: 35px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.today-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.today-content {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px,4vw,40px);
+    font-style: italic;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.reference {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.reflection {
+    max-width: 700px;
+    margin: 25px auto 0;
+    padding-top: 25px;
+    border-top: 1px solid #d4b47740;
+    color: #c5d5d3;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 37px;
+    font-weight: 500;
+    margin: 15px 0 25px;
+}
+
+.admin-panel {
+    padding: 30px;
+    margin-bottom: 40px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px;
+    background: #08292e;
+    color: var(--ivory);
+    border: 1px solid #ffffff30;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--gold);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.8;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn {
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    padding: 12px 18px;
+    background: transparent;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.btn.primary {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.btn.danger {
+    border-color: #df8d8d;
+    color: #ffb0b0;
+}
+
+.archive {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.inspiration-card {
+    padding: 25px;
+    min-width: 0;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.category {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.status {
+    font-size: 10px;
+    color: #b9ccca;
+}
+
+.inspiration-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.card-content {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #d9e4e1;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.card-date {
+    margin-top: 15px;
+    color: var(--gold);
+    font-size: 10px;
+}
+
+.card-reflection {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ffffff20;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message {
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.7;
+    background: #246047;
+}
+
+.message.error {
+    background: #66353b;
+}
+
+.empty {
+    padding: 30px;
+    color: #b9ccca;
+    font-size: 12px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.loading {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 25px;
+}
+
+footer {
+    background: var(--ivory);
+    color: var(--teal);
+    text-align: center;
+    padding: 30px;
+}
+
+footer img {
+    width: 60px;
+}
+
+footer h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+footer p {
+    font-size: 10px;
+}
+
+@media(max-width:800px) {
+
+    main {
+        padding: 35px 5% 75px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand h2 {
+        font-size: 18px;
+    }
+
+    .brand span {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .today-card {
+        padding: 30px 20px;
+    }
+
+    .admin-panel {
+        padding: 20px;
+    }
+
+    .form-grid, .archive {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="loading" id="loading">
+    CHARGEMENT DE VOTRE ESPACE
+</div>
+
+<div id="app" hidden>
+
+<header>
+
+    <div class="brand">
+        <img src="logo.png" alt="GCOG">
+
+        <div>
+            <h2>Worship Team of GCOG</h2>
+            <span>Inspiration du jour</span>
+        </div>
+    </div>
+
+    <a href="membre.html" class="back" id="backLink">
+        <i data-lucide="arrow-left"></i>
+        Retour
+    </a>
+
+</header>
+
+<main>
+
+    <div class="eyebrow">
+        ✦ Grandir dans la foi
+    </div>
+
+    <h1>Inspiration du jour</h1>
+
+    <p class="subtitle">
+        Un instant avec Dieu pour nourrir notre foi,
+        fortifier notre esprit et renouveler notre cœur.
+    </p>
+
+    <div id="message" class="message" role="status" hidden></div>
+
+    <section class="today-card glass">
+
+        <i data-lucide="book-open"></i>
+
+        <div class="eyebrow" id="todayCategory">
+            Inspiration du jour
+        </div>
+
+        <h2 id="todayTitle"></h2>
+
+        <div class="today-content" id="todayContent"></div>
+
+        <div class="reference" id="todayReference"></div>
+
+        <div class="reflection" id="todayReflection" hidden></div>
+
+        <div class="card-date" id="todayDate"></div>
+
+    </section>
+
+    <section id="adminSection" hidden>
+
+        <div class="eyebrow">Administration</div>
+
+        <h2 class="section-title" id="editorTitle">
+            Nouvelle inspiration
+        </h2>
+
+        <form class="admin-panel glass" id="inspirationForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="inspirationDate">
+                        Date de publication
+                    </label>
+
+                    <input type="date"
+                           id="inspirationDate"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label for="category">Catégorie</label>
+
+                    <select id="category">
+                        <option>Verset biblique</option>
+                        <option>Encouragement</option>
+                        <option>Méditation</option>
+                        <option>Prière</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="title">Titre (facultatif)</label>
+
+                    <input id="title"
+                           placeholder="Ex. Marcher par la foi"
+                           maxlength="200">
+                </div>
+
+                <div class="field full">
+                    <label for="content">
+                        Message ou verset
+                    </label>
+
+                    <textarea id="content"
+                              placeholder="Écrivez votre inspiration..."
+                              required></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="reference">
+                        Référence biblique (facultatif)
+                    </label>
+
+                    <input id="reference"
+                           placeholder="Ex. Philippiens 4:13">
+                </div>
+
+                <div class="field full">
+                    <label for="reflection">
+                        Réflexion (facultatif)
+                    </label>
+
+                    <textarea id="reflection"
+                              placeholder="Partagez une réflexion..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit"
+                        class="btn primary"
+                        data-publish="true">
+                    Publier / Programmer
+                </button>
+
+                <button type="submit"
+                        class="btn"
+                        data-publish="false">
+                    Enregistrer comme brouillon
+                </button>
+
+                <button type="button"
+                        class="btn"
+                        id="cancelEdit">
+                    Réinitialiser
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <div class="eyebrow">Notre collection</div>
+
+    <h2 class="section-title" id="archiveTitle">
+        Inspirations précédentes
+    </h2>
+
+    <div class="archive" id="archive"></div>
+
+    <div class="buttons">
+
+        <button class="btn" id="loadMore" hidden>
+            Voir plus
+        </button>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <img src="logo.png" alt="GCOG">
+
+    <h3>Worship Team of GCOG</h3>
+
+    <p>Unis dans la foi, élevés par la louange.</p>
+
+</footer>
+
+</div>
+
+<script>
+
+const db = window.supabase.createClient(
+    'https://abijugtncrypyuqueoxw.supabase.co',
+    'sb_publishable_Soze6IRzsi5XNKH42uLnJA_sLRPx_wq'
+);
+
+const $ = id => document.getElementById(id);
+
+let isAdmin = false;
+let editingId = null;
+let busy = false;
+let loadingArchive = false;
+let offset = 0;
+
+const pageSize = 30;
+
+function today() {
+
+    const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).formatToParts(new Date());
+
+    const get = type =>
+        parts.find(p => p.type === type).value;
+
+    return `${get('year')}-${get('month')}-${get('day')}`;
+
+}
+
+function formatDate(value) {
+
+    return new Date(value + 'T12:00:00Z')
+        .toLocaleDateString('fr-FR', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'UTC'
+        });
+
+}
+
+function element(tag, className, text) {
+
+    const node = document.createElement(tag);
+
+    if (className) node.className = className;
+
+    if (text !== undefined) node.textContent = text;
+
+    return node;
+
+}
+
+function showMessage(text, error = false) {
+
+    $('message').textContent = text;
+
+    $('message').className =
+        'message' + (error ? ' error' : '');
+
+    $('message').hidden = false;
+
+}
+
+function setBusy(value) {
+
+    busy = value;
+
+    document.querySelectorAll(
+        '#inspirationForm button, #archive button'
+    ).forEach(button => button.disabled = value);
+
+}
+
+const verses = [
+    ["Que tout ce qui respire loue l'Éternel !", "Psaume 150:6"],
+    ["Servez l'Éternel avec joie, venez avec allégresse en sa présence !", "Psaume 100:2"],
+    ["Je puis tout par celui qui me fortifie.", "Philippiens 4:13"],
+    ["Chantez à l'Éternel un cantique nouveau !", "Psaume 96:1"],
+    ["Que tout ce que vous faites se fasse avec charité !", "1 Corinthiens 16:14"],
+    ["L'Éternel est mon berger : je ne manquerai de rien.", "Psaume 23:1"],
+    ["Réjouissez-vous toujours dans le Seigneur.", "Philippiens 4:4"],
+    ["Car rien n'est impossible à Dieu.", "Luc 1:37"],
+    ["Je bénirai l'Éternel en tout temps ; sa louange sera toujours dans ma bouche.", "Psaume 34:2"],
+    ["Recommande ton sort à l'Éternel, mets en lui ta confiance, et il agira.", "Psaume 37:5"],
+    ["Que la paix de Christ règne dans vos cœurs.", "Colossiens 3:15"],
+    ["L'Éternel est ma force et mon bouclier.", "Psaume 28:7"],
+    ["Voici, oh ! qu'il est agréable, qu'il est doux pour des frères de demeurer ensemble !", "Psaume 133:1"],
+    ["Persévérez dans la prière, veillez-y avec actions de grâces.", "Colossiens 4:2"],
+    ["Ta parole est une lampe à mes pieds, et une lumière sur mon sentier.", "Psaume 119:105"]
+];
+
+function fallbackVerse() {
+
+    const day = Math.floor(
+        new Date(today() + 'T00:00:00Z').getTime()
+        / 86400000
+    );
+
+    const verse = verses[day % verses.length];
+
+    return {
+        title: '',
+        content: verse[0],
+        reference: verse[1],
+        category: 'Verset biblique',
+        reflection: ''
+    };
+
+}
+
+async function loadToday() {
+
+    let inspiration = fallbackVerse();
+
+    try {
+
+        const { data, error } = await db
+            .from('daily_inspirations')
+            .select('*')
+            .eq('inspiration_date', today())
+            .eq('published', true)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (data) inspiration = data;
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+
+    $('todayCategory').textContent =
+        inspiration.category;
+
+    $('todayTitle').textContent =
+        inspiration.title || '';
+
+    $('todayTitle').hidden =
+        !inspiration.title;
+
+    $('todayContent').textContent =
+        inspiration.content;
+
+    $('todayReference').textContent =
+        inspiration.reference || '';
+
+    $('todayReflection').textContent =
+        inspiration.reflection || '';
+
+    $('todayReflection').hidden =
+        !inspiration.reflection;
+
+    $('todayDate').textContent =
+        formatDate(today());
+
+}
+
+function resetForm() {
+
+    editingId = null;
+
+    $('inspirationForm').reset();
+
+    $('inspirationDate').value = today();
+
+    $('editorTitle').textContent =
+        'Nouvelle inspiration';
+
+}
+
+function editInspiration(item) {
+
+    if (busy) return;
+
+    editingId = item.id;
+
+    $('title').value = item.title || '';
+    $('content').value = item.content;
+    $('reference').value = item.reference || '';
+    $('reflection').value = item.reflection || '';
+    $('category').value = item.category;
+    $('inspirationDate').value = item.inspiration_date;
+
+    $('editorTitle').textContent =
+        "Modifier l'inspiration";
+
+    $('adminSection').scrollIntoView({
+        behavior: 'smooth'
+    });
+
+}
+
+async function saveInspiration(event) {
+
+    event.preventDefault();
+
+    if (!isAdmin || busy) return;
+
+    const publish =
+        event.submitter?.dataset.publish === 'true';
+
+    const content = $('content').value.trim();
+
+    if (!content) {
+
+        showMessage('Veuillez écrire un message.', true);
+
+        return;
+
+    }
+
+    const values = {
+
+        title: $('title').value.trim() || null,
+
+        content,
+
+        reference: $('reference').value.trim() || null,
+
+        reflection: $('reflection').value.trim() || null,
+
+        category: $('category').value,
+
+        inspiration_date: $('inspirationDate').value,
+
+        published: publish
+
+    };
+
+    setBusy(true);
+
+    try {
+
+        const query = editingId
+
+            ? db.from('daily_inspirations')
+                .update(values)
+                .eq('id', editingId)
+
+            : db.from('daily_inspirations')
+                .insert(values);
+
+        const { error } = await query
+            .select('id')
+            .single();
+
+        if (error) throw error;
+
+        resetForm();
+
+        showMessage(
+
+            !publish
+                ? 'Brouillon enregistré.'
+                : values.inspiration_date > today()
+                    ? 'Inspiration programmée avec succès.'
+                    : 'Inspiration publiée avec succès.'
+
+        );
+
+        await Promise.all([
+            loadToday(),
+            loadArchive(true)
+        ]);
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+
+            error.code === '23505'
+
+                ? 'Une inspiration existe déjà pour cette date. Modifiez-la ou choisissez une autre date.'
+
+                : "Impossible d'enregistrer cette inspiration.",
+
+            true
+
+        );
+
+    } finally {
+
+        setBusy(false);
+
+    }
+
+}
+
+async function togglePublished(item) {
+
+    if (!isAdmin || busy) return;
+
+    const publish = !item.published;
+
+    if (!confirm(
+        publish
+            ? 'Publier cette inspiration ?'
+            : 'Remettre cette inspiration en brouillon ?'
+    )) return;
+
+    setBusy(true);
+
+    try {
+
+        const { error } = await db
+            .from('daily_inspirations')
+            .update({ published: publish })
+            .eq('id', item.id)
+            .select('id')
+            .single();
+
+        if (error) throw error;
+
+        showMessage(
+            publish
+                ? 'Inspiration publiée ou programmée.'
+                : 'Inspiration remise en brouillon.'
+        );
+
+        await Promise.all([
+            loadToday(),
+            loadArchive(true)
+        ]);
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage('Modification impossible.', true);
+
+    } finally {
+
+        setBusy(false);
+
+    }
+
+}
+
+async function deleteInspiration(item) {
+
+    if (!isAdmin || busy) return;
+
+    if (!confirm(
+        'Supprimer définitivement cette inspiration ?'
+    )) return;
+
+    setBusy(true);
+
+    try {
+
+        const { error } = await db
+            .from('daily_inspirations')
+            .delete()
+            .eq('id', item.id)
+            .select('id')
+            .single();
+
+        if (error) throw error;
+
+        if (editingId === item.id) resetForm();
+
+        showMessage('Inspiration supprimée.');
+
+        await Promise.all([
+            loadToday(),
+            loadArchive(true)
+        ]);
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage('Suppression impossible.', true);
+
+    } finally {
+
+        setBusy(false);
+
+    }
+
+}
+
+function actionButton(text, className, callback) {
+
+    const button = element('button', className, text);
+
+    button.type = 'button';
+
+    button.disabled = busy;
+
+    button.addEventListener('click', callback);
+
+    return button;
+
+}
+
+function renderCard(item) {
+
+    const card = element(
+        'article',
+        'inspiration-card glass'
+    );
+
+    const top = element('div', 'card-top');
+
+    top.append(
+        element('span', 'category', item.category)
+    );
+
+    if (isAdmin) {
+
+        const status = !item.published
+
+            ? 'Brouillon'
+
+            : item.inspiration_date > today()
+
+                ? 'Programmée'
+
+                : 'Publiée';
+
+        top.append(
+            element('span', 'status', status)
+        );
+
+    }
+
+    card.append(top);
+
+    if (item.title) {
+
+        card.append(
+            element('h3', '', item.title)
+        );
+
+    }
+
+    card.append(
+        element('p', 'card-content', item.content)
+    );
+
+    if (item.reference) {
+
+        card.append(
+            element('div', 'card-date', item.reference)
+        );
+
+    }
+
+    if (item.reflection) {
+
+        card.append(
+            element(
+                'p',
+                'card-reflection',
+                item.reflection
+            )
+        );
+
+    }
+
+    card.append(
+        element(
+            'div',
+            'card-date',
+            formatDate(item.inspiration_date)
+        )
+    );
+
+    if (isAdmin) {
+
+        const buttons = element('div', 'buttons');
+
+        buttons.append(
+
+            actionButton(
+                'Modifier',
+                'btn',
+                () => editInspiration(item)
+            ),
+
+            actionButton(
+                item.published
+                    ? 'Brouillon'
+                    : 'Publier',
+                'btn',
+                () => togglePublished(item)
+            ),
+
+            actionButton(
+                'Supprimer',
+                'btn danger',
+                () => deleteInspiration(item)
+            )
+
+        );
+
+        card.append(buttons);
+
+    }
+
+    return card;
+
+}
+
+async function loadArchive(reset = false) {
+
+    if (loadingArchive) return;
+
+    loadingArchive = true;
+
+    $('loadMore').disabled = true;
+
+    if (reset) {
+
+        offset = 0;
+
+        $('archive').replaceChildren();
+
+    }
+
+    try {
+
+        let query = db
+            .from('daily_inspirations')
+            .select('*')
+            .order('inspiration_date', {
+                ascending: false
+            });
+
+        if (!isAdmin) {
+
+            query = query
+                .eq('published', true)
+                .lt('inspiration_date', today());
+
+        }
+
+        const { data, error } = await query
+            .range(offset, offset + pageSize - 1);
+
+        if (error) throw error;
+
+        const rows = data || [];
+
+        rows.forEach(item => {
+
+            $('archive').append(renderCard(item));
+
+        });
+
+        if (offset === 0 && !rows.length) {
+
+            $('archive').append(
+
+                element(
+                    'div',
+                    'empty',
+                    'Aucune inspiration disponible.'
+                )
+
+            );
+
+        }
+
+        offset += rows.length;
+
+        $('loadMore').hidden =
+            rows.length < pageSize;
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            'Impossible de charger les inspirations.',
+            true
+        );
+
+    } finally {
+
+        loadingArchive = false;
+
+        $('loadMore').disabled = false;
+
+    }
+
+}
+
+async function initialize() {
+
+    try {
+
+        const {
+            data: { user },
+            error: authError
+        } = await db.auth.getUser();
+
+        if (authError || !user) {
+
+            window.location.replace('connexion.html');
+
+            return;
+
+        }
+
+        const { data: profile, error } = await db
+            .from('profiles')
+            .select('role, status')
+            .eq('id', user.id)
+            .single();
+
+        if (
+            error ||
+            !profile ||
+            profile.status !== 'approved'
+        ) {
+
+            window.location.replace('membre.html');
+
+            return;
+
+        }
+
+        if (profile.role === 'admin') {
+
+            const { data: allowed } =
+                await db.rpc('is_admin');
+
+            isAdmin = allowed === true;
+
+        }
+
+        if (isAdmin) {
+
+            $('adminSection').hidden = false;
+
+            $('archiveTitle').textContent =
+                'Gestion des inspirations';
+
+            if (
+                new URLSearchParams(location.search)
+                    .get('from') === 'admin'
+            ) {
+
+                $('backLink').href = 'admin.html';
+
+            }
+
+        }
+
+        resetForm();
+
+        await Promise.all([
+            loadToday(),
+            loadArchive(true)
+        ]);
+
+        $('loading').hidden = true;
+
+        $('app').hidden = false;
+
+        if (window.lucide) lucide.createIcons();
+
+        setInterval(loadToday, 60000);
+
+        window.addEventListener('focus', loadToday);
+
+    } catch (error) {
+
+        console.error(error);
+
+        $('loading').textContent =
+            'Impossible de charger votre espace.';
+
+    }
+
+}
+
+$('inspirationForm').addEventListener(
+    'submit',
+    saveInspiration
+);
+
+$('cancelEdit').addEventListener(
+    'click',
+    resetForm
+);
+
+$('loadMore').addEventListener(
+    'click',
+    () => loadArchive()
+);
+
+initialize();
+
+</script>
+
+</body>
+</html>
