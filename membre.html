@@ -2321,5 +2321,1310 @@ if (sundayMemberPage.hidden) {
 }
 
 </script>
+  <style>
+
+/* NOTIFICATION CENTER */
+
+.notification-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-bell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(16,59,64,.2);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--teal);
+    transition: .3s;
+}
+
+.notification-bell:hover {
+    background: rgba(212,180,119,.2);
+    border-color: var(--gold);
+}
+
+.notification-bell svg {
+    width: 21px;
+    height: 21px;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #b83b46;
+    color: white;
+    border: 2px solid var(--ivory);
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.notification-panel {
+    position: absolute;
+    top: calc(100% + 17px);
+    right: 0;
+    width: 380px;
+    max-width: calc(100vw - 30px);
+    z-index: 9999;
+    overflow: hidden;
+    color: var(--ivory);
+    border: 1px solid rgba(212,180,119,.55);
+    border-radius: 16px;
+
+    background: linear-gradient(
+        145deg,
+        #1c494d,
+        #08292e
+    );
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.2),
+        0 20px 60px rgba(0,0,0,.35);
+}
+
+.notification-heading {
+    padding: 22px;
+    border-bottom: 1px solid rgba(212,180,119,.2);
+}
+
+.notification-heading h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.notification-heading p {
+    font-size: 10px;
+    color: #b9ccca;
+    line-height: 1.7;
+}
+
+.notification-heading-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.notification-close {
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    padding: 5px;
+}
+
+.notification-close svg {
+    width: 19px;
+    height: 19px;
+}
+
+.notification-mark-all {
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 15px;
+    padding: 5px 0;
+}
+
+.notification-mark-all:hover {
+    text-decoration: underline;
+}
+
+.notification-mark-all:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.notification-list {
+    max-height: 420px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    width: 100%;
+    padding: 18px;
+    text-align: left;
+    color: var(--ivory);
+    border: none;
+    border-bottom: 1px solid #ffffff12;
+    background: transparent;
+    transition: .2s;
+}
+
+.notification-item:hover {
+    background: rgba(255,255,255,.07);
+}
+
+.notification-item.unread {
+    background: rgba(212,180,119,.09);
+}
+
+.notification-symbol {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: rgba(212,180,119,.13);
+    color: var(--gold);
+    border: 1px solid rgba(212,180,119,.2);
+}
+
+.notification-symbol svg {
+    width: 18px;
+    height: 18px;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-title {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+.notification-message {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #c5d5d3;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.notification-date {
+    font-size: 9px;
+    color: var(--gold);
+    margin-top: 9px;
+}
+
+.notification-dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 7px;
+}
+
+.notification-empty {
+    text-align: center;
+    padding: 40px 25px;
+    color: #b9ccca;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.notification-empty svg {
+    display: block;
+    width: 35px;
+    height: 35px;
+    color: var(--gold);
+    margin: 0 auto 15px;
+}
+
+.notification-footer {
+    padding: 13px;
+    text-align: center;
+    border-top: 1px solid #ffffff15;
+    color: #9eb6b4;
+    font-size: 9px;
+}
+
+@media(max-width:800px) {
+
+    .notification-actions {
+        gap: 8px;
+    }
+
+    .notification-bell {
+        width: 35px;
+        height: 35px;
+    }
+
+    .notification-bell svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .notification-panel {
+        position: fixed;
+        top: 85px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-width: none;
+    }
+
+    .notification-list {
+        max-height: 55vh;
+    }
+
+    header {
+        gap: 8px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand h2 {
+        font-size: 17px;
+    }
+
+}
+
+@media(max-width:420px) {
+
+    .notification-actions .logout {
+        font-size: 0;
+        padding: 9px;
+    }
+
+    .notification-actions .logout svg {
+        width: 17px;
+        height: 17px;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+(() => {
+
+    let notificationUserId = null;
+    let notificationRows = [];
+    let notificationLoading = false;
+    let notificationUpdating = false;
+    let notificationUnreadCount = 0;
+
+    let bell;
+    let badge;
+    let panel;
+    let list;
+    let markAllButton;
+    let wrapper;
+
+    function makeElement(tag, className, text) {
+
+        const node = document.createElement(tag);
+
+        if (className) {
+            node.className = className;
+        }
+
+        if (text !== undefined) {
+            node.textContent = text;
+        }
+
+        return node;
+
+    }
+
+    function makeIcon(name) {
+
+        const icon = document.createElement('i');
+
+        icon.setAttribute('data-lucide', name);
+
+        return icon;
+
+    }
+
+    function refreshIcons() {
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    }
+
+
+    /* NOTIFICATION TYPES */
+
+    function notificationIcon(type) {
+
+        const icons = {
+
+            sunday_assignment: 'calendar-check',
+
+            schedule_change: 'calendar-clock',
+
+            birthday: 'cake',
+
+            announcement: 'megaphone',
+
+            poll: 'chart-no-axes-column',
+
+            reminder: 'clock',
+
+            event: 'calendar-days',
+
+            general: 'bell'
+
+        };
+
+        return icons[type] || 'bell';
+
+    }
+
+
+    /* FORMAT DATE */
+
+    function notificationDate(value) {
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return '';
+        }
+
+        const difference = Math.max(
+            0,
+            Date.now() - date.getTime()
+        );
+
+        const minutes = Math.floor(
+            difference / 60000
+        );
+
+        if (minutes < 1) {
+            return "À l'instant";
+        }
+
+        if (minutes < 60) {
+            return `Il y a ${minutes} min`;
+        }
+
+        const hours = Math.floor(minutes / 60);
+
+        if (hours < 24) {
+            return `Il y a ${hours} h`;
+        }
+
+        const days = Math.floor(hours / 24);
+
+        if (days < 7) {
+            return `Il y a ${days} j`;
+        }
+
+        return date.toLocaleDateString('fr-FR', {
+
+            day: 'numeric',
+
+            month: 'long',
+
+            year: 'numeric'
+
+        });
+
+    }
+
+
+    /* SECURE NOTIFICATION LINKS */
+
+    function safeNotificationLink(value) {
+
+        if (!value) return null;
+
+        try {
+
+            const url = new URL(
+                value,
+                window.location.href
+            );
+
+            const base = new URL(
+                './',
+                window.location.href
+            );
+
+            const allowedPages = [
+
+                'dimanche.html',
+
+                'annonces.html',
+
+                'anniversaires.html',
+
+                'calendrier.html',
+
+                'membre.html',
+
+                'chants.html',
+
+                'priere.html',
+
+                'documents.html',
+
+                'galerie.html',
+
+                'inspiration.html'
+
+            ];
+
+            if (url.origin !== base.origin) {
+                return null;
+            }
+
+            if (!url.pathname.startsWith(base.pathname)) {
+                return null;
+            }
+
+            const page = url.pathname.slice(
+                base.pathname.length
+            );
+
+            if (!allowedPages.includes(page)) {
+                return null;
+            }
+
+            return url.href;
+
+        } catch (_) {
+
+            return null;
+
+        }
+
+    }
+
+
+    /* UPDATE UNREAD BADGE */
+
+    function updateNotificationBadge() {
+
+        badge.hidden = notificationUnreadCount === 0;
+
+        badge.textContent =
+            notificationUnreadCount > 99
+                ? '99+'
+                : String(notificationUnreadCount);
+
+        bell.setAttribute(
+
+            'aria-label',
+
+            notificationUnreadCount
+                ? `Notifications : ${notificationUnreadCount} non lues`
+                : 'Notifications'
+
+        );
+
+        markAllButton.disabled =
+            notificationUnreadCount === 0 ||
+            notificationUpdating;
+
+    }
+
+
+    /* EMPTY OR ERROR MESSAGE */
+
+    function showNotificationMessage(message, icon) {
+
+        list.replaceChildren();
+
+        const empty = makeElement(
+            'div',
+            'notification-empty'
+        );
+
+        empty.append(
+
+            makeIcon(icon),
+
+            makeElement('p', '', message)
+
+        );
+
+        list.append(empty);
+
+        refreshIcons();
+
+    }
+
+
+    /* DISPLAY NOTIFICATIONS */
+
+    function renderNotifications() {
+
+        updateNotificationBadge();
+
+        list.replaceChildren();
+
+        if (!notificationRows.length) {
+
+            showNotificationMessage(
+
+                "Vous n'avez aucune notification pour le moment.",
+
+                'bell-off'
+
+            );
+
+            return;
+
+        }
+
+        notificationRows.forEach(notification => {
+
+            const item = makeElement(
+
+                'button',
+
+                'notification-item' +
+                    (notification.is_read ? '' : ' unread')
+
+            );
+
+            item.type = 'button';
+
+            const symbol = makeElement(
+                'div',
+                'notification-symbol'
+            );
+
+            symbol.append(
+
+                makeIcon(
+
+                    notificationIcon(
+                        notification.notification_type
+                    )
+
+                )
+
+            );
+
+            const content = makeElement(
+                'div',
+                'notification-content'
+            );
+
+            content.append(
+
+                makeElement(
+
+                    'div',
+
+                    'notification-title',
+
+                    notification.title_fr ||
+                    notification.title_en ||
+                    'Notification'
+
+                ),
+
+                makeElement(
+
+                    'div',
+
+                    'notification-message',
+
+                    notification.message_fr ||
+                    notification.message_en ||
+                    ''
+
+                ),
+
+                makeElement(
+
+                    'div',
+
+                    'notification-date',
+
+                    notificationDate(
+                        notification.created_at
+                    )
+
+                )
+
+            );
+
+            item.append(symbol, content);
+
+            if (!notification.is_read) {
+
+                item.append(
+
+                    makeElement(
+                        'span',
+                        'notification-dot'
+                    )
+
+                );
+
+            }
+
+            item.addEventListener('click', async () => {
+
+                if (notificationUpdating) return;
+
+                const success = await markNotificationRead(
+                    notification
+                );
+
+                if (!success) return;
+
+                const link = safeNotificationLink(
+                    notification.link
+                );
+
+                if (link) {
+
+                    window.location.href = link;
+
+                }
+
+            });
+
+            list.append(item);
+
+        });
+
+        refreshIcons();
+
+    }
+
+
+    /* LOAD NOTIFICATIONS */
+
+    async function loadNotifications() {
+
+        if (
+            !notificationUserId ||
+            notificationLoading ||
+            notificationUpdating
+        ) return;
+
+        notificationLoading = true;
+
+        try {
+
+            const [recentResult, countResult] =
+                await Promise.all([
+
+                    db
+                        .from('notifications')
+                        .select(`
+                            id,
+                            title_fr,
+                            title_en,
+                            message_fr,
+                            message_en,
+                            notification_type,
+                            link,
+                            is_read,
+                            created_at
+                        `)
+                        .eq('member_id', notificationUserId)
+                        .order('created_at', {
+                            ascending: false
+                        })
+                        .order('id', {
+                            ascending: false
+                        })
+                        .limit(50),
+
+                    db
+                        .from('notifications')
+                        .select('id', {
+                            count: 'exact',
+                            head: true
+                        })
+                        .eq('member_id', notificationUserId)
+                        .eq('is_read', false)
+
+                ]);
+
+            if (recentResult.error) {
+                throw recentResult.error;
+            }
+
+            if (countResult.error) {
+                throw countResult.error;
+            }
+
+            notificationRows = recentResult.data || [];
+
+            notificationUnreadCount =
+                countResult.count || 0;
+
+            renderNotifications();
+
+        } catch (error) {
+
+            console.error(
+                'Notification error:',
+                error
+            );
+
+            showNotificationMessage(
+
+                'Impossible de charger vos notifications. Veuillez réessayer.',
+
+                'circle-alert'
+
+            );
+
+        } finally {
+
+            notificationLoading = false;
+
+        }
+
+    }
+
+
+    /* MARK ONE NOTIFICATION AS READ */
+
+    async function markNotificationRead(notification) {
+
+        if (notification.is_read) return true;
+
+        if (notificationLoading || notificationUpdating) {
+            return false;
+        }
+
+        notificationUpdating = true;
+
+        try {
+
+            const { data, error } = await db
+
+                .from('notifications')
+
+                .update({
+                    is_read: true
+                })
+
+                .eq('id', notification.id)
+
+                .eq('member_id', notificationUserId)
+
+                .select('id')
+
+                .single();
+
+            if (error || !data) {
+
+                throw error ||
+                    new Error('Notification update failed');
+
+            }
+
+            notification.is_read = true;
+
+            notificationUnreadCount = Math.max(
+
+                0,
+
+                notificationUnreadCount - 1
+
+            );
+
+            renderNotifications();
+
+            return true;
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert(
+                'Impossible de mettre à jour cette notification.'
+            );
+
+            return false;
+
+        } finally {
+
+            notificationUpdating = false;
+
+            updateNotificationBadge();
+
+        }
+
+    }
+
+
+    /* MARK ALL NOTIFICATIONS AS READ */
+
+    async function markAllNotificationsRead() {
+
+        if (
+            notificationUpdating ||
+            notificationLoading ||
+            !notificationUnreadCount
+        ) return;
+
+        notificationUpdating = true;
+
+        markAllButton.disabled = true;
+
+        try {
+
+            const { error } = await db
+
+                .rpc('mark_notifications_read');
+
+            if (error) throw error;
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert(
+                'Impossible de mettre à jour vos notifications.'
+            );
+
+        } finally {
+
+            notificationUpdating = false;
+
+            await loadNotifications();
+
+            updateNotificationBadge();
+
+        }
+
+    }
+
+
+    /* OPEN AND CLOSE PANEL */
+
+    function closeNotificationPanel() {
+
+        panel.hidden = true;
+
+        bell.setAttribute(
+            'aria-expanded',
+            'false'
+        );
+
+    }
+
+    function toggleNotificationPanel() {
+
+        if (!panel.hidden) {
+
+            closeNotificationPanel();
+
+            return;
+
+        }
+
+        panel.hidden = false;
+
+        bell.setAttribute(
+            'aria-expanded',
+            'true'
+        );
+
+        loadNotifications();
+
+    }
+
+
+    /* CREATE NOTIFICATION CENTER */
+
+    function createNotificationCenter() {
+
+        const logout = document.getElementById(
+            'logoutButton'
+        );
+
+        if (!logout) return;
+
+        const actions = makeElement(
+            'div',
+            'notification-actions'
+        );
+
+        wrapper = makeElement(
+            'div',
+            'notification-wrapper'
+        );
+
+        bell = makeElement(
+            'button',
+            'notification-bell'
+        );
+
+        bell.type = 'button';
+
+        bell.id = 'notificationBell';
+
+        bell.setAttribute(
+            'aria-label',
+            'Notifications'
+        );
+
+        bell.setAttribute(
+            'aria-expanded',
+            'false'
+        );
+
+        bell.setAttribute(
+            'aria-controls',
+            'notificationPanel'
+        );
+
+        badge = makeElement(
+            'span',
+            'notification-badge',
+            '0'
+        );
+
+        badge.hidden = true;
+
+        bell.append(
+
+            makeIcon('bell'),
+
+            badge
+
+        );
+
+        panel = makeElement(
+            'section',
+            'notification-panel'
+        );
+
+        panel.id = 'notificationPanel';
+
+        panel.hidden = true;
+
+        panel.setAttribute(
+            'aria-label',
+            'Centre de notifications'
+        );
+
+        const heading = makeElement(
+            'div',
+            'notification-heading'
+        );
+
+        const headingTop = makeElement(
+            'div',
+            'notification-heading-top'
+        );
+
+        const close = makeElement(
+            'button',
+            'notification-close'
+        );
+
+        close.type = 'button';
+
+        close.setAttribute(
+            'aria-label',
+            'Fermer les notifications'
+        );
+
+        close.append(makeIcon('x'));
+
+        close.addEventListener('click', () => {
+
+            closeNotificationPanel();
+
+            bell.focus();
+
+        });
+
+        headingTop.append(
+
+            makeElement(
+                'h3',
+                '',
+                'Notifications'
+            ),
+
+            close
+
+        );
+
+        markAllButton = makeElement(
+
+            'button',
+
+            'notification-mark-all',
+
+            'Tout marquer comme lu'
+
+        );
+
+        markAllButton.type = 'button';
+
+        markAllButton.disabled = true;
+
+        markAllButton.addEventListener(
+
+            'click',
+
+            markAllNotificationsRead
+
+        );
+
+        heading.append(
+
+            headingTop,
+
+            makeElement(
+
+                'p',
+
+                '',
+
+                'Restez connecté à la vie de votre ministère.'
+
+            ),
+
+            markAllButton
+
+        );
+
+        list = makeElement(
+            'div',
+            'notification-list'
+        );
+
+        const footer = makeElement(
+
+            'div',
+
+            'notification-footer',
+
+            'Worship Team of GCOG • Notifications récentes'
+
+        );
+
+        panel.append(
+
+            heading,
+
+            list,
+
+            footer
+
+        );
+
+        wrapper.append(
+
+            bell,
+
+            panel
+
+        );
+
+        logout.before(actions);
+
+        actions.append(
+
+            wrapper,
+
+            logout
+
+        );
+
+        logout.setAttribute(
+            'aria-label',
+            'Déconnexion'
+        );
+
+        bell.addEventListener(
+
+            'click',
+
+            toggleNotificationPanel
+
+        );
+
+        document.addEventListener('click', event => {
+
+            if (
+
+                !panel.hidden &&
+
+                !wrapper.contains(event.target)
+
+            ) {
+
+                closeNotificationPanel();
+
+            }
+
+        });
+
+        document.addEventListener('keydown', event => {
+
+            if (
+                event.key === 'Escape' &&
+                !panel.hidden
+            ) {
+
+                closeNotificationPanel();
+
+                bell.focus();
+
+            }
+
+        });
+
+        showNotificationMessage(
+
+            'Chargement de vos notifications...',
+
+            'bell'
+
+        );
+
+        refreshIcons();
+
+    }
+
+
+    /* INITIALIZE AFTER MEMBER AUTHENTICATION */
+
+    let notificationStarted = false;
+
+    async function initializeNotifications() {
+
+        if (notificationStarted) return;
+
+        notificationStarted = true;
+
+        try {
+
+            const {
+
+                data: { user },
+
+                error
+
+            } = await db.auth.getUser();
+
+            if (error || !user) return;
+
+            notificationUserId = user.id;
+
+            createNotificationCenter();
+
+            await loadNotifications();
+
+            setInterval(() => {
+
+                if (!document.hidden) {
+
+                    loadNotifications();
+
+                }
+
+            }, 30000);
+
+            window.addEventListener(
+
+                'focus',
+
+                loadNotifications
+
+            );
+
+            document.addEventListener(
+
+                'visibilitychange',
+
+                () => {
+
+                    if (!document.hidden) {
+
+                        loadNotifications();
+
+                    }
+
+                }
+
+            );
+
+        } catch (error) {
+
+            console.error(
+                'Notification initialization:',
+                error
+            );
+
+        }
+
+    }
+
+
+    /* WAIT FOR MEMBER PAGE */
+
+    const memberPage = document.getElementById(
+        'memberPage'
+    );
+
+    if (memberPage.hidden) {
+
+        const observer = new MutationObserver(() => {
+
+            if (!memberPage.hidden) {
+
+                observer.disconnect();
+
+                initializeNotifications();
+
+            }
+
+        });
+
+        observer.observe(memberPage, {
+
+            attributes: true,
+
+            attributeFilter: ['hidden']
+
+        });
+
+    } else {
+
+        initializeNotifications();
+
+    }
+
+})();
+
+</script>
 </body>
 </html>
