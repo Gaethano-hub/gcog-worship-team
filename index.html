@@ -1531,6 +1531,45 @@ document.querySelectorAll('#navigation a').forEach(link => {
 });
 
 </script>
+<script>
 
+(() => {
+
+    const modules = document.querySelector('.modules');
+
+    if(!modules || document.getElementById('growthAdminCard')) return;
+
+    const card = document.createElement('button');
+
+    card.id = 'growthAdminCard';
+
+    card.className = 'module glass';
+
+    card.type = 'button';
+
+    card.innerHTML = `
+        <i data-lucide="graduation-cap"></i>
+
+        <h3>Foi & Croissance</h3>
+
+        <p>
+            Gérez les lectures bibliques, les formations
+            et les moments marquants de l'année.
+        </p>
+    `;
+
+    card.addEventListener('click',() => {
+
+        location.href = 'croissance.html?from=admin';
+
+    });
+
+    modules.append(card);
+
+    if(window.lucide) lucide.createIcons();
+
+})();
+
+</script>
 </body>
 </html>
