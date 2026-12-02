@@ -1070,7 +1070,35 @@ dialog p {
         transparent 70%
     );
 }
+/* MOBILE AND DESKTOP PHOTO SLIDESHOW */
 
+.photo-one {
+    animation: firstPhoto 14s infinite !important;
+}
+
+.photo-two {
+    animation: secondPhoto 14s infinite !important;
+}
+
+.team-photo {
+    will-change: opacity;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+}
+
+@media(max-width: 850px) {
+    .team-photo {
+        -webkit-mask-composite: source-over;
+        mask-composite: add;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .photo-one,
+    .photo-two {
+        animation-timing-function: steps(1, end) !important;
+    }
+}
 </style>
 </head>
 
