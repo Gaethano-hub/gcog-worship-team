@@ -897,23 +897,25 @@ function loadInspiration() {
 
 function startPhotos() {
 
-  const photos = document.querySelectorAll('.photo');
+    const photos = document.querySelectorAll('.photo');
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return;
-  }
+    if (photos.length < 2) return;
 
-  let current = 0;
+    let current = 0;
 
-  setInterval(() => {
+    photos.forEach((photo, index) => {
+        photo.classList.toggle('active', index === 0);
+    });
 
-    photos[current].classList.remove('active');
+    setInterval(() => {
 
-    current = (current + 1) % photos.length;
+        photos[current].classList.remove('active');
 
-    photos[current].classList.add('active');
+        current = (current + 1) % photos.length;
 
-  }, 7000);
+        photos[current].classList.add('active');
+
+    }, 7000);
 }
 
 function comingSoon(title) {
