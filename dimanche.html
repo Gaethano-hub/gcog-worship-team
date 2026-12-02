@@ -2029,68 +2029,46 @@ function showError(error) {
 }
 
 /* BACKGROUND PHOTOS */
-
+    
 function startPhotos() {
 
-    const files=[
-        'dimanche-1.webp',
-        'dimanche-2.jpeg'
+    const photos = document.querySelectorAll(
+        '.background-photo'
+    );
+
+    if (!photos.length) return;
+
+    const images = [
+        './dimanche-1.webp',
+        './dimanche-2.jpeg'
     ];
 
-    const photos=[
-        document.querySelector('.photo-one'),
-        document.querySelector('.photo-two')
-    ];
+    photos.forEach((photo, index) => {
 
-    Promise.all(
-        files.map(src=>
-            new Promise(resolve=>{
+        photo.style.backgroundImage =
+            `url("${images[index]}")`;
 
-                const image=new Image();
+        photo.style.transition =
+            'opacity 2s ease-in-out';
 
-                image.onload=()=>resolve(true);
-
-                image.onerror=()=>resolve(false);
-
-                image.src=src;
-
-            })
-        )
-
-    ).then(results=>{
-
-        const available=photos.filter(
-            (_,i)=>results[i]
-        );
-
-        if(!available.length) return;
-
-        let index=0;
-
-        available[0].classList.add('active');
-
-        if(
-            available.length<2 ||
-            window.matchMedia(
-                '(prefers-reduced-motion: reduce)'
-            ).matches
-        ) return;
-
-        setInterval(()=>{
-
-            if(document.hidden) return;
-
-            available[index]
-                .classList.remove('active');
-
-            index=(index+1)%available.length;
-
-            available[index]
-                .classList.add('active');
-
-        },8500);
+        photo.style.opacity = '0';
 
     });
+
+    let current = 0;
+
+    photos[0].style.opacity = '0.60';
+
+    setInterval(() => {
+
+        photos[current].style.opacity = '0';
+
+        current = (current + 1) % photos.length;
+
+        photos[current].style.opacity = '0.60';
+
+    }, 7000);
+
 }
 
 /* LANGUAGE */
