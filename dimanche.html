@@ -6210,6 +6210,1015 @@ async function initialize() {
 initialize();
 
 </script>
+<script>
 
+/* ==========================================
+   GCOG AUTOMATIC FASHION INSPIRATION SYSTEM
+========================================== */
+
+let fashionLibrary = [];
+
+let fashionLibraryReady = false;
+
+let fashionLibraryPromise = null;
+
+const MAX_FASHION_MATCHES = 8;
+
+
+/* NORMALIZE COLOR AND PATTERN NAMES */
+
+function normalizeFashionTag(value) {
+
+    const tag = String(value || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[-_]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const aliases = {
+
+        'gray': 'grey',
+        'gris': 'grey',
+
+        'bordeaux': 'burgundy',
+        'burgendy': 'burgundy',
+        'burndy': 'burgundy',
+
+        'noir': 'black',
+        'blanc': 'white',
+        'creme': 'cream',
+
+        'bleu royal': 'royal blue',
+        'bleu marine': 'navy blue',
+        'navy': 'navy blue',
+
+        'bleu ciel': 'sky blue',
+        'light blue': 'sky blue',
+
+        'vert foret': 'forest green',
+        'vert olive': 'olive green',
+
+        'fuschia': 'fuchsia',
+        'fushia': 'fuchsia',
+
+        'or': 'gold',
+        'dore': 'gold',
+        'marron': 'brown',
+        'brun': 'brown',
+
+        'rouge': 'red',
+        'lavande': 'lavender',
+        'corail': 'coral',
+
+        'jaune moutarde': 'mustard yellow',
+        'mustard': 'mustard yellow',
+
+        'leopard print': 'leopard',
+        'cheetah print': 'cheetah',
+
+        'floral print': 'floral',
+        'carreaux': 'plaid'
+
+    };
+
+    return aliases[tag] || tag;
+
+}
+
+
+/* LOAD ALL FASHION PICTURES */
+
+async function loadFashionLibrary() {
+
+    if (fashionLibraryReady) {
+        return fashionLibrary;
+    }
+
+    if (fashionLibraryPromise) {
+        return fashionLibraryPromise;
+    }
+
+    fashionLibraryPromise = (async () => {
+
+        try {
+
+            const rows = await fetchAll(() =>
+
+                db.from('fashion_inspirations')
+                    .select('*')
+                    .order('id')
+
+            );
+
+            fashionLibrary = rows.filter(item =>
+
+                safeUrl(item.image_url) &&
+
+                ['men', 'women'].includes(
+                    item.gender
+                )
+
+            );
+
+            fashionLibraryReady = true;
+
+            console.log(
+                'Fashion library loaded:',
+                fashionLibrary.length,
+                'pictures'
+            );
+
+            return fashionLibrary;
+
+        } catch (error) {
+
+            console.error(
+                'Fashion library error:',
+                error
+            );
+
+            return [];
+
+        } finally {
+
+            fashionLibraryPromise = null;
+
+        }
+
+    })();
+
+    return fashionLibraryPromise;
+
+}
+
+
+/* GET SELECTED COLORS AND PATTERNS */
+
+function getFashionSelection(outfits) {
+
+    const selectedColors = [];
+
+    const selectedPatterns = [];
+
+    (outfits || []).forEach(item => {
+
+        const tag = normalizeFashionTag(
+
+            item.name_en || item.name_fr
+
+        );
+
+        if (!tag) return;
+
+        if (item.item_type === 'pattern') {
+
+            selectedPatterns.push(tag);
+
+        } else {
+
+            selectedColors.push(tag);
+
+        }
+
+    });
+
+    return {
+
+        colors: [...new Set(selectedColors)],
+
+        patterns: [...new Set(selectedPatterns)]
+
+    };
+
+}
+
+
+/* RELATED PATTERNS */
+
+function relatedFashionPattern(a, b) {
+
+    const animalPrints = [
+        'cheetah',
+        'leopard'
+    ];
+
+    return (
+
+        a !== b &&
+
+        animalPrints.includes(a) &&
+
+        animalPrints.includes(b)
+
+    );
+
+}
+
+
+/* CALCULATE MATCH QUALITY */
+
+function scoreFashionMatch(item, selection) {
+
+    const itemColors = (
+
+        item.color_tags || []
+
+    ).map(normalizeFashionTag);
+
+    const itemPatterns = (
+
+        item.pattern_tags || []
+
+    ).map(normalizeFashionTag);
+
+    const totalSelected =
+
+        selection.colors.length +
+
+        selection.patterns.length;
+
+    if (!totalSelected) {
+
+        return null;
+
+    }
+
+    let matchedColors = 0;
+
+    let matchedPatterns = 0;
+
+    let relatedPatterns = 0;
+
+    selection.colors.forEach(color => {
+
+        if (itemColors.includes(color)) {
+
+            matchedColors++;
+
+        }
+
+    });
+
+    selection.patterns.forEach(pattern => {
+
+        if (itemPatterns.includes(pattern)) {
+
+            matchedPatterns++;
+
+        } else if (
+
+            itemPatterns.some(value =>
+
+                relatedFashionPattern(
+                    pattern,
+                    value
+                )
+
+            )
+
+        ) {
+
+            relatedPatterns++;
+
+        }
+
+    });
+
+    const matchedTotal =
+
+        matchedColors +
+
+        matchedPatterns;
+
+    if (
+
+        matchedTotal === 0 &&
+
+        relatedPatterns === 0
+
+    ) {
+
+        return null;
+
+    }
+
+    const extraColors = itemColors.filter(
+
+        color => !selection.colors.includes(color)
+
+    ).length;
+
+    const extraPatterns = itemPatterns.filter(
+
+        pattern => !selection.patterns.includes(pattern)
+
+    ).length;
+
+    const exact =
+
+        matchedTotal === totalSelected &&
+
+        extraColors === 0 &&
+
+        extraPatterns === 0;
+
+    let score =
+
+        matchedColors * 100 +
+
+        matchedPatterns * 120 +
+
+        relatedPatterns * 35 -
+
+        extraColors * 12 -
+
+        extraPatterns * 15;
+
+    if (exact) {
+
+        score += 1000;
+
+    }
+
+    if (item.featured) {
+
+        score += 3;
+
+    }
+
+    return {
+
+        ...item,
+
+        score,
+
+        exact,
+
+        matchedColors,
+
+        matchedPatterns,
+
+        relatedPatterns
+
+    };
+
+}
+
+
+/* FIND BEST MATCHING OUTFITS */
+
+function findFashionMatches(outfits, gender) {
+
+    const selection = getFashionSelection(
+        outfits
+    );
+
+    if (
+
+        !selection.colors.length &&
+
+        !selection.patterns.length
+
+    ) {
+
+        return [];
+
+    }
+
+    const ranked = fashionLibrary
+
+        .filter(item => item.gender === gender)
+
+        .map(item =>
+
+            scoreFashionMatch(
+                item,
+                selection
+            )
+
+        )
+
+        .filter(Boolean)
+
+        .sort((a, b) =>
+
+            b.score - a.score
+
+        );
+
+    const exactMatches = ranked.filter(
+
+        item => item.exact
+
+    );
+
+    const results = exactMatches.length
+
+        ? exactMatches
+
+        : ranked;
+
+    const usedUrls = new Set();
+
+    return results
+
+        .filter(item => {
+
+            if (usedUrls.has(item.image_url)) {
+
+                return false;
+
+            }
+
+            usedUrls.add(item.image_url);
+
+            return true;
+
+        })
+
+        .slice(0, MAX_FASHION_MATCHES);
+
+}
+
+
+/* BUILD AUTOMATIC PHOTO GALLERY */
+
+function getAutomaticFashionImages(
+    outfits,
+    gender
+) {
+
+    return findFashionMatches(
+
+        outfits,
+        gender
+
+    ).map(item => ({
+
+        url: item.image_url,
+
+        caption:
+
+            tr(
+                item.title_fr,
+                item.title_en
+            ) +
+
+            ' • ' +
+
+            (
+
+                item.exact
+
+                    ? tr(
+                        'Correspondance exacte',
+                        'Exact match'
+                    )
+
+                    : tr(
+                        'Inspiration similaire',
+                        'Partial match'
+                    )
+
+            ),
+
+        automatic: true,
+
+        exact: item.exact
+
+    }));
+
+}
+
+
+/* AUTOMATIC FASHION STATUS */
+
+function createFashionStatus(images) {
+
+    const exact = images.some(
+
+        item => item.exact
+
+    );
+
+    const status = element(
+
+        'div',
+
+        'fashion-match-status ' +
+
+        (exact ? 'exact' : 'partial')
+
+    );
+
+    status.append(
+
+        icon(
+            exact
+                ? 'sparkles'
+                : 'palette'
+        ),
+
+        element(
+
+            'span',
+
+            '',
+
+            exact
+
+                ? tr(
+                    'Sélection automatique',
+                    'Automatically selected'
+                )
+
+                : tr(
+                    'Inspirations similaires',
+                    'Similar inspirations'
+                )
+
+        )
+
+    );
+
+    return status;
+
+}
+
+
+/* PRESERVE EXISTING INSPIRATION CARD */
+
+const originalFashionCard = inspirationCard;
+
+
+/* UPGRADE THE EXISTING CARD */
+
+inspirationCard = function(schedule, gender) {
+
+    const outfits = schedule.outfits || [];
+
+    const customImages = getInspirationImages(
+
+        schedule,
+        gender
+
+    );
+
+    const automaticImages =
+
+        getAutomaticFashionImages(
+
+            outfits,
+            gender
+
+        );
+
+    const usedUrls = new Set(
+
+        customImages.map(item => item.url)
+
+    );
+
+    const uniqueAutomaticImages =
+
+        automaticImages.filter(item =>
+
+            !usedUrls.has(item.url)
+
+        );
+
+    const combinedImages = [
+
+        ...customImages,
+
+        ...uniqueAutomaticImages
+
+    ];
+
+    const upgradedSchedule = {
+
+        ...schedule
+
+    };
+
+    const field = gender === 'men'
+
+        ? 'inspiration_men_images'
+
+        : 'inspiration_women_images';
+
+    upgradedSchedule[field] = combinedImages;
+
+    const card = originalFashionCard(
+
+        upgradedSchedule,
+        gender
+
+    );
+
+    const heading = card.querySelector(
+
+        '.inspiration-info'
+
+    );
+
+    if (
+
+        uniqueAutomaticImages.length &&
+
+        heading
+
+    ) {
+
+        heading.append(
+
+            createFashionStatus(
+                uniqueAutomaticImages
+            )
+
+        );
+
+    }
+
+    if (
+
+        customImages.length &&
+
+        heading
+
+    ) {
+
+        heading.append(
+
+            element(
+
+                'div',
+
+                'fashion-custom-label',
+
+                tr(
+
+                    'Photos personnalisées : ',
+
+                    'Custom photos: '
+
+                ) + customImages.length
+
+            )
+
+        );
+
+    }
+
+    if (
+
+        !combinedImages.length &&
+
+        outfits.length
+
+    ) {
+
+        const message = element(
+
+            'div',
+
+            'fashion-empty'
+
+        );
+
+        message.append(
+
+            icon('image'),
+
+            element(
+
+                'p',
+
+                '',
+
+                fashionLibraryReady
+
+                    ? tr(
+
+                        'Aucune photo correspondante pour cette palette. Consultez les conseils de tenue ci-dessous.',
+
+                        'No matching photo for this palette. See the styling suggestions below.'
+
+                    )
+
+                    : tr(
+
+                        'Chargement des inspirations...',
+
+                        'Loading outfit inspirations...'
+
+                    )
+
+            )
+
+        );
+
+        if (heading) {
+
+            heading.after(message);
+
+        } else {
+
+            card.append(message);
+
+        }
+
+    }
+
+    return card;
+
+};
+
+
+/* LOAD FASHION LIBRARY WITH PAGE DATA */
+
+const originalFashionLoadData = loadData;
+
+loadData = async function() {
+
+    await originalFashionLoadData();
+
+    await loadFashionLibrary();
+
+};
+
+
+/* UPDATE ADMIN INSTRUCTIONS */
+
+function updateFashionInstructions() {
+
+    const notice = document.querySelector(
+
+        '#menImagesEditor'
+
+    )?.closest('.form-section')
+
+        ?.querySelector('.notice');
+
+    if (!notice) return;
+
+    notice.dataset.fr =
+
+        'Les inspirations vestimentaires sont sélectionnées automatiquement selon les couleurs et motifs choisis. Vous pouvez également ajouter vos propres photos.';
+
+    notice.dataset.en =
+
+        'Outfit inspirations are automatically selected according to your chosen colors and patterns. You can also add your own photos.';
+
+    notice.textContent = notice.dataset[language];
+
+}
+
+
+/* LUXURY FASHION DESIGN */
+
+const fashionStyle = document.createElement(
+
+    'style'
+
+);
+
+fashionStyle.textContent = `
+
+.fashion-match-status {
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:8px 12px;
+
+    margin-top:12px;
+
+    border-radius:30px;
+
+    font-size:10px;
+
+    font-weight:600;
+
+    line-height:1.5;
+
+    letter-spacing:.4px;
+
+}
+
+.fashion-match-status svg {
+
+    width:15px;
+
+    height:15px;
+
+}
+
+.fashion-match-status.exact {
+
+    color:#bce5ca;
+
+    background:rgba(70,145,100,.14);
+
+    border:1px solid rgba(155,220,180,.35);
+
+}
+
+.fashion-match-status.partial {
+
+    color:#e7ce9c;
+
+    background:rgba(212,180,119,.10);
+
+    border:1px solid rgba(212,180,119,.35);
+
+}
+
+.fashion-custom-label {
+
+    color:var(--muted);
+
+    font-size:11px;
+
+    margin-top:12px;
+
+}
+
+.fashion-empty {
+
+    padding:30px 20px;
+
+    text-align:center;
+
+    color:var(--muted);
+
+    border-top:1px solid #ffffff15;
+
+    border-bottom:1px solid #ffffff15;
+
+    background:linear-gradient(
+
+        145deg,
+
+        #ffffff08,
+
+        #ffffff02
+
+    );
+
+}
+
+.fashion-empty svg {
+
+    width:32px;
+
+    height:32px;
+
+    color:var(--gold);
+
+}
+
+.fashion-empty p {
+
+    font-size:12px;
+
+    line-height:1.8;
+
+}
+
+.lookbook-slide img {
+
+    object-fit:contain;
+
+    background:linear-gradient(
+
+        145deg,
+
+        #eae5dc,
+
+        #d6cfc3
+
+    );
+
+    border:1px solid #ffffff55;
+
+    box-shadow:
+
+        0 8px 25px #0003,
+
+        inset 0 1px 2px #ffffff55;
+
+}
+
+.lookbook-slide figcaption {
+
+    color:var(--ivory);
+
+    font-size:11px;
+
+    padding:14px 8px;
+
+}
+
+.inspiration {
+
+    background:linear-gradient(
+
+        135deg,
+
+        #ffffff19,
+
+        #ffffff04,
+
+        #d4b47709
+
+    );
+
+}
+
+`;
+
+document.head.appendChild(fashionStyle);
+
+
+/* INITIALIZE AUTOMATIC FASHION SYSTEM */
+
+async function initializeFashionSystem() {
+
+    updateFashionInstructions();
+
+    await loadFashionLibrary();
+
+    if (!$('app').hidden) {
+
+        if (activeTab === 'current') {
+
+            await renderCurrent();
+
+        }
+
+        if (
+
+            isAdmin &&
+
+            !$('editorPanel').hidden
+
+        ) {
+
+            renderLivePreview();
+
+        }
+
+        icons();
+
+    }
+
+}
+
+
+/* WAIT FOR EXISTING AUTHENTICATION */
+
+const fashionStartupObserver =
+
+    new MutationObserver(() => {
+
+        if (!$('app').hidden) {
+
+            fashionStartupObserver.disconnect();
+
+            initializeFashionSystem();
+
+        }
+
+    });
+
+if ($('app').hidden) {
+
+    fashionStartupObserver.observe(
+
+        $('app'),
+
+        {
+
+            attributes: true,
+
+            attributeFilter: ['hidden']
+
+        }
+
+    );
+
+} else {
+
+    initializeFashionSystem();
+
+}
+
+</script>
 </body>
 </html>
