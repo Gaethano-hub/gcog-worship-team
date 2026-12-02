@@ -3849,5 +3849,45 @@ if (sundayMemberPage.hidden) {
 })();
 
 </script>
+  <script>
+
+(() => {
+
+    const menu = document.querySelector('.menu');
+
+    if (!menu || document.getElementById('communityCard')) return;
+
+    const card = document.createElement('button');
+
+    card.id = 'communityCard';
+
+    card.className = 'menu-item';
+
+    card.type = 'button';
+
+    card.innerHTML = `
+        <i data-lucide="messages-square"></i>
+
+        <h3>Notre communauté</h3>
+
+        <p>
+            Sondages, boîte à idées et mur de reconnaissance.
+            Grandissons ensemble.
+        </p>
+    `;
+
+    card.addEventListener('click', () => {
+
+        location.href = 'communaute.html';
+
+    });
+
+    menu.append(card);
+
+    if (window.lucide) lucide.createIcons();
+
+})();
+
+</script>
 </body>
 </html>
