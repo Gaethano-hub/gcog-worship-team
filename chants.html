@@ -1161,17 +1161,13 @@ footer p {
                 </p>
 
                <div class="hymn-links">
+<a class="gold-button"
+   href="https://cesperance.com/book/chant-desperance">
 
-    <a class="gold-button"
-       href="https://www.cesperance.com/"
-       target="_blank"
-       rel="noopener noreferrer">
+    <i data-lucide="book-open"></i>
+    Rechercher un cantique en ligne
 
-        <i data-lucide="book-open"></i>
-        Consulter les cantiques en ligne
-
-    </a>
-
+</a>
     <a class="small-button"
        href="https://apps.apple.com/us/app/chants-desperance-tunes/id776053949">
 
@@ -1319,7 +1315,8 @@ const SUPABASE_KEY =
 
 const $ = id => document.getElementById(id);
 
-const HYMN_WEBSITE = 'https://www.cesperance.com/';
+const HYMN_WEBSITE =
+    'https://cesperance.com/book/chant-desperance';
 
 let db = null;
 let isAdmin = false;
