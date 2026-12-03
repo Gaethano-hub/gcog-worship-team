@@ -3945,5 +3945,419 @@ if (sundayMemberPage.hidden) {
 
 </script>
   <script src="./pwa.js"></script>
+  <style>
+.push-settings {
+    padding: 16px 22px;
+    border-bottom: 1px solid rgba(212,180,119,.2);
+}
+
+.push-settings-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(212,180,119,.5);
+    border-radius: 9px;
+    background: rgba(212,180,119,.12);
+    color: #d4b477;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.push-settings-button:hover {
+    background: rgba(212,180,119,.22);
+}
+
+.push-settings-button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.push-settings-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.push-settings-status {
+    margin-top: 9px;
+    color: #b9ccca;
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+}
+</style>
+
+<script
+    src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"
+    defer>
+</script>
+
+<script>
+(function () {
+
+    window.OneSignalDeferred =
+        window.OneSignalDeferred || [];
+
+    let pushStarted = false;
+
+    async function initializePushNotifications() {
+
+        if (pushStarted) return;
+
+        const panel = document.getElementById(
+            'notificationPanel'
+        );
+
+        if (!panel) return;
+
+        pushStarted = true;
+
+        const settings = document.createElement('div');
+
+        settings.className = 'push-settings';
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+
+        button.className = 'push-settings-button';
+
+        button.disabled = true;
+
+        button.textContent = 'Chargement des notifications...';
+
+        const status = document.createElement('p');
+
+        status.className = 'push-settings-status';
+
+        settings.append(button, status);
+
+        const heading = panel.querySelector(
+            '.notification-heading'
+        );
+
+        if (heading) {
+
+            heading.after(settings);
+
+        } else {
+
+            panel.prepend(settings);
+
+        }
+
+        const isIOS =
+            /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (
+                navigator.platform === 'MacIntel' &&
+                navigator.maxTouchPoints > 1
+            );
+
+        const standalone =
+            window.matchMedia(
+                '(display-mode: standalone)'
+            ).matches ||
+            navigator.standalone === true;
+
+        if (isIOS && !standalone) {
+
+            button.textContent =
+                'Notifications sur iPhone';
+
+            status.textContent =
+                'Ajoutez notre application à votre écran d’accueil, puis ouvrez-la pour activer les notifications.';
+
+            return;
+
+        }
+
+        const {
+            data: { user },
+            error: userError
+        } = await db.auth.getUser();
+
+        if (userError || !user) {
+
+            status.textContent =
+                'Veuillez vous reconnecter.';
+
+            return;
+
+        }
+
+        const { data: profile, error: profileError } =
+            await db
+                .from('profiles')
+                .select('status')
+                .eq('id', user.id)
+                .single();
+
+        if (
+            profileError ||
+            profile?.status !== 'approved'
+        ) {
+
+            return;
+
+        }
+
+        window.OneSignalDeferred.push(
+            async function (OneSignal) {
+
+                try {
+
+                    await OneSignal.init({
+
+                        appId:
+                            "b833e77e-1896-4366-9a95-e4120ae25198",
+
+                        serviceWorkerPath:
+                            "/gcog-worship-team/push/OneSignalSDKWorker.js",
+
+                        serviceWorkerUpdaterPath:
+                            "/gcog-worship-team/push/OneSignalSDKUpdaterWorker.js",
+
+                        serviceWorkerParam: {
+
+                            scope:
+                                "/gcog-worship-team/push/"
+
+                        },
+
+                        autoResubscribe: false,
+
+                        notifyButton: {
+
+                            enable: false
+
+                        }
+
+                    });
+
+                    if (
+                        !OneSignal.Notifications
+                            .isPushSupported()
+                    ) {
+
+                        button.textContent =
+                            'Notifications indisponibles';
+
+                        status.textContent =
+                            'Votre navigateur ne prend pas en charge les notifications push.';
+
+                        return;
+
+                    }
+
+                    // Testing only:
+                    // Secure member identification
+                    // will be added through Supabase.
+
+                    function updatePushStatus() {
+
+                        const enabled =
+                            OneSignal.User
+                                .PushSubscription.optedIn;
+
+                        const denied =
+                            OneSignal.Notifications
+                                .permissionNative === 'denied';
+
+                        button.replaceChildren();
+
+                        const icon =
+                            document.createElement('i');
+
+                        icon.setAttribute(
+
+                            'data-lucide',
+
+                            enabled
+                                ? 'bell-off'
+                                : 'bell-ring'
+
+                        );
+
+                        const label =
+                            document.createElement('span');
+
+                        label.textContent = enabled
+
+                            ? 'Désactiver les notifications'
+
+                            : 'Activer les notifications';
+
+                        button.append(icon, label);
+
+                        button.disabled = denied;
+
+                        if (denied) {
+
+                            status.textContent =
+                                'Les notifications sont bloquées. Vérifiez les réglages de votre appareil.';
+
+                        } else {
+
+                            status.textContent = enabled
+
+                                ? 'Les notifications sur cet appareil sont activées.'
+
+                                : 'Recevez les rappels et annonces directement sur votre appareil.';
+
+                        }
+
+                        if (window.lucide) {
+
+                            lucide.createIcons();
+
+                        }
+
+                    }
+
+                    button.addEventListener(
+                        'click',
+                        async function () {
+
+                            button.disabled = true;
+
+                            try {
+
+                                if (
+                                    OneSignal.User
+                                        .PushSubscription.optedIn
+                                ) {
+
+                                    await OneSignal.User
+                                        .PushSubscription
+                                        .optOut();
+
+                                } else {
+
+                                    if (
+                                        !OneSignal.Notifications
+                                            .permission
+                                    ) {
+
+                                        await OneSignal
+                                            .Notifications
+                                            .requestPermission();
+
+                                    }
+
+                                    if (
+                                        OneSignal.Notifications
+                                            .permission
+                                    ) {
+
+                                        await OneSignal.User
+                                            .PushSubscription
+                                            .optIn();
+
+                                    }
+
+                                }
+
+                                updatePushStatus();
+
+                            } catch (error) {
+
+                                console.error(
+                                    'Push subscription error:',
+                                    error
+                                );
+
+                                button.disabled = false;
+
+                                status.textContent =
+                                    'Impossible de modifier les notifications. Veuillez réessayer.';
+
+                            }
+
+                        }
+                    );
+
+                    OneSignal.User.PushSubscription
+                        .addEventListener(
+
+                            'change',
+
+                            updatePushStatus
+
+                        );
+
+                    OneSignal.Notifications
+                        .addEventListener(
+
+                            'permissionChange',
+
+                            updatePushStatus
+
+                        );
+
+                    updatePushStatus();
+
+                } catch (error) {
+
+                    console.error(
+                        'OneSignal error:',
+                        error
+                    );
+
+                    button.textContent =
+                        'Notifications indisponibles';
+
+                    status.textContent =
+                        'Le service est temporairement indisponible.';
+
+                }
+
+            }
+        );
+
+    }
+
+    const pushObserver = new MutationObserver(
+        function () {
+
+            if (
+                document.getElementById(
+                    'notificationPanel'
+                )
+            ) {
+
+                pushObserver.disconnect();
+
+                initializePushNotifications();
+
+            }
+
+        }
+    );
+
+    if (
+        document.getElementById('notificationPanel')
+    ) {
+
+        initializePushNotifications();
+
+    } else {
+
+        pushObserver.observe(document.body, {
+
+            childList: true,
+
+            subtree: true
+
+        });
+
+    }
+
+})();
+</script>
 </body>
 </html>
