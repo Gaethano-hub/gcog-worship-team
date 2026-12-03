@@ -12,7 +12,6 @@
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <style>
-
 :root {
     --teal: #103b40;
     --dark: #08292e;
@@ -209,11 +208,9 @@ main::before {
         0 10px 30px rgba(0,0,0,.18);
 }
 
-/* NAVIGATION TABS */
-
 .tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0,1fr));
     gap: 15px;
     margin-bottom: 40px;
 }
@@ -342,7 +339,7 @@ textarea {
 
 .content-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 18px;
 }
 
@@ -447,7 +444,7 @@ summary {
     font-size: 11px;
     font-weight: 600;
     color: var(--gold);
-    margin-top: 15px;
+    margin: 15px 12px 0 0;
 }
 
 .resource-link svg {
@@ -482,8 +479,6 @@ summary {
     color: #ffb5b5;
     border-color: rgba(255,120,120,.3);
 }
-
-/* SUNDAY PROGRAM */
 
 .program-card {
     padding: 30px;
@@ -583,10 +578,56 @@ summary {
     line-height: 1.8;
 }
 
-/* EDITING DIALOG */
+.hymn-banner {
+    text-align: center;
+    padding: 45px 25px;
+    margin-bottom: 25px;
+    border-color: rgba(212,180,119,.5);
+}
+
+.hymn-banner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px,6vw,60px);
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.hymn-banner p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.hymn-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.hymn-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+}
+
+.hymn-links svg {
+    width: 18px;
+    height: 18px;
+}
+
+.hymn-reference {
+    color: var(--gold) !important;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 12px 0;
+}
 
 dialog {
-    width: min(650px, 94vw);
+    width: min(650px,94vw);
     max-height: 90vh;
     margin: auto;
     padding: 30px;
@@ -626,7 +667,7 @@ dialog::backdrop {
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 18px;
 }
 
@@ -676,6 +717,7 @@ dialog::backdrop {
     background: rgba(100,200,150,.1);
     border: 1px solid rgba(100,200,150,.35);
     color: #c1efd7;
+    overflow-wrap: anywhere;
 }
 
 .message.error {
@@ -753,8 +795,7 @@ footer p {
     line-height: 2;
 }
 
-@media(max-width: 750px) {
-
+@media(max-width:750px) {
     header {
         padding: 12px 4%;
     }
@@ -783,7 +824,8 @@ footer p {
     }
 
     .tabs {
-        gap: 8px;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
     }
 
     .tab {
@@ -791,7 +833,7 @@ footer p {
     }
 
     .tab h3 {
-        font-size: 19px;
+        font-size: 21px;
     }
 
     .tab p {
@@ -826,54 +868,46 @@ footer p {
         font-size: 16px;
     }
 
+    .hymn-banner {
+        padding: 30px 18px;
+    }
+
+    .hymn-links a {
+        width: 100%;
+    }
 }
 
-@media(prefers-reduced-motion: reduce) {
-
+@media(prefers-reduced-motion:reduce) {
     * {
         animation: none !important;
         transition: none !important;
     }
-
 }
-
 </style>
 </head>
 
 <body>
 
 <div class="loading" id="loading">
-
     <div class="spinner"></div>
-
     <span>CHARGEMENT DE VOTRE ESPACE MUSICAL</span>
-
 </div>
 
 <div id="musicPage" hidden>
 
 <header>
-
     <div class="brand">
-
         <img src="logo.png" alt="GCOG">
-
         <div>
             <h2>Worship Team of GCOG</h2>
             <span>Espace Membre</span>
         </div>
-
     </div>
 
-    <a href="membre.html"
-       class="back-button"
-       id="backLink">
-
+    <a href="membre.html" class="back-button" id="backLink">
         <i data-lucide="arrow-left"></i>
         Retour
-
     </a>
-
 </header>
 
 <main>
@@ -903,64 +937,67 @@ footer p {
 
         <nav class="tabs" aria-label="Espace musical">
 
-            <button class="glass tab active"
+            <button type="button"
+                    class="glass tab active"
                     data-tab="library"
                     aria-pressed="true">
 
                 <i data-lucide="library"></i>
-
                 <h3>Répertoire musical</h3>
-
                 <p>Nos chants et nos louanges</p>
 
             </button>
 
-            <button class="glass tab"
+            <button type="button"
+                    class="glass tab"
                     data-tab="programs"
                     aria-pressed="false">
 
                 <i data-lucide="list-music"></i>
-
                 <h3>Programme du dimanche</h3>
-
                 <p>Préparons le prochain culte</p>
 
             </button>
 
-            <button class="glass tab"
+            <button type="button"
+                    class="glass tab"
                     data-tab="rehearsals"
                     aria-pressed="false">
 
                 <i data-lucide="headphones"></i>
-
                 <h3>Espace répétition</h3>
-
                 <p>Apprendre et progresser ensemble</p>
+
+            </button>
+
+            <button type="button"
+                    class="glass tab"
+                    data-tab="hymns"
+                    aria-pressed="false">
+
+                <i data-lucide="book-open"></i>
+                <h3>Chants d’Espérance</h3>
+                <p>Notre recueil de cantiques</p>
 
             </button>
 
         </nav>
 
-        <div class="message"
-             id="pageMessage"
+        <div id="pageMessage"
+             class="message"
              role="status"
              hidden>
         </div>
-
-        <!-- REPERTOIRE MUSICAL -->
 
         <section id="library">
 
             <div class="section-heading">
 
                 <div>
-
                     <div class="eyebrow">
                         Notre bibliothèque
                     </div>
-
                     <h2>Répertoire musical</h2>
-
                 </div>
 
                 <button class="gold-button admin-only"
@@ -968,7 +1005,6 @@ footer p {
                         hidden>
 
                     <i data-lucide="plus"></i>
-
                     Ajouter un chant
 
                 </button>
@@ -1021,26 +1057,19 @@ footer p {
 
             </div>
 
-            <div class="content-grid"
-                 id="songList">
-            </div>
+            <div class="content-grid" id="songList"></div>
 
         </section>
-
-        <!-- PROGRAMME DU DIMANCHE -->
 
         <section id="programs" hidden>
 
             <div class="section-heading">
 
                 <div>
-
                     <div class="eyebrow">
                         Ensemble dans l'adoration
                     </div>
-
                     <h2>Programme du dimanche</h2>
-
                 </div>
 
                 <button class="gold-button admin-only"
@@ -1048,7 +1077,6 @@ footer p {
                         hidden>
 
                     <i data-lucide="plus"></i>
-
                     Nouveau programme
 
                 </button>
@@ -1059,20 +1087,15 @@ footer p {
 
         </section>
 
-        <!-- ESPACE REPETITION -->
-
         <section id="rehearsals" hidden>
 
             <div class="section-heading">
 
                 <div>
-
                     <div class="eyebrow">
                         Grandissons ensemble
                     </div>
-
                     <h2>Espace répétition</h2>
-
                 </div>
 
                 <button class="gold-button admin-only"
@@ -1080,7 +1103,6 @@ footer p {
                         hidden>
 
                     <i data-lucide="plus"></i>
-
                     Ajouter une ressource
 
                 </button>
@@ -1112,9 +1134,103 @@ footer p {
 
             </div>
 
-            <div class="content-grid"
-                 id="resourceList">
+            <div class="content-grid" id="resourceList"></div>
+
+        </section>
+
+        <section id="hymns" hidden>
+
+            <div class="glass hymn-banner">
+
+                <div class="hero-icon">
+                    <i data-lucide="book-open"></i>
+                </div>
+
+                <div class="eyebrow">
+                    Notre héritage musical
+                </div>
+
+                <h2>Chants d’Espérance</h2>
+
+                <div class="gold-line"></div>
+
+                <p>
+                    Retrouvez vos cantiques en français
+                    et en créole. Préparons nos voix
+                    et nos cœurs pour glorifier Dieu.
+                </p>
+
+                <div class="hymn-links">
+
+                    <a class="gold-button"
+                       href="https://www.cesperance.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i data-lucide="book-open"></i>
+                        Consulter les cantiques en ligne
+
+                    </a>
+
+                    <a class="small-button"
+                       href="https://apps.apple.com/us/search?term=Chants%20Esperance%20Eznetsoft"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i data-lucide="smartphone"></i>
+                        Rechercher sur iPhone
+
+                    </a>
+
+                    <a class="small-button"
+                       href="https://play.google.com/store/search?q=Chants%20Esperance%20Eznetsoft&c=apps"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i data-lucide="smartphone"></i>
+                        Rechercher sur Android
+
+                    </a>
+
+                </div>
+
+                <p style="margin-top:20px;font-size:11px">
+                    La bibliothèque en ligne est un service externe.
+                    Les applications sont disponibles séparément.
+                </p>
+
             </div>
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="eyebrow">
+                        Notre sélection
+                    </div>
+                    <h2>Nos cantiques</h2>
+                </div>
+
+                <button class="gold-button admin-only"
+                        id="addHymn"
+                        hidden>
+
+                    <i data-lucide="plus"></i>
+                    Ajouter un cantique
+
+                </button>
+
+            </div>
+
+            <div class="glass toolbar">
+
+                <input type="search"
+                       id="hymnSearch"
+                       placeholder="Numéro, titre ou recueil..."
+                       aria-label="Rechercher un cantique">
+
+            </div>
+
+            <div class="content-grid" id="hymnList"></div>
 
         </section>
 
@@ -1153,8 +1269,6 @@ footer p {
 
 </div>
 
-<!-- ADMIN EDITOR -->
-
 <dialog id="editor">
 
     <div class="dialog-heading">
@@ -1165,9 +1279,7 @@ footer p {
                 class="close-button"
                 id="closeEditor"
                 aria-label="Fermer">
-
             &times;
-
         </button>
 
     </div>
@@ -1180,26 +1292,20 @@ footer p {
 
     <form id="editorForm">
 
-        <div class="form-grid"
-             id="editorFields">
-        </div>
+        <div class="form-grid" id="editorFields"></div>
 
         <div class="form-footer">
 
             <button type="button"
                     class="small-button"
                     id="cancelEditor">
-
                 Annuler
-
             </button>
 
             <button type="submit"
                     class="gold-button"
                     id="saveButton">
-
                 Enregistrer
-
             </button>
 
         </div>
@@ -1216,22 +1322,20 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
     'sb_publishable_Soze6IRzsi5XNKH42uLnJA_sLRPx_wq';
 
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
 const $ = id => document.getElementById(id);
 
+const HYMN_WEBSITE = 'https://www.cesperance.com/';
+
+let db = null;
 let isAdmin = false;
+let saving = false;
+let editorState = null;
+let dataReady = false;
 
 let songs = [];
 let programs = [];
 let programSongs = [];
 let resources = [];
-
-let editorState = null;
-let saving = false;
 
 const categories = [
     'Louange',
@@ -1257,19 +1361,19 @@ const tableNames = {
     resource: 'rehearsal_resources'
 };
 
-/* HELPERS */
-
 function refreshIcons() {
-
-    if (window.lucide) {
-        lucide.createIcons();
+    try {
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    } catch (error) {
+        console.warn('Icons:', error);
     }
-
 }
 
-function element(tag, className, text) {
+function element(tagName, className, text) {
 
-    const node = document.createElement(tag);
+    const node = document.createElement(tagName);
 
     if (className) {
         node.className = className;
@@ -1280,7 +1384,6 @@ function element(tag, className, text) {
     }
 
     return node;
-
 }
 
 function icon(name) {
@@ -1290,7 +1393,6 @@ function icon(name) {
     node.setAttribute('data-lucide', name);
 
     return node;
-
 }
 
 function normalize(value) {
@@ -1300,19 +1402,25 @@ function normalize(value) {
         .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()
         .trim();
-
 }
 
 function localDate() {
 
-    const date = new Date();
+    const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).formatToParts(new Date());
+
+    const get = type =>
+        parts.find(part => part.type === type).value;
 
     return [
-        date.getFullYear(),
-        String(date.getMonth() + 1).padStart(2, '0'),
-        String(date.getDate()).padStart(2, '0')
+        get('year'),
+        get('month'),
+        get('day')
     ].join('-');
-
 }
 
 function formatDate(value) {
@@ -1331,7 +1439,6 @@ function formatDate(value) {
         month: 'long',
         year: 'numeric'
     });
-
 }
 
 function safeUrl(value) {
@@ -1346,15 +1453,12 @@ function safeUrl(value) {
             url.protocol === 'https:' ||
             url.protocol === 'http:'
         ) {
-
             return url.href;
-
         }
 
     } catch (error) {}
 
     return null;
-
 }
 
 function showMessage(text, error = false) {
@@ -1362,11 +1466,8 @@ function showMessage(text, error = false) {
     const box = $('pageMessage');
 
     box.textContent = text;
-
     box.classList.toggle('error', error);
-
     box.hidden = false;
-
 }
 
 function actionButton(label, handler, danger = false) {
@@ -1382,13 +1483,10 @@ function actionButton(label, handler, danger = false) {
     button.addEventListener('click', handler);
 
     return button;
-
 }
 
 function tag(text) {
-
     return element('span', 'tag', text);
-
 }
 
 function externalLink(label, url, iconName) {
@@ -1400,9 +1498,7 @@ function externalLink(label, url, iconName) {
     const link = element('a', 'resource-link');
 
     link.href = validUrl;
-
     link.target = '_blank';
-
     link.rel = 'noopener noreferrer';
 
     link.append(
@@ -1412,7 +1508,6 @@ function externalLink(label, url, iconName) {
     );
 
     return link;
-
 }
 
 function emptyState(container, title, description) {
@@ -1426,7 +1521,6 @@ function emptyState(container, title, description) {
     );
 
     container.appendChild(box);
-
 }
 
 function cardHeader(iconName, title, subtitle) {
@@ -1448,19 +1542,54 @@ function cardHeader(iconName, title, subtitle) {
     top.append(symbol, text);
 
     return top;
+}
 
+function addDetails(container, label, content) {
+
+    if (!content) return;
+
+    const details = element('details');
+
+    details.append(
+        element('summary', '', label),
+        element('div', 'lyrics', content)
+    );
+
+    container.appendChild(details);
+}
+
+function addLink(container, label, url, iconName) {
+
+    const link = externalLink(label, url, iconName);
+
+    if (link) {
+        container.appendChild(link);
+    }
+}
+
+function errorText(error) {
+
+    return error && error.message
+        ? String(error.message)
+        : 'Une erreur est survenue.';
 }
 
 /* NAVIGATION */
 
 function openTab(name) {
 
-    ['library', 'programs', 'rehearsals']
-        .forEach(section => {
+    const sections = [
+        'library',
+        'programs',
+        'rehearsals',
+        'hymns'
+    ];
 
-            $(section).hidden = section !== name;
+    if (!sections.includes(name)) return;
 
-        });
+    sections.forEach(section => {
+        $(section).hidden = section !== name;
+    });
 
     document.querySelectorAll('.tab')
         .forEach(button => {
@@ -1476,17 +1605,18 @@ function openTab(name) {
 
         });
 
-    $('pageMessage').hidden = true;
+    if (dataReady) {
+        $('pageMessage').hidden = true;
+    }
 
+    refreshIcons();
 }
 
 document.querySelectorAll('.tab')
     .forEach(button => {
 
         button.addEventListener('click', () => {
-
             openTab(button.dataset.tab);
-
         });
 
     });
@@ -1496,7 +1626,6 @@ document.querySelectorAll('.tab')
 async function fetchAll(table) {
 
     const results = [];
-
     let offset = 0;
 
     const pageSize = 500;
@@ -1509,7 +1638,13 @@ async function fetchAll(table) {
             .order('id')
             .range(offset, offset + pageSize - 1);
 
-        if (error) throw error;
+        if (error) {
+
+            throw new Error(
+                table + ' : ' + errorText(error)
+            );
+
+        }
 
         const batch = data || [];
 
@@ -1518,50 +1653,50 @@ async function fetchAll(table) {
         if (batch.length < pageSize) break;
 
         offset += pageSize;
-
     }
 
     return results;
-
 }
 
 async function loadData() {
 
-    [
-        songs,
-        programs,
-        programSongs,
-        resources
-    ] = await Promise.all([
-
+    const result = await Promise.all([
         fetchAll('songs'),
-
         fetchAll('worship_programs'),
-
         fetchAll('program_songs'),
-
         fetchAll('rehearsal_resources')
-
     ]);
+
+    songs = result[0];
+    programs = result[1];
+    programSongs = result[2];
+    resources = result[3];
 
     songs.sort((a, b) =>
 
         Number(b.favorite) - Number(a.favorite) ||
 
-        a.title.localeCompare(b.title, 'fr')
+        String(a.title || '').localeCompare(
+            String(b.title || ''),
+            'fr'
+        )
 
     );
 
+    dataReady = true;
+
     updateLanguageFilter();
-
     renderSongs();
-
     renderPrograms();
-
     renderResources();
+    renderHymns();
+
+    document.querySelectorAll('.admin-only')
+        .forEach(node => {
+            node.hidden = !isAdmin;
+        });
 
     refreshIcons();
-
 }
 
 function updateLanguageFilter() {
@@ -1571,10 +1706,7 @@ function updateLanguageFilter() {
     const previous = select.value;
 
     const languages = [...new Set(
-
-        songs.map(song => song.language)
-            .filter(Boolean)
-
+        songs.map(song => song.language).filter(Boolean)
     )].sort((a, b) => a.localeCompare(b, 'fr'));
 
     select.replaceChildren(
@@ -1590,10 +1722,177 @@ function updateLanguageFilter() {
     select.value = languages.includes(previous)
         ? previous
         : 'all';
+}
 
+/* HYMN REFERENCES */
+
+function isHymn(song) {
+
+    return Boolean(
+        song &&
+        (
+            song.category === 'Hymne' ||
+            song.hymn_number ||
+            song.hymn_collection ||
+            song.hymn_url
+        )
+    );
+}
+
+function hymnReference(song) {
+
+    if (!song) return '';
+
+    return [
+        song.hymn_collection,
+        song.hymn_number
+            ? 'N° ' + song.hymn_number
+            : ''
+    ].filter(Boolean).join(' • ');
+}
+
+function appendHymnReference(container, song) {
+
+    if (!isHymn(song)) return;
+
+    const reference = hymnReference(song);
+
+    if (reference) {
+
+        container.appendChild(
+            element('p', 'hymn-reference', reference)
+        );
+
+    }
+
+    const directUrl = safeUrl(song.hymn_url);
+
+    addLink(
+        container,
+        directUrl
+            ? 'Consulter le cantique'
+            : 'Consulter la bibliothèque en ligne',
+        directUrl || HYMN_WEBSITE,
+        'book-open'
+    );
 }
 
 /* MUSIC LIBRARY */
+
+function createSongCard(song) {
+
+    const card = element(
+        'article',
+        'glass content-card'
+    );
+
+    const top = cardHeader(
+        isHymn(song) ? 'book-open' : 'music',
+        song.title,
+        song.artist || 'Worship Team of GCOG'
+    );
+
+    if (song.favorite) {
+
+        const star = element('div', 'favorite-star');
+
+        star.appendChild(icon('star'));
+
+        top.appendChild(star);
+    }
+
+    card.appendChild(top);
+
+    const tags = element('div', 'tags');
+
+    if (song.category) {
+        tags.appendChild(tag(song.category));
+    }
+
+    if (song.language) {
+        tags.appendChild(tag(song.language));
+    }
+
+    if (song.musical_key) {
+
+        tags.appendChild(
+            tag('Tonalité : ' + song.musical_key)
+        );
+
+    }
+
+    if (song.tempo) {
+
+        tags.appendChild(
+            tag(song.tempo + ' BPM')
+        );
+
+    }
+
+    card.appendChild(tags);
+
+    appendHymnReference(card, song);
+
+    addDetails(
+        card,
+        'Paroles du chant',
+        song.lyrics
+    );
+
+    addDetails(
+        card,
+        'Notes de répétition',
+        song.notes
+    );
+
+    addLink(
+        card,
+        'Écouter le chant',
+        song.youtube_url,
+        'youtube'
+    );
+
+    if (isAdmin) {
+
+        const actions = element('div', 'actions');
+
+        actions.append(
+
+            actionButton('Modifier', () => {
+                openEditor('song', song);
+            }),
+
+            actionButton(
+
+                song.favorite
+                    ? 'Retirer des favoris'
+                    : 'Mettre en favori',
+
+                () => updateRecord(
+                    'songs',
+                    song.id,
+                    { favorite: !song.favorite }
+                )
+
+            ),
+
+            actionButton('Supprimer', () => {
+
+                deleteRecord(
+                    'songs',
+                    song.id,
+                    'ce chant'
+                );
+
+            }, true)
+
+        );
+
+        card.appendChild(actions);
+    }
+
+    return card;
+}
 
 function renderSongs() {
 
@@ -1602,11 +1901,8 @@ function renderSongs() {
     container.replaceChildren();
 
     const search = normalize($('songSearch').value);
-
     const category = $('categoryFilter').value;
-
     const language = $('languageFilter').value;
-
     const favorites = $('favoriteFilter').value;
 
     const filtered = songs.filter(song => {
@@ -1617,20 +1913,28 @@ function renderSongs() {
             song.artist,
             song.lyrics,
             song.musical_key,
-            song.notes
+            song.notes,
+            song.hymn_number,
+            song.hymn_collection
 
         ].join(' '));
 
         return text.includes(search) &&
 
-            (category === 'all' ||
-                song.category === category) &&
+            (
+                category === 'all' ||
+                song.category === category
+            ) &&
 
-            (language === 'all' ||
-                song.language === language) &&
+            (
+                language === 'all' ||
+                song.language === language
+            ) &&
 
-            (favorites === 'all' ||
-                song.favorite);
+            (
+                favorites === 'all' ||
+                song.favorite
+            );
 
     });
 
@@ -1646,153 +1950,11 @@ function renderSongs() {
 
     filtered.forEach(song => {
 
-        const card = element(
-            'article',
-            'glass content-card'
-        );
-
-        const top = cardHeader(
-            'music',
-            song.title,
-            song.artist || 'Worship Team of GCOG'
-        );
-
-        if (song.favorite) {
-
-            const star = element(
-                'div',
-                'favorite-star'
-            );
-
-            star.appendChild(icon('star'));
-
-            top.appendChild(star);
-
-        }
-
-        card.appendChild(top);
-
-        const tags = element('div', 'tags');
-
-        tags.append(
-            tag(song.category),
-            tag(song.language)
-        );
-
-        if (song.musical_key) {
-
-            tags.appendChild(
-                tag('Tonalité : ' + song.musical_key)
-            );
-
-        }
-
-        if (song.tempo) {
-
-            tags.appendChild(
-                tag(song.tempo + ' BPM')
-            );
-
-        }
-
-        card.appendChild(tags);
-
-        if (song.lyrics) {
-
-            const details = element('details');
-
-            details.append(
-                element(
-                    'summary',
-                    '',
-                    'Paroles du chant'
-                ),
-                element(
-                    'div',
-                    'lyrics',
-                    song.lyrics
-                )
-            );
-
-            card.appendChild(details);
-
-        }
-
-        if (song.notes) {
-
-            const details = element('details');
-
-            details.append(
-                element(
-                    'summary',
-                    '',
-                    'Notes de répétition'
-                ),
-                element(
-                    'div',
-                    'lyrics',
-                    song.notes
-                )
-            );
-
-            card.appendChild(details);
-
-        }
-
-        const link = externalLink(
-            'Écouter le chant',
-            song.youtube_url,
-            'youtube'
-        );
-
-        if (link) card.appendChild(link);
-
-        if (isAdmin) {
-
-            const actions = element('div', 'actions');
-
-            actions.append(
-
-                actionButton('Modifier', () => {
-
-                    openEditor('song', song);
-
-                }),
-
-                actionButton(
-                    song.favorite
-                        ? 'Retirer des favoris'
-                        : 'Mettre en favori',
-
-                    () => updateRecord(
-                        'songs',
-                        song.id,
-                        { favorite: !song.favorite }
-                    )
-                ),
-
-                actionButton('Supprimer', () => {
-
-                    deleteRecord(
-                        'songs',
-                        song.id,
-                        'ce chant'
-                    );
-
-                }, true)
-
-            );
-
-            card.appendChild(actions);
-
-        }
-
-        container.appendChild(card);
+        container.appendChild(createSongCard(song));
 
     });
 
     refreshIcons();
-
 }
 
 [
@@ -1809,6 +1971,73 @@ function renderSongs() {
 
 });
 
+/* CHANTS D'ESPERANCE */
+
+function renderHymns() {
+
+    const container = $('hymnList');
+
+    container.replaceChildren();
+
+    const search = normalize($('hymnSearch').value);
+
+    const filtered = songs
+
+        .filter(isHymn)
+
+        .filter(song =>
+
+            normalize([
+                song.title,
+                song.hymn_number,
+                song.hymn_collection,
+                song.language,
+                song.lyrics
+            ].join(' ')).includes(search)
+
+        )
+
+        .sort((a, b) =>
+
+            String(a.hymn_collection || '')
+                .localeCompare(
+                    String(b.hymn_collection || ''),
+                    'fr'
+                ) ||
+
+            String(a.hymn_number || '')
+                .localeCompare(
+                    String(b.hymn_number || ''),
+                    'fr',
+                    { numeric: true }
+                )
+
+        );
+
+    if (!filtered.length) {
+
+        emptyState(
+            container,
+            'Aucun cantique trouvé',
+            'Les cantiques ajoutés par votre équipe apparaîtront ici. Vous pouvez également consulter la bibliothèque externe.'
+        );
+
+    }
+
+    filtered.forEach(song => {
+
+        container.appendChild(createSongCard(song));
+
+    });
+
+    refreshIcons();
+}
+
+$('hymnSearch').addEventListener(
+    'input',
+    renderHymns
+);
+
 /* SUNDAY PROGRAMS */
 
 function renderPrograms() {
@@ -1822,7 +2051,6 @@ function renderPrograms() {
     const sorted = [...programs].sort((a, b) => {
 
         const aFuture = a.service_date >= today;
-
         const bFuture = b.service_date >= today;
 
         if (aFuture !== bFuture) {
@@ -1866,7 +2094,7 @@ function renderPrograms() {
             (upcoming ? ' upcoming' : '')
         );
 
-        card.appendChild(
+        card.append(
 
             element(
                 'div',
@@ -1876,11 +2104,7 @@ function renderPrograms() {
                     : program.service_date < today
                         ? 'Programme précédent'
                         : 'Culte à venir'
-            )
-
-        );
-
-        card.append(
+            ),
 
             element('h3', '', program.title),
 
@@ -1905,14 +2129,16 @@ function renderPrograms() {
         }
 
         const entries = programSongs
+
             .filter(item =>
                 item.program_id === program.id
             )
+
             .sort((a, b) =>
 
                 a.position - b.position ||
 
-                a.id.localeCompare(b.id)
+                String(a.id).localeCompare(String(b.id))
 
             );
 
@@ -1948,7 +2174,7 @@ function renderPrograms() {
 
         }
 
-        entries.forEach((entry, index) => {
+        entries.forEach(entry => {
 
             const song = songs.find(
                 item => item.id === entry.song_id
@@ -2013,39 +2239,22 @@ function renderPrograms() {
 
             }
 
-            if (song && song.lyrics) {
-
-                const details = element('details');
-
-                details.append(
-
-                    element(
-                        'summary',
-                        '',
-                        'Voir les paroles'
-                    ),
-
-                    element(
-                        'div',
-                        'lyrics',
-                        song.lyrics
-                    )
-
-                );
-
-                info.appendChild(details);
-
-            }
-
             if (song) {
 
-                const link = externalLink(
+                appendHymnReference(info, song);
+
+                addDetails(
+                    info,
+                    'Voir les paroles',
+                    song.lyrics
+                );
+
+                addLink(
+                    info,
                     'Écouter',
                     song.youtube_url,
                     'headphones'
                 );
-
-                if (link) info.appendChild(link);
 
             }
 
@@ -2106,7 +2315,6 @@ function renderPrograms() {
                         );
 
                         return;
-
                     }
 
                     const position = entries.length
@@ -2166,7 +2374,6 @@ function renderPrograms() {
     });
 
     refreshIcons();
-
 }
 
 /* REHEARSAL RESOURCES */
@@ -2177,26 +2384,17 @@ function renderResources() {
 
     container.replaceChildren();
 
-    const search = normalize(
-        $('resourceSearch').value
-    );
+    const search = normalize($('resourceSearch').value);
 
     const type = $('resourceFilter').value;
 
     const resourceIcons = {
-
         'Nouveau chant': 'music',
-
         'Audio': 'headphones',
-
         'Vidéo': 'video',
-
         'Partition': 'file-music',
-
         'Arrangement vocal': 'users',
-
         'Instructions': 'clipboard-list'
-
     };
 
     const filtered = [...resources]
@@ -2210,23 +2408,22 @@ function renderResources() {
             return normalize([
 
                 resource.title,
-
                 resource.description,
-
                 song ? song.title : ''
 
             ].join(' ')).includes(search) &&
 
-                (
-                    type === 'all' ||
-                    resource.resource_type === type
-                );
+            (
+                type === 'all' ||
+                resource.resource_type === type
+            );
 
         })
 
         .sort((a, b) =>
 
-            b.created_at.localeCompare(a.created_at)
+            String(b.created_at || '')
+                .localeCompare(String(a.created_at || ''))
 
         );
 
@@ -2250,14 +2447,10 @@ function renderResources() {
         card.appendChild(
 
             cardHeader(
-
                 resourceIcons[resource.resource_type]
                     || 'file-text',
-
                 resource.title,
-
                 resource.resource_type
-
             )
 
         );
@@ -2267,11 +2460,7 @@ function renderResources() {
         if (resource.rehearsal_date) {
 
             tags.appendChild(
-
-                tag(
-                    formatDate(resource.rehearsal_date)
-                )
-
+                tag(formatDate(resource.rehearsal_date))
             );
 
         }
@@ -2304,6 +2493,7 @@ function renderResources() {
                 )
             );
 
+            appendHymnReference(card, song);
         }
 
         if (resource.description) {
@@ -2318,13 +2508,12 @@ function renderResources() {
 
         }
 
-        const link = externalLink(
+        addLink(
+            card,
             'Ouvrir la ressource',
             resource.resource_url,
             'external-link'
         );
-
-        if (link) card.appendChild(link);
 
         if (isAdmin) {
 
@@ -2373,7 +2562,6 @@ function renderResources() {
     });
 
     refreshIcons();
-
 }
 
 $('resourceSearch').addEventListener(
@@ -2440,11 +2628,8 @@ function addField(
     }
 
     input.id = 'field_' + name;
-
     input.name = name;
-
     input.value = value ?? '';
-
     input.required = Boolean(options.required);
 
     if (options.placeholder) {
@@ -2466,27 +2651,18 @@ function addField(
     wrapper.append(fieldLabel, input);
 
     $('editorFields').appendChild(wrapper);
-
 }
 
 function addCheckbox(name, label, checked) {
 
-    const wrapper = element(
-        'div',
-        'field full'
-    );
+    const wrapper = element('div', 'field full');
 
-    const fieldLabel = element(
-        'label',
-        'checkbox-field'
-    );
+    const fieldLabel = element('label', 'checkbox-field');
 
     const input = document.createElement('input');
 
     input.type = 'checkbox';
-
     input.name = name;
-
     input.checked = Boolean(checked);
 
     fieldLabel.append(
@@ -2497,7 +2673,6 @@ function addCheckbox(name, label, checked) {
     wrapper.appendChild(fieldLabel);
 
     $('editorFields').appendChild(wrapper);
-
 }
 
 function songChoices(optional = false) {
@@ -2511,19 +2686,32 @@ function songChoices(optional = false) {
             value: ''
         });
 
+    } else {
+
+        choices.push({
+            label: 'Sélectionner un chant',
+            value: ''
+        });
+
     }
 
     songs.forEach(song => {
 
+        const reference = hymnReference(song);
+
         choices.push({
-            label: song.title,
+
+            label: reference
+                ? reference + ' — ' + song.title
+                : song.title,
+
             value: song.id
+
         });
 
     });
 
     return choices;
-
 }
 
 function openEditor(
@@ -2532,7 +2720,7 @@ function openEditor(
     programId = null
 ) {
 
-    if (!isAdmin || saving) return;
+    if (!isAdmin || saving || !dataReady) return;
 
     editorState = {
         type,
@@ -2569,61 +2757,106 @@ function openEditor(
     if (type === 'song') {
 
         addField(
-            'title', 'Titre du chant', 'text',
+            'title',
+            'Titre du chant',
+            'text',
             record.title,
             { required: true, full: true, maxLength: 200 }
         );
 
         addField(
-            'artist', 'Artiste / Auteur', 'text',
+            'artist',
+            'Artiste / Auteur',
+            'text',
             record.artist
         );
 
         addField(
-            'category', 'Catégorie', 'select',
+            'category',
+            'Catégorie',
+            'select',
             record.category || 'Louange',
-            { choices: categories }
+            { choices: categories, required: true }
         );
 
         addField(
-            'language', 'Langue', 'text',
+            'language',
+            'Langue',
+            'text',
             record.language || 'Français',
             { required: true }
         );
 
         addField(
-            'musical_key', 'Tonalité', 'text',
+            'musical_key',
+            'Tonalité',
+            'text',
             record.musical_key,
             { placeholder: 'Ex. Sol majeur / G' }
         );
 
         addField(
-            'tempo', 'Tempo (BPM)', 'number',
+            'tempo',
+            'Tempo (BPM)',
+            'number',
             record.tempo,
-            { min: 1, max: 500 }
+            { min: 1, max: 300 }
         );
 
         addField(
-            'youtube_url', 'Lien YouTube', 'url',
+            'hymn_number',
+            'Numéro du cantique',
+            'text',
+            record.hymn_number,
+            { placeholder: 'Ex. 150', maxLength: 30 }
+        );
+
+        addField(
+            'hymn_collection',
+            'Recueil du cantique',
+            'text',
+            record.hymn_collection,
+            {
+                placeholder: 'Chants d’Espérance',
+                maxLength: 150
+            }
+        );
+
+        addField(
+            'hymn_url',
+            'Lien vers le cantique',
+            'url',
+            record.hymn_url,
+            { full: true, placeholder: 'https://...' }
+        );
+
+        addField(
+            'youtube_url',
+            'Lien audio / YouTube',
+            'url',
             record.youtube_url,
             { full: true }
         );
 
         addField(
-            'lyrics', 'Paroles autorisées', 'textarea',
+            'lyrics',
+            'Paroles du chant',
+            'textarea',
             record.lyrics,
             { full: true }
         );
 
         addField(
-            'notes', 'Notes de répétition', 'textarea',
+            'notes',
+            'Notes de répétition',
+            'textarea',
             record.notes,
             { full: true }
         );
 
         addCheckbox(
             'favorite',
-            'Mettre ce chant en favori',
+            'Ajouter aux chants favoris',
             record.favorite
         );
 
@@ -2632,26 +2865,32 @@ function openEditor(
     if (type === 'program') {
 
         addField(
-            'title', 'Titre du programme', 'text',
+            'title',
+            'Titre du programme',
+            'text',
             record.title || 'Culte du dimanche',
             { required: true, full: true }
         );
 
         addField(
-            'service_date', 'Date du culte', 'date',
+            'service_date',
+            'Date du culte',
+            'date',
             record.service_date || localDate(),
             { required: true, full: true }
         );
 
         addField(
-            'description', 'Instructions générales',
-            'textarea', record.description,
+            'description',
+            'Description / Instructions',
+            'textarea',
+            record.description,
             { full: true }
         );
 
         addCheckbox(
             'published',
-            'Publier le programme pour les membres',
+            'Publier le programme',
             record.published
         );
 
@@ -2660,9 +2899,10 @@ function openEditor(
     if (type === 'programSong') {
 
         addField(
-            'song_id', 'Sélectionner un chant',
+            'song_id',
+            'Sélectionner un chant',
             'select',
-            record.song_id || (songs[0] && songs[0].id),
+            record.song_id,
             {
                 choices: songChoices(),
                 required: true,
@@ -2671,25 +2911,32 @@ function openEditor(
         );
 
         addField(
-            'position', 'Ordre du chant', 'number',
+            'position',
+            'Position dans le programme',
+            'number',
             record.position || 1,
-            { required: true, min: 1 }
+            { min: 1, required: true }
         );
 
         addField(
-            'lead_singer', 'Chantre principal', 'text',
+            'lead_singer',
+            'Chantre principal',
+            'text',
             record.lead_singer
         );
 
         addField(
-            'musical_key', 'Tonalité pour ce culte',
-            'text', record.musical_key,
-            { full: true }
+            'musical_key',
+            'Tonalité',
+            'text',
+            record.musical_key
         );
 
         addField(
-            'notes', 'Instructions particulières',
-            'textarea', record.notes,
+            'notes',
+            'Instructions',
+            'textarea',
+            record.notes,
             { full: true }
         );
 
@@ -2698,54 +2945,64 @@ function openEditor(
     if (type === 'resource') {
 
         addField(
-            'title', 'Titre de la ressource', 'text',
+            'title',
+            'Titre de la ressource',
+            'text',
             record.title,
             { required: true, full: true }
         );
 
         addField(
-            'resource_type', 'Type de ressource',
+            'resource_type',
+            'Type de ressource',
             'select',
-            record.resource_type || 'Instructions',
-            { choices: resourceTypes }
+            record.resource_type || 'Audio',
+            { choices: resourceTypes, required: true }
         );
 
         addField(
-            'rehearsal_date', 'Date de répétition',
-            'date', record.rehearsal_date
+            'song_id',
+            'Chant associé',
+            'select',
+            record.song_id,
+            { choices: songChoices(true) }
         );
 
         addField(
-            'song_id', 'Chant associé', 'select',
-            record.song_id || '',
-            {
-                choices: songChoices(true),
-                full: true
-            }
-        );
-
-        addField(
-            'resource_url', 'Lien de la ressource',
-            'url', record.resource_url,
+            'resource_url',
+            'Lien de la ressource',
+            'url',
+            record.resource_url,
             { full: true }
         );
 
         addField(
-            'description', 'Description / Instructions',
-            'textarea', record.description,
+            'rehearsal_date',
+            'Date de répétition',
+            'date',
+            record.rehearsal_date,
+            { full: true }
+        );
+
+        addField(
+            'description',
+            'Description',
+            'textarea',
+            record.description,
             { full: true }
         );
 
         addCheckbox(
             'published',
-            'Partager cette ressource avec les membres',
+            'Publier la ressource',
             record.published
         );
 
     }
 
-    $('editor').showModal();
-
+    if (!$('editor').open) {
+        $('editor').showModal();
+    }
 }
 
 function closeEditor() {
@@ -2755,7 +3012,6 @@ function closeEditor() {
     $('editor').close();
 
     editorState = null;
-
 }
 
 $('closeEditor').addEventListener(
@@ -2770,26 +3026,34 @@ $('cancelEditor').addEventListener(
 
 $('editor').addEventListener('cancel', event => {
 
-    if (saving) event.preventDefault();
+    if (saving) {
+        event.preventDefault();
+    } else {
+        editorState = null;
+    }
 
 });
 
 $('addSong').addEventListener('click', () => {
-
     openEditor('song');
+});
+
+$('addHymn').addEventListener('click', () => {
+
+    openEditor('song', {
+        category: 'Hymne',
+        language: 'Français',
+        hymn_collection: 'Chants d’Espérance'
+    });
 
 });
 
 $('addProgram').addEventListener('click', () => {
-
     openEditor('program');
-
 });
 
 $('addResource').addEventListener('click', () => {
-
     openEditor('resource');
-
 });
 
 /* SAVE RECORDS */
@@ -2800,31 +3064,32 @@ $('editorForm').addEventListener(
 
         event.preventDefault();
 
-        if (!isAdmin || !editorState || saving) return;
-
-        const state = { ...editorState };
-
-        const form = new FormData(event.target);
-
-        const value = name =>
-
-            String(form.get(name) || '').trim();
-
-        const optional = name =>
-
-            value(name) || null;
-
-        let payload;
-
-        $('editorMessage').hidden = true;
+        if (
+            !isAdmin ||
+            saving ||
+            !editorState ||
+            !dataReady
+        ) return;
 
         saving = true;
 
         $('saveButton').disabled = true;
-
         $('saveButton').textContent = 'Enregistrement...';
+        $('editorMessage').hidden = true;
+
+        const state = { ...editorState };
 
         try {
+
+            const form = new FormData($('editorForm'));
+
+            const value = name =>
+                String(form.get(name) || '').trim();
+
+            const optional = name =>
+                value(name) || null;
+
+            let payload;
 
             if (state.type === 'song') {
 
@@ -2844,13 +3109,19 @@ $('editorForm').addEventListener(
                         ? Number(value('tempo'))
                         : null,
 
-                    youtube_url: optional('youtube_url'),
-
                     lyrics: optional('lyrics'),
+
+                    youtube_url: optional('youtube_url'),
 
                     notes: optional('notes'),
 
-                    favorite: form.has('favorite')
+                    favorite: form.has('favorite'),
+
+                    hymn_number: optional('hymn_number'),
+
+                    hymn_collection: optional('hymn_collection'),
+
+                    hymn_url: optional('hymn_url')
 
                 };
 
@@ -2890,13 +3161,24 @@ $('editorForm').addEventListener(
 
                 };
 
+                if (
+                    !payload.program_id ||
+                    !payload.song_id ||
+                    !Number.isInteger(payload.position) ||
+                    payload.position < 1
+                ) {
+
+                    throw new Error(
+                        'Veuillez vérifier le chant et sa position.'
+                    );
+
+                }
+
                 const duplicatePosition = programSongs.some(
+
                     item =>
-
                         item.program_id === state.programId &&
-
                         item.position === payload.position &&
-
                         item.id !== state.id
 
                 );
@@ -2933,8 +3215,19 @@ $('editorForm').addEventListener(
 
             }
 
+            if (!payload) {
+
+                throw new Error(
+                    'Type de formulaire non reconnu.'
+                );
+
+            }
+
             if (
-                Object.hasOwn(payload, 'title') &&
+                Object.prototype.hasOwnProperty.call(
+                    payload,
+                    'title'
+                ) &&
                 !payload.title
             ) {
 
@@ -2944,25 +3237,19 @@ $('editorForm').addEventListener(
 
             }
 
-            if (
-                payload.youtube_url &&
-                !safeUrl(payload.youtube_url)
-            ) {
+            for (const key of [
+                'youtube_url',
+                'resource_url',
+                'hymn_url'
+            ]) {
 
-                throw new Error(
-                    'Veuillez saisir un lien valide.'
-                );
+                if (payload[key] && !safeUrl(payload[key])) {
 
-            }
+                    throw new Error(
+                        'Veuillez saisir un lien valide.'
+                    );
 
-            if (
-                payload.resource_url &&
-                !safeUrl(payload.resource_url)
-            ) {
-
-                throw new Error(
-                    'Veuillez saisir un lien valide.'
-                );
+                }
 
             }
 
@@ -2973,18 +3260,27 @@ $('editorForm').addEventListener(
             if (state.id) {
 
                 result = await db
+
                     .from(table)
+
                     .update(payload)
+
                     .eq('id', state.id)
+
                     .select('id')
+
                     .single();
 
             } else {
 
                 result = await db
+
                     .from(table)
+
                     .insert(payload)
+
                     .select('id')
+
                     .single();
 
             }
@@ -3005,6 +3301,8 @@ $('editorForm').addEventListener(
 
             } catch (refreshError) {
 
+                console.error(refreshError);
+
                 showMessage(
                     'Enregistrement effectué. Actualisez la page pour voir les changements.',
                     true
@@ -3017,11 +3315,7 @@ $('editorForm').addEventListener(
             console.error(error);
 
             $('editorMessage').textContent =
-                error instanceof Error
-
-                    ? error.message
-
-                    : "Impossible d'enregistrer. Vérifiez les informations et réessayez.";
+                errorText(error);
 
             $('editorMessage').hidden = false;
 
@@ -3042,7 +3336,7 @@ $('editorForm').addEventListener(
 
 async function updateRecord(table, id, payload) {
 
-    if (!isAdmin || saving) return;
+    if (!isAdmin || saving || !dataReady) return;
 
     saving = true;
 
@@ -3073,7 +3367,8 @@ async function updateRecord(table, id, payload) {
         console.error(error);
 
         showMessage(
-            'Impossible de confirmer la modification. Actualisez la page.',
+            'Modification non confirmée : ' +
+            errorText(error),
             true
         );
 
@@ -3082,14 +3377,13 @@ async function updateRecord(table, id, payload) {
         saving = false;
 
     }
-
 }
 
 /* DELETE RECORDS */
 
 async function deleteRecord(table, id, label) {
 
-    if (!isAdmin || saving) return;
+    if (!isAdmin || saving || !dataReady) return;
 
     if (!window.confirm(
         'Voulez-vous vraiment supprimer ' + label + ' ?'
@@ -3133,7 +3427,8 @@ async function deleteRecord(table, id, label) {
         } else {
 
             showMessage(
-                'Impossible de confirmer la suppression. Actualisez la page.',
+                'Suppression non confirmée : ' +
+                errorText(error),
                 true
             );
 
@@ -3144,7 +3439,55 @@ async function deleteRecord(table, id, label) {
         saving = false;
 
     }
+}
 
+/* LOADING ERROR */
+
+function showLoadingError(error) {
+
+    const loading = $('loading');
+
+    loading.replaceChildren();
+
+    loading.appendChild(
+
+        element(
+            'h3',
+            '',
+            "Impossible de charger l'espace musical."
+        )
+
+    );
+
+    loading.appendChild(
+
+        element(
+            'p',
+            '',
+            errorText(error)
+        )
+
+    );
+
+    const retry = element(
+        'button',
+        'gold-button',
+        'Réessayer'
+    );
+
+    retry.addEventListener('click', () => {
+        window.location.reload();
+    });
+
+    const back = element(
+        'a',
+        'small-button',
+        'Retour à mon espace'
+    );
+
+    back.href = 'membre.html';
+
+    loading.append(retry, back);
 }
 
 /* AUTHENTICATION */
@@ -3153,12 +3496,46 @@ async function initializeMusicPage() {
 
     try {
 
+        if (
+            !window.supabase ||
+            typeof window.supabase.createClient !== 'function'
+        ) {
+
+            throw new Error(
+                'Connexion au service indisponible. Vérifiez votre connexion Internet.'
+            );
+
+        }
+
+        db = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
         const {
-            data: { user },
+            data,
             error: userError
         } = await db.auth.getUser();
 
-        if (userError || !user) {
+        const user = data && data.user;
+
+        if (userError) {
+
+            if (
+                userError.status === 401 ||
+                userError.name === 'AuthSessionMissingError'
+            ) {
+
+                window.location.replace('connexion.html');
+
+                return;
+
+            }
+
+            throw userError;
+        }
+
+        if (!user) {
 
             window.location.replace('connexion.html');
 
@@ -3166,7 +3543,10 @@ async function initializeMusicPage() {
 
         }
 
-        const { data: profile, error } = await db
+        const {
+            data: profile,
+            error: profileError
+        } = await db
 
             .from('profiles')
 
@@ -3176,7 +3556,7 @@ async function initializeMusicPage() {
 
             .single();
 
-        if (error) throw error;
+        if (profileError) throw profileError;
 
         if (!profile || profile.status !== 'approved') {
 
@@ -3190,22 +3570,24 @@ async function initializeMusicPage() {
 
         if (profile.role === 'admin') {
 
-            const { data, error: adminError } =
+            const {
+                data: adminResult,
+                error: adminError
+            } = await db.rpc('is_admin');
 
-                await db.rpc('is_admin');
+            if (adminError) {
 
-            if (adminError) throw adminError;
+                console.error(adminError);
 
-            isAdmin = data === true;
+                isAdmin = false;
+
+            } else {
+
+                isAdmin = adminResult === true;
+
+            }
 
         }
-
-        document.querySelectorAll('.admin-only')
-            .forEach(node => {
-
-                node.hidden = !isAdmin;
-
-            });
 
         const params = new URLSearchParams(
             window.location.search
@@ -3223,7 +3605,12 @@ async function initializeMusicPage() {
         $('year').textContent =
             new Date().getFullYear();
 
-        await loadData();
+        /*
+           Display the authorized page before
+           loading its music database.
+           A database error will not block
+           access to the hymn library.
+        */
 
         $('loading').hidden = true;
 
@@ -3231,580 +3618,67 @@ async function initializeMusicPage() {
 
         refreshIcons();
 
+        try {
+
+            await loadData();
+
+        } catch (databaseError) {
+
+            console.error(databaseError);
+
+            dataReady = false;
+
+            document.querySelectorAll('.admin-only')
+                .forEach(node => {
+                    node.hidden = true;
+                });
+
+            showMessage(
+
+                'Certaines données musicales sont indisponibles. ' +
+                errorText(databaseError),
+
+                true
+
+            );
+
+            [
+                'songList',
+                'programList',
+                'resourceList',
+                'hymnList'
+            ].forEach(id => {
+
+                $(id).replaceChildren();
+
+                emptyState(
+                    $(id),
+                    'Données indisponibles',
+                    'Actualisez la page pour réessayer.'
+                );
+
+            });
+
+            refreshIcons();
+
+        }
+
     } catch (error) {
 
         console.error(error);
 
-        $('loading').textContent =
-            "Impossible de charger l'espace musical. Veuillez réessayer.";
+        $('musicPage').hidden = true;
+
+        $('loading').hidden = false;
+
+        showLoadingError(error);
 
     }
-
 }
 
 initializeMusicPage();
 
 </script>
-<style>
-.tabs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-}
 
-.cde-banner {
-    padding: 40px 25px;
-    text-align: center;
-    margin-bottom: 25px;
-    border-color: rgba(212,180,119,.45);
-}
-
-.cde-banner h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(35px, 6vw, 55px);
-    font-weight: 500;
-    margin: 15px 0;
-}
-
-.cde-banner p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-.cde-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.cde-collections {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.cde-collection {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 22px;
-    transition: .3s;
-}
-
-.cde-collection:hover {
-    border-color: var(--gold);
-    transform: translateY(-3px);
-}
-
-.cde-collection h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
-    font-weight: 600;
-}
-
-.cde-collection p {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 6px;
-}
-
-.cde-collection svg {
-    color: var(--gold);
-    flex-shrink: 0;
-}
-
-.cde-reference {
-    color: var(--gold) !important;
-    font-size: 12px;
-    margin: 12px 0;
-    line-height: 1.8;
-}
-
-.cde-song-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: 1px solid rgba(212,180,119,.5);
-    color: var(--gold);
-    padding: 10px 14px;
-    border-radius: 7px;
-    font-size: 11px;
-    margin: 10px 8px 10px 0;
-}
-
-.cde-song-link svg {
-    width: 16px;
-    height: 16px;
-}
-
-@media(max-width: 750px) {
-    .tabs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .cde-collections {
-        grid-template-columns: 1fr;
-    }
-
-    .cde-banner {
-        padding: 30px 18px;
-    }
-}
-</style>
-
-<script>
-(() => {
-
-    const HYMN_WEBSITE = 'https://www.cesperance.com/';
-
-    const ANDROID_APP =
-        'https://play.google.com/store/apps/details?id=com.eznetsoft.chantsdesperance';
-
-    const IPHONE_APP =
-        'https://apps.apple.com/us/search?term=Eznetsoft%20Chants%20Esperance';
-
-    const collections = [
-        ['Chants d’Espérance', 'Français et Kreyòl'],
-        ['Mélodies Joyeuses', 'Recueil de chants'],
-        ['Réveillons-Nous', 'Recueil de chants'],
-        ['Gloire à l’Agneau', 'Recueil de chants']
-    ];
-
-    if (document.getElementById('cdeLibrary')) return;
-
-    function makeLink(label, url, iconName, className) {
-
-        const link = document.createElement('a');
-
-        link.className = className;
-        link.href = url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-
-        link.append(
-            icon(iconName),
-            document.createTextNode(label)
-        );
-
-        return link;
-    }
-
-    // FOURTH TAB
-
-    const tab = element('button', 'glass tab');
-
-    tab.type = 'button';
-    tab.dataset.tab = 'cdeLibrary';
-    tab.setAttribute('aria-pressed', 'false');
-
-    tab.append(
-        icon('book-open'),
-        element('h3', '', 'Chants d’Espérance'),
-        element('p', '', 'Notre recueil de cantiques')
-    );
-
-    document.querySelector('.tabs').appendChild(tab);
-
-    const section = document.createElement('section');
-
-    section.id = 'cdeLibrary';
-    section.hidden = true;
-
-    const banner = element('div', 'glass cde-banner');
-
-    const symbol = element('div', 'hero-icon');
-
-    symbol.appendChild(icon('book-open'));
-
-    banner.append(
-        symbol,
-        element('div', 'eyebrow', 'Notre héritage musical'),
-        element('h2', '', 'Chants d’Espérance'),
-        element(
-            'p',
-            '',
-            'Retrouvez vos cantiques en français et en créole, préparez vos chants et accédez aux recueils de louange.'
-        )
-    );
-
-    const links = element('div', 'cde-links');
-
-    links.append(
-        makeLink(
-            'Consulter les cantiques',
-            HYMN_WEBSITE,
-            'book-open',
-            'gold-button'
-        ),
-        makeLink(
-            'Application iPhone',
-            IPHONE_APP,
-            'smartphone',
-            'small-button'
-        ),
-        makeLink(
-            'Application Android',
-            ANDROID_APP,
-            'smartphone',
-            'small-button'
-        )
-    );
-
-    banner.appendChild(links);
-
-    const grid = element('div', 'cde-collections');
-
-    collections.forEach(([name, subtitle]) => {
-
-        const card = makeLink(
-            '',
-            HYMN_WEBSITE,
-            'book-open',
-            'glass cde-collection'
-        );
-
-        const text = element('div', 'card-title');
-
-        text.append(
-            element('h3', '', name),
-            element('p', '', subtitle)
-        );
-
-        card.append(text, icon('external-link'));
-
-        grid.appendChild(card);
-
-    });
-
-    const heading = element('div', 'section-heading');
-
-    heading.appendChild(
-        element('h2', '', 'Les recueils')
-    );
-
-    section.append(banner, heading, grid);
-
-    document.querySelector('.verse').before(section);
-
-    // TAB NAVIGATION
-
-    const originalOpenTab = openTab;
-
-    openTab = function(name) {
-
-        originalOpenTab(name);
-
-        section.hidden = name !== 'cdeLibrary';
-
-    };
-
-    tab.addEventListener('click', () => {
-        openTab('cdeLibrary');
-    });
-
-    // HYMN REFERENCE FIELDS IN ADMIN EDITOR
-
-    const originalOpenEditor = openEditor;
-
-    openEditor = function(type, record = {}, programId = null) {
-
-        originalOpenEditor(type, record, programId);
-
-        if (type !== 'song' || !isAdmin || saving) return;
-
-        if (document.getElementById('field_hymn_number')) return;
-
-        addField(
-            'hymn_number',
-            'Numéro du cantique',
-            'text',
-            record.hymn_number || '',
-            {
-                placeholder: 'Ex. 150',
-                maxLength: 30
-            }
-        );
-
-        addField(
-            'hymn_collection',
-            'Recueil du cantique',
-            'text',
-            record.hymn_collection || '',
-            {
-                placeholder: 'Ex. Chants d’Espérance',
-                maxLength: 150
-            }
-        );
-
-        addField(
-            'hymn_url',
-            'Lien vers les paroles du cantique',
-            'url',
-            record.hymn_url || '',
-            {
-                full: true,
-                placeholder: 'https://...'
-            }
-        );
-
-    };
-
-    // INCLUDE HYMN FIELDS IN SONG DATABASE WRITES
-
-    const originalFrom = db.from.bind(db);
-
-    db.from = function(table) {
-
-        const builder = originalFrom(table);
-
-        if (table !== 'songs') return builder;
-
-        ['insert', 'update'].forEach(method => {
-
-            const originalMethod = builder[method].bind(builder);
-
-            builder[method] = function(payload, ...args) {
-
-                const fields = document.getElementById(
-                    'field_hymn_number'
-                );
-
-                if (
-                    editorState &&
-                    editorState.type === 'song' &&
-                    document.getElementById('editor').open &&
-                    saving &&
-                    fields &&
-                    payload &&
-                    !Array.isArray(payload) &&
-                    Object.prototype.hasOwnProperty.call(payload, 'title')
-                ) {
-
-                    const rawUrl = document.getElementById(
-                        'field_hymn_url'
-                    ).value.trim();
-
-                    const validUrl = safeUrl(rawUrl);
-
-                    payload = {
-                        ...payload,
-
-                        hymn_number:
-                            fields.value.trim() || null,
-
-                        hymn_collection:
-                            document.getElementById(
-                                'field_hymn_collection'
-                            ).value.trim() || null,
-
-                        hymn_url:
-                            validUrl &&
-                            validUrl.startsWith('https:')
-                                ? validUrl
-                                : null
-                    };
-
-                }
-
-                return originalMethod(payload, ...args);
-
-            };
-
-        });
-
-        return builder;
-
-    };
-
-    // HYMN REFERENCE AND ACCESS BUTTON
-
-    function addHymnReference(container, song) {
-
-        if (!song) return;
-
-        if (
-            !song.hymn_number &&
-            !song.hymn_collection &&
-            !song.hymn_url
-        ) return;
-
-        if (container.querySelector('.cde-reference')) return;
-
-        const reference = [
-            song.hymn_collection || 'Chants d’Espérance',
-            song.hymn_number
-                ? 'N° ' + song.hymn_number
-                : '',
-            song.language || ''
-        ].filter(Boolean).join(' • ');
-
-        container.appendChild(
-            element('p', 'cde-reference', reference)
-        );
-
-        const validUrl = safeUrl(song.hymn_url);
-
-        const destination =
-            validUrl && validUrl.startsWith('https:')
-                ? validUrl
-                : HYMN_WEBSITE;
-
-        container.appendChild(
-            makeLink(
-                validUrl && validUrl.startsWith('https:')
-                    ? 'Consulter le cantique'
-                    : 'Rechercher dans Chants d’Espérance',
-                destination,
-                'book-open',
-                'cde-song-link'
-            )
-        );
-
-    }
-
-    // ADD REFERENCES TO REPERTOIRE
-
-    function decorateSongs() {
-
-        document.querySelectorAll(
-            '#songList .content-card'
-        ).forEach(card => {
-
-            const title = card.querySelector(
-                '.card-title h3'
-            );
-
-            if (!title) return;
-
-            const matches = songs.filter(
-                song => song.title === title.textContent
-            );
-
-            if (matches.length === 1) {
-                addHymnReference(card, matches[0]);
-            }
-
-        });
-
-        refreshIcons();
-
-    }
-
-    // ADD REFERENCES TO SUNDAY PROGRAM
-
-    function decoratePrograms() {
-
-        document.querySelectorAll(
-            '#programList .program-card'
-        ).forEach(card => {
-
-            const heading = card.querySelector('h3');
-
-            const date = card.querySelector('.program-date');
-
-            if (!heading || !date) return;
-
-            const matches = programs.filter(item =>
-                item.title === heading.textContent &&
-                formatDate(item.service_date) === date.textContent
-            );
-
-            if (matches.length !== 1) return;
-
-            const program = matches[0];
-
-            const entries = programSongs
-                .filter(item => item.program_id === program.id)
-                .sort((a, b) =>
-                    a.position - b.position ||
-                    a.id.localeCompare(b.id)
-                );
-
-            card.querySelectorAll('.program-song-info')
-                .forEach((info, index) => {
-
-                    const entry = entries[index];
-
-                    if (!entry) return;
-
-                    const song = songs.find(
-                        item => item.id === entry.song_id
-                    );
-
-                    addHymnReference(info, song);
-
-                });
-
-        });
-
-        refreshIcons();
-
-    }
-
-    const originalRenderSongs = renderSongs;
-
-    renderSongs = function() {
-        originalRenderSongs();
-        decorateSongs();
-    };
-
-    const originalRenderPrograms = renderPrograms;
-
-    renderPrograms = function() {
-        originalRenderPrograms();
-        decoratePrograms();
-    };
-
-    // REFRESH REFERENCES AFTER SEARCHING OR FILTERING
-
-    let pendingRefresh = false;
-
-    const observer = new MutationObserver(() => {
-
-        if (pendingRefresh) return;
-
-        pendingRefresh = true;
-
-        requestAnimationFrame(() => {
-
-            pendingRefresh = false;
-
-            observer.disconnect();
-
-            decorateSongs();
-            decoratePrograms();
-
-            observer.observe(
-                document.getElementById('songList'),
-                { childList: true }
-            );
-
-            observer.observe(
-                document.getElementById('programList'),
-                { childList: true }
-            );
-
-        });
-
-    });
-
-    observer.observe(
-        document.getElementById('songList'),
-        { childList: true }
-    );
-
-    observer.observe(
-        document.getElementById('programList'),
-        { childList: true }
-    );
-
-    decorateSongs();
-    decoratePrograms();
-
-    refreshIcons();
-
-})();
-</script>
 </body>
 </html>
