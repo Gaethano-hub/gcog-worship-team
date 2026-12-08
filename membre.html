@@ -1161,11 +1161,19 @@ function comingSoon(title) {
 /* LOGOUT */
 
 async function redirectToLogin() {
-
-  await db.auth.signOut();
-
-  window.location.replace('connexion.html');
-
+  try {
+    const client = window.gcogPushClient;
+    if (client) {
+      try { await client.User.PushSubscription.optOut(); }
+      finally { await client.logout(); }
+    }
+  } catch (error) {
+    console.error('OneSignal logout error:', error);
+  } finally {
+    window.gcogPushClient = null;
+    await db.auth.signOut();
+    window.location.replace('connexion.html');
+  }
 }
 
 /* MEMBER AUTHENTICATION */
@@ -4154,9 +4162,22 @@ if (sundayMemberPage.hidden) {
 
                     }
 
-                    // Testing only:
-                    // Secure member identification
-                    // will be added through Supabase.
+                    window.gcogPushClient = OneSignal;
+                    const { data: identity, error: identityError } =
+                        await db.functions.invoke("onesignal-identity-");
+                    if (identityError || !identity?.token || identity.external_id !== user.id) {
+                        try { await OneSignal.User.PushSubscription.optOut(); }
+                        finally { await OneSignal.logout(); }
+                        throw new Error("Unable to verify OneSignal member identity.");
+                    }
+                    try {
+                        await OneSignal.login(user.id, identity.token);
+                    } catch (error) {
+                        try { await OneSignal.User.PushSubscription.optOut(); }
+                        finally { await OneSignal.logout(); }
+                        throw error;
+                    }
+                    console.log("OneSignal member identity connected.");
 
                     function updatePushStatus() {
 
