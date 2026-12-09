@@ -360,3 +360,8 @@
         initialize();
     }
 })();
+(() => {
+    const aurora = document.createElement("script");
+    aurora.src = "./aurora.js";
+    document.head.append(aurora);
+})();
