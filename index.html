@@ -1582,5 +1582,47 @@ document.querySelectorAll('#navigation a').forEach(link => {
 
 </script>
     <script src="./pwa.js"></script>
+    <script>
+(() => {
+    const pages = {
+        "Notre équipe": "equipe.html",
+        "Calendrier": "calendrier.html",
+        "Ressources": "chants.html",
+        "Chants & Ressources": "chants.html",
+        "Chants & Louanges": "chants.html",
+        "Documents": "documents.html",
+        "Galerie": "galerie.html",
+        "Anniversaires": "anniversaires.html",
+        "Prière": "priere.html",
+        "Inspiration": "inspiration.html",
+        "Organisation du dimanche": "dimanche.html",
+        "Communauté": "communaute.html",
+        "Foi & Croissance": "croissance.html",
+        "Espace Membre": "membre.html"
+    };
+
+    document.querySelectorAll("[data-page]").forEach(link => {
+        const name = link.dataset.page.trim();
+        const destination = pages[name];
+
+        if (!destination) return;
+
+        link.setAttribute("href", destination);
+        link.removeAttribute("data-page");
+
+        link.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            window.location.href = destination;
+        }, true);
+    });
+
+    const popup = document.getElementById("comingSoon");
+
+    if (popup) {
+        popup.remove();
+    }
+})();
+</script>
 </body>
 </html>
