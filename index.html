@@ -1784,5 +1784,32 @@ document.querySelectorAll('#navigation a').forEach(link => {
     }
 }
 </style>
+    <style>
+
+/* Individual photo framing — desktop only */
+
+@media (min-width: 851px) {
+
+    /* Dinner group */
+    .photo-container img[src="equipe-4.webp"] {
+        object-position: left 30%;
+        width: 108%;
+        left: 0;
+        right: auto;
+    }
+
+    /* Group with pink decorations */
+    .photo-container img[src="equipe-5.webp"] {
+        object-position: center 65%;
+    }
+
+    /* Green and yellow outfits */
+    .photo-container img[src="equipe-7.webp"] {
+        object-position: center 70%;
+    }
+
+}
+
+</style>
 </body>
 </html>
