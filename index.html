@@ -1174,20 +1174,19 @@ dialog p {
 
 <main>
 
-    <!-- ALTERNATING GROUP PHOTOS -->
+   <!-- SEVEN ROTATING GROUP PHOTOS -->
 
-    <div class="photo-container" aria-hidden="true">
+<div class="photo-container" aria-hidden="true">
 
-        <img src="equipe-1.jpg"
-             class="team-photo photo-one"
-             alt="">
+    <img src="equipe-1.jpg" class="team-photo active-photo" alt="">
+    <img src="equipe-2.jpg" class="team-photo" alt="">
+    <img src="equipe-3.webp" class="team-photo" alt="">
+    <img src="equipe-4.webp" class="team-photo" alt="">
+    <img src="equipe-5.webp" class="team-photo" alt="">
+    <img src="equipe-6.webp" class="team-photo" alt="">
+    <img src="equipe-7.webp" class="team-photo" alt="">
 
-        <img src="equipe-2.jpg"
-             class="team-photo photo-two"
-             alt="">
-
-    </div>
-
+</div>
     <!-- HERO -->
 
     <section class="hero">
@@ -1623,6 +1622,97 @@ document.querySelectorAll('#navigation a').forEach(link => {
     if (popup) {
         popup.remove();
     }
+})();
+</script>
+    <style>
+.photo-container .team-photo {
+    animation: none !important;
+    opacity: 0 !important;
+    transition: opacity 2s ease-in-out;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: brightness(1.15) saturate(.95);
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        black 40%,
+        rgba(0,0,0,.75) 60%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        black 40%,
+        rgba(0,0,0,.75) 60%,
+        transparent 100%
+    );
+
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+}
+
+.photo-container .team-photo.active-photo {
+    opacity: .85 !important;
+}
+
+.hero-content {
+    text-shadow: 0 2px 12px #031e28;
+}
+
+@media (max-width: 850px) {
+
+    .photo-container .team-photo {
+        object-fit: contain;
+        object-position: center top;
+    }
+
+    .photo-container .team-photo.active-photo {
+        opacity: .95 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-container .team-photo {
+        transition: none !important;
+    }
+}
+</style>
+
+<script>
+(() => {
+    const photos = Array.from(
+        document.querySelectorAll(
+            ".photo-container .team-photo"
+        )
+    );
+
+    if (photos.length < 2) return;
+
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    let current = 0;
+
+    setInterval(() => {
+        if (document.hidden) return;
+
+        for (let i = 1; i < photos.length; i++) {
+            const next = (current + i) % photos.length;
+
+            if (photos[next].complete &&
+                photos[next].naturalWidth > 0) {
+
+                photos[current].classList.remove("active-photo");
+                photos[next].classList.add("active-photo");
+
+                current = next;
+                break;
+            }
+        }
+    }, 7000);
 })();
 </script>
 </body>
