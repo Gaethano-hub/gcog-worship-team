@@ -1410,5 +1410,71 @@ initializeProfile();
 </script>
 
 <script src="./aurora.js?v=3"></script>
+    <script>
+(() => {
+
+    if (document.getElementById("publicBirthday")) return;
+
+    const existing = document
+        .getElementById("showBirthday")
+        .closest(".full-width");
+
+    const section = document.createElement("div");
+
+    section.className = "full-width";
+
+    section.innerHTML = `
+        <label class="privacy-box">
+
+            <input type="checkbox"
+                   id="publicBirthday">
+
+            <div>
+                <strong>
+                    Célébrer mon anniversaire publiquement 🎉
+                </strong>
+
+                <p>
+                    J'autorise l'affichage de mon prénom
+                    ou surnom, du jour et du mois de mon
+                    anniversaire sur la page d'accueil
+                    publique du site.
+                </p>
+
+                <p>
+                    Une célébration animée sera affichée
+                    le jour de mon anniversaire.
+                    Mon année de naissance et mes autres
+                    informations personnelles resteront privées.
+                </p>
+
+                <p>
+                    Je peux désactiver cette option
+                    à tout moment.
+                </p>
+            </div>
+
+        </label>
+    `;
+
+    existing.after(section);
+
+    const originalPopulateForm = populateForm;
+
+    populateForm = function() {
+
+        originalPopulateForm();
+
+        document.getElementById("publicBirthday").checked =
+            currentProfile.public_birthday === true;
+    };
+
+    if (currentProfile) {
+        document.getElementById("publicBirthday").checked =
+            currentProfile.public_birthday === true;
+    }
+
+})();
+</script>
 </body>
 </html>
