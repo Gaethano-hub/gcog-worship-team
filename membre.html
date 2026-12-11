@@ -4383,5 +4383,150 @@ if (sundayMemberPage.hidden) {
 </script>
   <script src="./language.js"></script>
 <script src="./aurora.js?v=3"></script>
+  <style>
+
+.gcog-home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 1px solid var(--teal);
+    border-radius: 6px;
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    flex-shrink: 0;
+    transition: background .3s;
+}
+
+.gcog-home-button:hover {
+    background: rgba(212,180,119,.25);
+}
+
+.gcog-home-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.gcog-logo-link {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+@media(max-width: 800px) {
+
+    .gcog-home-button {
+        width: 35px;
+        height: 35px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .gcog-home-button span {
+        display: none;
+    }
+
+    #memberPage header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .notification-actions {
+        margin-left: auto;
+        gap: 8px;
+    }
+
+}
+
+</style>
+
+<script>
+(() => {
+
+    const english =
+        document.documentElement.lang === 'en' ||
+        localStorage.getItem('gcog_language') === 'en';
+
+    const homeLabel = english ? 'Home' : 'Accueil';
+
+    const header = document.querySelector(
+        '#memberPage header'
+    );
+
+    if (!header) return;
+
+    const logo = header.querySelector('.brand img');
+
+    if (logo && !logo.closest('a')) {
+
+        const logoLink = document.createElement('a');
+
+        logoLink.href = './index.html';
+        logoLink.className = 'gcog-logo-link';
+        logoLink.setAttribute('aria-label', homeLabel);
+        logoLink.title = homeLabel;
+
+        logo.before(logoLink);
+        logoLink.append(logo);
+
+    }
+
+    function addHomeButton() {
+
+        const actions = header.querySelector(
+            '.notification-actions'
+        );
+
+        if (!actions) return false;
+
+        if (document.getElementById('gcogHomeButton')) {
+            return true;
+        }
+
+        const home = document.createElement('a');
+
+        home.id = 'gcogHomeButton';
+        home.href = './index.html';
+        home.className = 'gcog-home-button';
+        home.title = homeLabel;
+        home.setAttribute('aria-label', homeLabel);
+
+        home.innerHTML = `
+            <i data-lucide="house"></i>
+            <span>${homeLabel}</span>
+        `;
+
+        actions.prepend(home);
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        return true;
+
+    }
+
+    if (!addHomeButton()) {
+
+        const observer = new MutationObserver(() => {
+
+            if (addHomeButton()) {
+                observer.disconnect();
+            }
+
+        });
+
+        observer.observe(header, {
+            childList: true,
+            subtree: true
+        });
+
+    }
+
+})();
+</script>
 </body>
 </html>
