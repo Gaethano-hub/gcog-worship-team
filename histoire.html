@@ -1,0 +1,1145 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notre Histoire | Worship Team of GCOG</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+    --gold: #d4b477;
+    --ivory: #f7f3e9;
+    --teal: #08292e;
+    --muted: #b9ceca;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    color: var(--ivory);
+    background: var(--teal);
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 20% 30%, #376c6555, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, #b99b4830, transparent 45%),
+        linear-gradient(140deg, #08292e, #123d40, #061d22);
+    background-size: 150% 150%;
+    animation: atmosphere 18s ease infinite alternate;
+}
+
+@keyframes atmosphere {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
+}
+
+header {
+    background: var(--ivory);
+    color: var(--teal);
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.brand strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.language {
+    border: 1px solid #b9a57c;
+    background: transparent;
+    color: var(--teal);
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px 65px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(58px, 9vw, 100px);
+    margin: 20px 0 10px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.gold-line {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px auto;
+}
+
+.timeline {
+    max-width: 1100px;
+    margin: 30px auto 90px;
+    position: relative;
+    padding: 20px;
+}
+
+.timeline:not(:empty)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(transparent, var(--gold), transparent);
+}
+
+.event {
+    position: relative;
+    width: 50%;
+    padding: 20px 40px 45px 0;
+    animation: reveal .8s ease both;
+}
+
+.event:nth-child(even) {
+    margin-left: 50%;
+    padding: 20px 0 45px 40px;
+}
+
+.event::after {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 20px #d4b47788;
+    position: absolute;
+    right: -6px;
+    top: 40px;
+}
+
+.event:nth-child(even)::after {
+    right: auto;
+    left: -5px;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.event-card {
+    background: linear-gradient(145deg, #ffffff0d, #ffffff03);
+    border: 1px solid #d4b47740;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px #00000020;
+}
+
+.event-card img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    display: block;
+}
+
+.event-content {
+    padding: 28px;
+}
+
+.year {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+}
+
+.category {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.event h2 {
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.event p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.featured {
+    border-color: var(--gold);
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 45px 20px;
+    line-height: 1.8;
+}
+
+.admin {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 30px;
+    border: 1px solid #d4b47755;
+    border-radius: 20px;
+    background: #09282eee;
+}
+
+.admin h2 {
+    color: var(--gold);
+    font-size: 35px;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+input:not([type="checkbox"]),
+textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    color: var(--ivory);
+    background: #123a3e;
+    border: 1px solid #ffffff30;
+    border-radius: 8px;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.action {
+    border: 0;
+    border-radius: 8px;
+    padding: 13px 20px;
+    background: var(--gold);
+    color: var(--teal);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid #d4b47766;
+    color: var(--gold);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.admin-item {
+    border-bottom: 1px solid #ffffff20;
+    padding: 20px 0;
+}
+
+.admin-item strong {
+    display: block;
+    margin-bottom: 10px;
+}
+
+#message {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--gold);
+}
+
+#preview {
+    max-width: 220px;
+    max-height: 180px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.quote {
+    text-align: center;
+    padding: 30px 20px 70px;
+}
+
+.quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-style: italic;
+    color: var(--gold);
+}
+
+footer {
+    background: var(--ivory);
+    color: var(--teal);
+    padding: 25px;
+    text-align: center;
+    font-size: 11px;
+}
+
+@media (max-width: 700px) {
+    header { justify-content: center; }
+    nav { justify-content: center; }
+    .hero { padding: 65px 20px 35px; }
+    .timeline { padding: 10px 15px; }
+    .timeline:not(:empty)::before { left: 20px; }
+
+    .event, .event:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        padding: 15px 0 30px 30px;
+    }
+
+    .event::after, .event:nth-child(even)::after {
+        left: 0;
+        right: auto;
+    }
+
+    .fields { grid-template-columns: 1fr; }
+    .admin { margin: 15px; padding: 20px; }
+    .event-content { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="brand" href="./index.html">
+        <img src="./logo.png" alt="GCOG">
+        <strong>Worship Team of GCOG</strong>
+    </a>
+
+    <nav>
+        <a href="./index.html" data-fr="Accueil" data-en="Home">Accueil</a>
+        <a href="./membre.html" data-fr="Espace Membre" data-en="Member Space">Espace Membre</a>
+        <button class="language" id="languageButton">EN</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="eyebrow"
+         data-fr="Héritage • Foi • Transmission"
+         data-en="Heritage • Faith • Legacy">
+         Héritage • Foi • Transmission
+    </div>
+
+    <h1 data-fr="Notre Histoire" data-en="Our Story">
+        Notre Histoire
+    </h1>
+
+    <div class="gold-line"></div>
+
+    <p data-fr="Un voyage à travers les années, les souvenirs et les moments qui ont façonné notre ministère."
+       data-en="A journey through the years, memories and moments that have shaped our ministry.">
+       Un voyage à travers les années, les souvenirs et les moments qui ont façonné notre ministère.
+    </p>
+
+    <div class="actions" id="adminAccess" hidden
+         style="justify-content:center">
+        <button class="action" id="openAdmin"
+                data-fr="Gérer notre histoire"
+                data-en="Manage our story">
+                Gérer notre histoire
+        </button>
+    </div>
+</section>
+
+<section class="admin" id="adminPanel" hidden>
+
+    <h2 data-fr="Administration de l'histoire"
+        data-en="History administration">
+        Administration de l'histoire
+    </h2>
+
+    <form id="historyForm">
+
+        <div class="fields">
+
+            <label>
+                <span data-fr="Année" data-en="Year">Année</span>
+                <input type="number" id="eventYear"
+                       min="1800" max="2200" required>
+            </label>
+
+            <label>
+                <span data-fr="Date exacte (facultative)"
+                      data-en="Exact date (optional)">
+                      Date exacte (facultative)
+                </span>
+                <input type="date" id="eventDate">
+            </label>
+
+            <label>
+                Titre français
+                <input id="titleFr" required>
+            </label>
+
+            <label>
+                English title
+                <input id="titleEn">
+            </label>
+
+            <label class="full">
+                Description française
+                <textarea id="descriptionFr" required></textarea>
+            </label>
+
+            <label class="full">
+                English description
+                <textarea id="descriptionEn"></textarea>
+            </label>
+
+            <label>
+                <span data-fr="Catégorie" data-en="Category">Catégorie</span>
+                <select id="category">
+                    <option value="foundation">Fondation / Foundation</option>
+                    <option value="milestone">Étape importante / Milestone</option>
+                    <option value="leadership">Leadership</option>
+                    <option value="celebration">Célébration / Celebration</option>
+                    <option value="memory">Souvenir / Memory</option>
+                    <option value="other">Autre / Other</option>
+                </select>
+            </label>
+
+            <label>
+                <span data-fr="Ordre d'affichage"
+                      data-en="Display order">
+                      Ordre d'affichage
+                </span>
+                <input type="number" id="position" value="0">
+            </label>
+
+            <label class="full">
+                <span data-fr="Photographie historique"
+                      data-en="Historical photograph">
+                      Photographie historique
+                </span>
+                <input type="file" id="photo"
+                       accept="image/jpeg,image/png,image/webp">
+                <img id="preview" alt="Preview" hidden>
+            </label>
+
+            <label class="full">
+                <input type="checkbox" id="removePhoto">
+                <span data-fr="Retirer la photo actuelle"
+                      data-en="Remove current photograph">
+                      Retirer la photo actuelle
+                </span>
+            </label>
+
+            <label>
+                <input type="checkbox" id="featured">
+                <span data-fr="Mettre en valeur"
+                      data-en="Highlight this event">
+                      Mettre en valeur
+                </span>
+            </label>
+
+            <label>
+                <input type="checkbox" id="published">
+                <span data-fr="Publier sur le site"
+                      data-en="Publish on website">
+                      Publier sur le site
+                </span>
+            </label>
+
+        </div>
+
+        <p style="font-size:11px;line-height:1.8;color:#b9ceca"
+           data-fr="Attention : les photos téléchargées sont publiques, même pour les brouillons. Utilisez uniquement des photos autorisées pour publication."
+           data-en="Uploaded photographs are public, even for drafts. Only upload photographs authorized for public use.">
+           Attention : les photos téléchargées sont publiques, même pour les brouillons. Utilisez uniquement des photos autorisées pour publication.
+        </p>
+
+        <div class="actions">
+            <button class="action" type="submit" id="saveButton"
+                    data-fr="Enregistrer"
+                    data-en="Save">
+                    Enregistrer
+            </button>
+
+            <button class="action secondary" type="button" id="resetButton"
+                    data-fr="Nouvelle entrée"
+                    data-en="New entry">
+                    Nouvelle entrée
+            </button>
+
+            <button class="action secondary" type="button" id="closeAdmin"
+                    data-fr="Fermer"
+                    data-en="Close">
+                    Fermer
+            </button>
+        </div>
+
+        <p id="message" role="status"></p>
+    </form>
+
+    <div id="adminList"></div>
+
+</section>
+
+<div class="empty" id="status" role="status"></div>
+
+<main class="timeline" id="timeline"></main>
+
+<section class="quote">
+    <div class="gold-line"></div>
+    <p data-fr="« Jusqu'ici l'Éternel nous a secourus. »"
+       data-en="“Thus far the Lord has helped us.”">
+       « Jusqu'ici l'Éternel nous a secourus. »
+    </p>
+    <div class="eyebrow">1 Samuel 7:12</div>
+</section>
+
+<footer>
+    © <span id="currentYear"></span> Worship Team of GCOG
+</footer>
+
+<script>
+const PROJECT_URL =
+    "https://abijugtncrypyuqueoxw.supabase.co";
+
+const PUBLIC_KEY =
+    "sb_publishable_Soze6IRzsi5XNKH42uLnJA_sLRPx_wq";
+
+const db = supabase.createClient(PROJECT_URL, PUBLIC_KEY);
+
+const $ = id => document.getElementById(id);
+
+let language =
+    localStorage.getItem("gcog_language") === "en" ? "en" : "fr";
+
+let isAdmin = false;
+let entries = [];
+let editingId = null;
+let currentImage = null;
+let busy = false;
+
+const tr = (fr, en) => language === "en" ? en : fr;
+
+const categories = {
+    foundation: ["Fondation", "Foundation"],
+    milestone: ["Étape importante", "Milestone"],
+    leadership: ["Leadership", "Leadership"],
+    celebration: ["Célébration", "Celebration"],
+    memory: ["Souvenir", "Memory"],
+    other: ["Autre", "Other"]
+};
+
+function element(tag, className, text) {
+    const node = document.createElement(tag);
+
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+
+    return node;
+}
+
+function safeImage(url) {
+    if (!url) return null;
+
+    try {
+        const parsed = new URL(url);
+
+        if (
+            parsed.origin === PROJECT_URL &&
+            parsed.pathname.startsWith(
+                "/storage/v1/object/public/ministry-history/"
+            )
+        ) return parsed.href;
+    } catch {}
+
+    return null;
+}
+
+function applyLanguage() {
+    document.documentElement.lang = language;
+
+    document.title = tr(
+        "Notre Histoire",
+        "Our Story"
+    ) + " | Worship Team of GCOG";
+
+    document.querySelectorAll("[data-fr][data-en]")
+        .forEach(node => {
+            node.textContent = node.dataset[language];
+        });
+
+    $("languageButton").textContent =
+        language === "fr" ? "EN" : "FR";
+
+    renderHistory();
+    if (isAdmin) renderAdmin();
+}
+
+$("languageButton").onclick = () => {
+    language = language === "fr" ? "en" : "fr";
+
+    localStorage.setItem("gcog_language", language);
+
+    applyLanguage();
+};
+
+function renderHistory() {
+    $("timeline").replaceChildren();
+
+    const published = entries.filter(item => item.published);
+
+    $("status").textContent = published.length
+        ? ""
+        : tr(
+            "Notre histoire sera bientôt disponible.",
+            "Our story will be available soon."
+        );
+
+    $("status").hidden = published.length > 0;
+
+    published.forEach(item => {
+
+        const event = element("article", "event");
+
+        const card = element(
+            "div",
+            "event-card" + (item.featured ? " featured" : "")
+        );
+
+        const imageUrl = safeImage(item.image_url);
+
+        if (imageUrl) {
+            const image = element("img");
+
+            image.src = imageUrl;
+            image.loading = "lazy";
+            image.alt = item.title_fr;
+
+            card.append(image);
+        }
+
+        const content = element("div", "event-content");
+
+        let dateLabel = String(item.event_year);
+
+        if (item.event_date) {
+            dateLabel = new Intl.DateTimeFormat(
+                language === "fr" ? "fr-FR" : "en-US",
+                {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC"
+                }
+            ).format(
+                new Date(item.event_date + "T12:00:00Z")
+            );
+        }
+
+        const category = categories[item.category]
+            || categories.other;
+
+        content.append(
+            element("div", "year", dateLabel),
+            element("div", "category", tr(...category)),
+            element(
+                "h2",
+                "",
+                tr(item.title_fr, item.title_en || item.title_fr)
+            ),
+            element(
+                "p",
+                "",
+                tr(
+                    item.description_fr,
+                    item.description_en || item.description_fr
+                )
+            )
+        );
+
+        card.append(content);
+        event.append(card);
+
+        $("timeline").append(event);
+    });
+}
+
+async function loadHistory() {
+    const all = [];
+    const pageSize = 200;
+
+    try {
+        for (let start = 0; ; start += pageSize) {
+
+            let query = db
+                .from("ministry_history")
+                .select("*")
+                .order("event_year", { ascending: true })
+                .order("event_date", { ascending: true })
+                .order("position", { ascending: true })
+                .order("id", { ascending: true })
+                .range(start, start + pageSize - 1);
+
+            if (!isAdmin) {
+                query = query.eq("published", true);
+            }
+
+            const { data, error } = await query;
+
+            if (error) throw error;
+
+            all.push(...data);
+
+            if (data.length < pageSize) break;
+        }
+
+        entries = all;
+
+        renderHistory();
+
+        if (isAdmin) renderAdmin();
+
+    } catch (error) {
+
+        $("status").hidden = false;
+        $("status").textContent = tr(
+            "Impossible de charger l'histoire.",
+            "Unable to load the history."
+        );
+
+        console.error(error);
+    }
+}
+
+function renderAdmin() {
+    $("adminList").replaceChildren();
+
+    entries.forEach(item => {
+
+        const row = element("div", "admin-item");
+
+        row.append(
+            element(
+                "strong",
+                "",
+                item.event_year + " — " + item.title_fr
+            ),
+            element(
+                "div",
+                "category",
+                item.published
+                    ? tr("Publié", "Published")
+                    : tr("Brouillon", "Draft")
+            )
+        );
+
+        const actions = element("div", "actions");
+
+        const edit = element(
+            "button",
+            "action secondary",
+            tr("Modifier", "Edit")
+        );
+
+        edit.onclick = () => editEntry(item);
+
+        const publish = element(
+            "button",
+            "action secondary",
+            item.published
+                ? tr("Dépublier", "Unpublish")
+                : tr("Publier", "Publish")
+        );
+
+        publish.onclick = async () => {
+
+            if (busy) return;
+            busy = true;
+
+            try {
+                const { error } = await db
+                    .from("ministry_history")
+                    .update({ published: !item.published })
+                    .eq("id", item.id)
+                    .select("id")
+                    .single();
+
+                if (error) throw error;
+
+                await loadHistory();
+
+            } catch (error) {
+                $("message").textContent = error.message;
+            } finally {
+                busy = false;
+            }
+        };
+
+        const remove = element(
+            "button",
+            "action secondary",
+            tr("Supprimer", "Delete")
+        );
+
+        remove.onclick = async () => {
+
+            if (busy || !confirm(tr(
+                "Supprimer définitivement cette entrée ?",
+                "Permanently delete this entry?"
+            ))) return;
+
+            busy = true;
+
+            try {
+                const { error } = await db
+                    .from("ministry_history")
+                    .delete()
+                    .eq("id", item.id)
+                    .select("id")
+                    .single();
+
+                if (error) throw error;
+
+                if (editingId === item.id) resetForm();
+
+                await loadHistory();
+
+            } catch (error) {
+                $("message").textContent = error.message;
+            } finally {
+                busy = false;
+            }
+        };
+
+        actions.append(edit, publish, remove);
+        row.append(actions);
+        $("adminList").append(row);
+    });
+}
+
+function editEntry(item) {
+    if (busy) return;
+
+    resetForm();
+
+    editingId = item.id;
+    currentImage = item.image_url;
+
+    $("eventYear").value = item.event_year;
+    $("eventDate").value = item.event_date || "";
+    $("titleFr").value = item.title_fr;
+    $("titleEn").value = item.title_en || "";
+    $("descriptionFr").value = item.description_fr;
+    $("descriptionEn").value = item.description_en || "";
+    $("category").value = item.category;
+    $("position").value = item.position;
+    $("featured").checked = item.featured;
+    $("published").checked = item.published;
+
+    const url = safeImage(currentImage);
+
+    if (url) {
+        $("preview").src = url;
+        $("preview").hidden = false;
+    }
+
+    $("adminPanel").scrollIntoView({ behavior: "smooth" });
+}
+
+function resetForm() {
+    editingId = null;
+    currentImage = null;
+
+    $("historyForm").reset();
+    $("eventYear").value = new Date().getFullYear();
+    $("category").value = "milestone";
+    $("preview").hidden = true;
+    $("preview").removeAttribute("src");
+    $("message").textContent = "";
+}
+
+$("resetButton").onclick = () => {
+    if (!busy) resetForm();
+};
+
+$("openAdmin").onclick = () => {
+    if (!isAdmin) return;
+
+    $("adminPanel").hidden = false;
+    $("adminPanel").scrollIntoView({ behavior: "smooth" });
+};
+
+$("closeAdmin").onclick = () => {
+    $("adminPanel").hidden = true;
+};
+
+$("historyForm").onsubmit = async event => {
+
+    event.preventDefault();
+
+    if (!isAdmin || busy) return;
+
+    const year = Number($("eventYear").value);
+    const date = $("eventDate").value;
+
+    if (date && Number(date.slice(0, 4)) !== year) {
+        $("message").textContent = tr(
+            "La date doit correspondre à l'année.",
+            "The date must match the year."
+        );
+        return;
+    }
+
+    const file = $("photo").files[0];
+
+    if (file && (
+        file.size > 10485760 ||
+        !["image/jpeg", "image/png", "image/webp"]
+            .includes(file.type)
+    )) {
+        $("message").textContent = tr(
+            "Photo invalide. Maximum 10 Mo.",
+            "Invalid photograph. Maximum 10 MB."
+        );
+        return;
+    }
+
+    busy = true;
+    $("saveButton").disabled = true;
+
+    let uploadedPath = null;
+    let saved = false;
+
+    $("message").textContent = tr(
+        "Enregistrement en cours...",
+        "Saving..."
+    );
+
+    try {
+
+        let imageUrl = $("removePhoto").checked
+            ? null
+            : currentImage;
+
+        if (file) {
+
+            const extension = {
+                "image/jpeg": "jpg",
+                "image/png": "png",
+                "image/webp": "webp"
+            }[file.type];
+
+            const path =
+                crypto.randomUUID() + "." + extension;
+
+            const { error } = await db.storage
+                .from("ministry-history")
+                .upload(path, file, {
+                    contentType: file.type,
+                    upsert: false
+                });
+
+            if (error) throw error;
+
+            uploadedPath = path;
+
+            imageUrl = db.storage
+                .from("ministry-history")
+                .getPublicUrl(path).data.publicUrl;
+        }
+
+        const payload = {
+            event_year: year,
+            event_date: date || null,
+            title_fr: $("titleFr").value.trim(),
+            title_en: $("titleEn").value.trim() || null,
+            description_fr: $("descriptionFr").value.trim(),
+            description_en: $("descriptionEn").value.trim() || null,
+            category: $("category").value,
+            position: Number($("position").value || 0),
+            image_url: imageUrl,
+            featured: $("featured").checked,
+            published: $("published").checked
+        };
+
+        if (!payload.title_fr || !payload.description_fr) {
+            throw new Error(tr(
+                "Le titre et la description sont obligatoires.",
+                "Title and description are required."
+            ));
+        }
+
+        const result = editingId
+            ? await db.from("ministry_history")
+                .update(payload)
+                .eq("id", editingId)
+                .select("id")
+                .single()
+            : await db.from("ministry_history")
+                .insert(payload)
+                .select("id")
+                .single();
+
+        if (result.error) throw result.error;
+
+        saved = true;
+
+        resetForm();
+
+        $("message").textContent = tr(
+            "Enregistré avec succès !",
+            "Successfully saved!"
+        );
+
+        await loadHistory();
+
+    } catch (error) {
+
+        if (uploadedPath && !saved) {
+            await db.storage
+                .from("ministry-history")
+                .remove([uploadedPath]);
+        }
+
+        $("message").textContent =
+            error.message || tr(
+                "Une erreur est survenue.",
+                "An error occurred."
+            );
+
+    } finally {
+        busy = false;
+        $("saveButton").disabled = false;
+    }
+};
+
+async function initialize() {
+
+    $("currentYear").textContent =
+        new Date().getFullYear();
+
+    resetForm();
+    applyLanguage();
+
+    try {
+        const { data } = await db.auth.getUser();
+
+        if (data?.user) {
+            const { data: allowed, error } =
+                await db.rpc("is_admin");
+
+            isAdmin = !error && allowed === true;
+        }
+    } catch {
+        isAdmin = false;
+    }
+
+    $("adminAccess").hidden = !isAdmin;
+
+    await loadHistory();
+
+    if (
+        isAdmin &&
+        new URLSearchParams(location.search)
+            .get("from") === "admin"
+    ) {
+        $("adminPanel").hidden = false;
+    }
+}
+
+initialize();
+</script>
+
+</body>
+</html>
