@@ -4567,5 +4567,49 @@ if (sundayMemberPage.hidden) {
 
 })();
 </script>
+  <script>
+(() => {
+
+    const menu = document.querySelector(".menu");
+
+    if (!menu || document.getElementById("ministryMemberCard")) {
+        return;
+    }
+
+    const english =
+        localStorage.getItem("gcog_language") === "en";
+
+    const card = document.createElement("button");
+
+    card.id = "ministryMemberCard";
+    card.className = "menu-item";
+    card.type = "button";
+
+    card.innerHTML = `
+        <i data-lucide="church"></i>
+
+        <h3>
+            ${english ? "Our Ministry" : "Notre Ministère"}
+        </h3>
+
+        <p>
+            ${english
+                ? "Discover our mission, vision, values and leadership."
+                : "Découvrez notre mission, notre vision, nos valeurs et nos responsables."}
+        </p>
+    `;
+
+    card.addEventListener("click", () => {
+        location.href = "./ministere.html";
+    });
+
+    menu.appendChild(card);
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+})();
+</script>
 </body>
 </html>
