@@ -1199,8 +1199,12 @@ $('profileForm').addEventListener('submit', async event => {
         voice_type: $('voiceType').value || null,
 
         show_birthday:
-            $('showBirthday').checked &&
-            Boolean($('birthday').value)
+    $('showBirthday').checked &&
+    Boolean($('birthday').value),
+
+public_birthday:
+    $('publicBirthday').checked &&
+    Boolean($('birthday').value)
     };
 
     $('saveButton').disabled = true;
