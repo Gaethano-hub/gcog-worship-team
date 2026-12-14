@@ -2646,5 +2646,89 @@ document.querySelectorAll('#navigation a').forEach(link => {
     display: none !important;
 }
 </style>
+    <style>
+@media (min-width: 1001px) {
+    .quick-links {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 851px) and (max-width: 1200px) {
+    header nav {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 850px) {
+    .quick-links .quick-card:last-child {
+        grid-column: auto;
+    }
+}
+
+#historyNavLink {
+    white-space: nowrap;
+}
+</style>
+
+<script>
+(() => {
+
+    const navigation = document.getElementById("navigation");
+
+    if (navigation && !document.getElementById("historyNavLink")) {
+
+        const historyLink = document.createElement("a");
+
+        historyLink.id = "historyNavLink";
+        historyLink.href = "./histoire.html";
+        historyLink.textContent = "Notre Histoire";
+
+        const aboutLink = navigation.querySelector('a[href="#about"]');
+
+        if (aboutLink) {
+            aboutLink.after(historyLink);
+        } else {
+            navigation.append(historyLink);
+        }
+    }
+
+    const quickLinks = document.querySelector(".quick-links");
+
+    if (quickLinks && !document.getElementById("historyQuickCard")) {
+
+        const card = document.createElement("a");
+
+        card.id = "historyQuickCard";
+        card.className = "quick-card";
+        card.href = "./histoire.html";
+
+        card.innerHTML = `
+            <div class="icon-box">
+                <i data-lucide="book-open"></i>
+            </div>
+
+            <div class="card-text">
+                <h2>Notre Histoire</h2>
+
+                <p>
+                    Nos origines, notre parcours
+                    et nos précieux souvenirs.
+                </p>
+
+                <span class="card-link">
+                    Découvrir notre histoire →
+                </span>
+            </div>
+        `;
+
+        quickLinks.append(card);
+    }
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+})();
+</script>
 </body>
 </html>
