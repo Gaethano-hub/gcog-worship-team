@@ -4528,5 +4528,44 @@ if (sundayMemberPage.hidden) {
 
 })();
 </script>
+  <script>
+(() => {
+
+    const menu = document.querySelector(".menu");
+
+    if (!menu || document.getElementById("historyMemberCard")) return;
+
+    const english = localStorage.getItem("gcog_language") === "en";
+
+    const card = document.createElement("button");
+
+    card.id = "historyMemberCard";
+    card.className = "menu-item";
+    card.type = "button";
+
+    card.innerHTML = `
+        <i data-lucide="book-open"></i>
+
+        <h3>${english ? "Our Story" : "Notre Histoire"}</h3>
+
+        <p>
+            ${english
+                ? "Discover our heritage, milestones and memories."
+                : "Découvrez notre héritage, notre parcours et nos souvenirs."}
+        </p>
+    `;
+
+    card.addEventListener("click", () => {
+        location.href = "./histoire.html";
+    });
+
+    menu.append(card);
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+})();
+</script>
 </body>
 </html>
