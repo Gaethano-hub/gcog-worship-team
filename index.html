@@ -2730,5 +2730,67 @@ document.querySelectorAll('#navigation a').forEach(link => {
 
 })();
 </script>
+    <style>
+#ministryNavLink {
+    white-space: nowrap;
+}
+
+@media (min-width: 851px) and (max-width: 1300px) {
+    header nav {
+        gap: 10px;
+    }
+
+    header nav a {
+        font-size: 11px;
+    }
+}
+
+@media (min-width: 851px) and (max-width: 1050px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    header nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+</style>
+
+<script>
+(() => {
+
+    const navigation = document.getElementById("navigation");
+
+    if (navigation && !document.getElementById("ministryNavLink")) {
+
+        const link = document.createElement("a");
+
+        link.id = "ministryNavLink";
+        link.href = "./ministere.html";
+        link.textContent = "Notre Ministère";
+
+        const historyLink =
+            document.getElementById("historyNavLink");
+
+        if (historyLink) {
+            historyLink.before(link);
+        } else {
+            navigation.append(link);
+        }
+    }
+
+    const heroButton = document.querySelector(
+        '.hero-content .gold-button[href="#about"]'
+    );
+
+    if (heroButton) {
+        heroButton.href = "./ministere.html";
+    }
+
+})();
+</script>
 </body>
 </html>
