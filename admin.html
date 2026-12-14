@@ -1556,5 +1556,42 @@ initializeAdmin();
 
 })();
 </script>
+  <script>
+(() => {
+
+    const modules = document.querySelector(".modules");
+
+    if (!modules || document.getElementById("ministryAdminCard")) {
+        return;
+    }
+
+    const card = document.createElement("button");
+
+    card.id = "ministryAdminCard";
+    card.className = "module glass";
+    card.type = "button";
+
+    card.innerHTML = `
+        <i data-lucide="church"></i>
+        <h3>Notre Ministère</h3>
+        <p>
+            Gérez la mission, la vision, les valeurs,
+            les responsables et les informations
+            de notre ministère.
+        </p>
+    `;
+
+    card.addEventListener("click", () => {
+        location.href = "./ministere.html?from=admin";
+    });
+
+    modules.appendChild(card);
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+})();
+</script>
 </body>
 </html>
