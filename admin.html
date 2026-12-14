@@ -1520,5 +1520,41 @@ initializeAdmin();
 </script>
 <style>body.gcog-themed main {position:relative;isolation:isolate;} body.gcog-themed main::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('worship-bottom.jpg') center bottom / cover no-repeat;opacity:.15;mask-image:linear-gradient(transparent 45%,black);}</style>
 <script src="./aurora.js?v=3"></script>
+  <script>
+(() => {
+
+    const modules = document.querySelector(".modules");
+
+    if (!modules || document.getElementById("historyAdminCard")) return;
+
+    const card = document.createElement("button");
+
+    card.id = "historyAdminCard";
+    card.className = "module glass";
+    card.type = "button";
+
+    card.innerHTML = `
+        <i data-lucide="book-open"></i>
+
+        <h3>Notre Histoire</h3>
+
+        <p>
+            Gérez les archives, les événements historiques,
+            les photographies et les souvenirs du ministère.
+        </p>
+    `;
+
+    card.addEventListener("click", () => {
+        location.href = "./histoire.html?from=admin";
+    });
+
+    modules.append(card);
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+})();
+</script>
 </body>
 </html>
