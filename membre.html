@@ -5077,5 +5077,125 @@ if (sundayMemberPage.hidden) {
 
 })();
 </script>
+  <style>
+@media(max-width:800px){
+
+    /* Champagne pearl header */
+
+    #memberPage header{
+        background:linear-gradient(
+            120deg,
+            #fffdf7 0%,
+            #eee4d2 50%,
+            #faf5eb 100%
+        ) !important;
+
+        border-bottom:1px solid #c6aa72;
+        box-shadow:0 5px 25px #00000018;
+    }
+
+    #memberPage header .brand h2{
+        color:#123c40 !important;
+    }
+
+    #memberPage header .brand span{
+        color:#927443 !important;
+    }
+
+    #memberPage header button,
+    #memberPage header a,
+    #memberPage header svg{
+        color:#123c40 !important;
+    }
+
+    #memberPage header button{
+        border-color:#bca77e !important;
+    }
+
+    #memberPage header button[aria-pressed="true"]{
+        background:#123c40 !important;
+        color:#ffffff !important;
+    }
+
+    /* Luxury editorial scripture card */
+
+    #memberPage .cinematic-inspiration{
+        position:relative;
+        isolation:isolate;
+        padding:26px 22px;
+        border-radius:7px 32px 7px 32px;
+        border:1px solid #d9c49a;
+
+        background:
+            radial-gradient(
+                ellipse at 100% 0%,
+                #d9b77555,
+                transparent 55%
+            ),
+            linear-gradient(
+                135deg,
+                #fffdf7,
+                #f1e8d8 65%,
+                #e5d4b5
+            ) !important;
+
+        box-shadow:
+            0 15px 40px #00000035,
+            inset 0 1px 2px #ffffff;
+    }
+
+    .cinematic-inspiration::before{
+        content:"✧";
+        position:absolute;
+        right:15px;
+        top:5px;
+        font-size:85px;
+        color:#b6955425;
+        z-index:-1;
+    }
+
+    #memberPage .cinematic-inspiration .eyebrow{
+        color:#98743d !important;
+        letter-spacing:2px;
+    }
+
+    #memberPage .cinematic-inspiration .verse{
+        color:#173c3d !important;
+        font-size:29px;
+        line-height:1.25;
+        font-weight:500;
+        text-shadow:none;
+    }
+
+    #memberPage .cinematic-inspiration .reference{
+        color:#94713c !important;
+    }
+
+    #memberPage .cinematic-inspiration p{
+        color:#173c3d;
+    }
+
+    #memberPage .cinematic-inspiration a{
+        color:#8b6935 !important;
+        font-size:11px;
+    }
+
+    .cinematic-inspiration::after{
+        background:linear-gradient(
+            115deg,
+            transparent 25%,
+            #ffffff88 48%,
+            transparent 70%
+        );
+        animation:cinematicLight 12s infinite;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .cinematic-inspiration::after{
+        animation:none;
+    }
+}
+</style>
 </body>
 </html>
