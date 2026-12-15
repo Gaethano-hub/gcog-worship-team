@@ -1680,74 +1680,6 @@ document.querySelectorAll('#navigation a').forEach(link => {
 }
 </style>
 
-<style>
-.photo-container .team-photo {
-    animation: none !important;
-    opacity: 0 !important;
-    transition: opacity 2s ease-in-out;
-}
-
-.photo-container .team-photo.active-photo {
-    opacity: .62 !important;
-}
-
-@media (max-width: 850px) {
-
-    .photo-container {
-        height: clamp(360px, 110vw, 650px) !important;
-        overflow: hidden;
-
-        -webkit-mask-image: linear-gradient(
-            to bottom,
-            black 0%,
-            black 30%,
-            rgba(0,0,0,.8) 45%,
-            rgba(0,0,0,.4) 65%,
-            rgba(0,0,0,.08) 85%,
-            transparent 100%
-        ) !important;
-
-        mask-image: linear-gradient(
-            to bottom,
-            black 0%,
-            black 30%,
-            rgba(0,0,0,.8) 45%,
-            rgba(0,0,0,.4) 65%,
-            rgba(0,0,0,.08) 85%,
-            transparent 100%
-        ) !important;
-    }
-
-    .photo-container .team-photo {
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-        object-position: center 30% !important;
-
-        -webkit-mask-image: none !important;
-        mask-image: none !important;
-
-        filter: saturate(.85) contrast(.98);
-        transform: none !important;
-        will-change: auto;
-    }
-
-    .photo-container .team-photo.active-photo {
-        opacity: .85 !important;
-    }
-
-    .photo-container::after {
-        display: none !important;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .photo-container .team-photo {
-        transition: none !important;
-    }
-}
-</style>
-
 <script>
 (() => {
 
@@ -2940,5 +2872,148 @@ document.querySelectorAll('#navigation a').forEach(link => {
     }
 }
 </style>
+    <style>
+.photo-container .team-photo {
+    animation: none !important;
+    opacity: 0 !important;
+    transition: opacity 2s ease-in-out;
+}
+
+.photo-container .team-photo.active-photo {
+    opacity: .62 !important;
+}
+
+@media (max-width: 850px) {
+
+    .photo-container {
+        height: clamp(360px, 110vw, 650px) !important;
+        overflow: hidden;
+
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            black 0%,
+            black 30%,
+            rgba(0,0,0,.8) 45%,
+            rgba(0,0,0,.4) 65%,
+            rgba(0,0,0,.08) 85%,
+            transparent 100%
+        ) !important;
+
+        mask-image: linear-gradient(
+            to bottom,
+            black 0%,
+            black 30%,
+            rgba(0,0,0,.8) 45%,
+            rgba(0,0,0,.4) 65%,
+            rgba(0,0,0,.08) 85%,
+            transparent 100%
+        ) !important;
+    }
+
+    .photo-container .team-photo {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center 30% !important;
+
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+
+        filter: saturate(.85) contrast(.98);
+        transform: none !important;
+        will-change: auto;
+    }
+
+    .photo-container .team-photo.active-photo {
+        opacity: .85 !important;
+    }
+
+    .photo-container::after {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-container .team-photo {
+        transition: none !important;
+    }
+}
+</style>
+
+<script>
+(() => {
+
+    const photos = Array.from(
+        document.querySelectorAll(
+            '.photo-container .team-photo'
+        )
+    );
+
+    if (photos.length < 2) return;
+
+    let current = 0;
+
+    photos.forEach((photo, index) => {
+        photo.loading = 'eager';
+        photo.classList.toggle(
+            'active-photo',
+            index === 0
+        );
+    });
+
+    function nextPhoto() {
+
+        if (document.hidden) return;
+
+        for (let i = 1; i < photos.length; i++) {
+
+            const next = (current + i) % photos.length;
+
+            if (
+                photos[next].complete &&
+                photos[next].naturalWidth > 0
+            ) {
+
+                photos[current].classList.remove(
+                    'active-photo'
+                );
+
+                photos[next].classList.add(
+                    'active-photo'
+                );
+
+                current = next;
+                break;
+            }
+        }
+    }
+
+    let timer;
+
+    function startSlideshow() {
+        clearInterval(timer);
+        timer = setInterval(nextPhoto, 6000);
+    }
+
+    document.addEventListener(
+        'visibilitychange',
+        () => {
+            if (document.hidden) {
+                clearInterval(timer);
+            } else {
+                startSlideshow();
+            }
+        }
+    );
+
+    window.addEventListener(
+        'pageshow',
+        startSlideshow
+    );
+
+    startSlideshow();
+
+})();
+</script>
 </body>
 </html>
