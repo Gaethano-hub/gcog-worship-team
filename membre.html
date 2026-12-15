@@ -4611,5 +4611,471 @@ if (sundayMemberPage.hidden) {
 
 })();
 </script>
+  <style>
+#cinematicNav {
+    display: none;
+}
+
+@media(max-width:800px) {
+
+    #memberPage {
+        padding-bottom: 100px;
+        background: #06282d;
+    }
+
+    #memberPage header {
+        background: linear-gradient(120deg,#06282d,#17464a);
+        color: #f7f3e9;
+        padding: 14px 5%;
+        border-bottom: 1px solid #d4b47755;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand h2 {
+        font-size: 21px;
+        color: #f7f3e9;
+    }
+
+    .brand span {
+        color: #d4b477;
+    }
+
+    .brand img {
+        width: 43px;
+        height: 43px;
+    }
+
+    .notification-bell,
+    .gcog-home-button,
+    #logoutButton {
+        color: #e8cc94 !important;
+        border-color: #d4b47766 !important;
+    }
+
+    #memberPage .hero {
+        min-height: auto;
+        display: block;
+        background:
+            radial-gradient(
+                ellipse at 95% 10%,
+                #d4b47730,
+                transparent 45%
+            ),
+            linear-gradient(145deg,#103b40,#06282d);
+    }
+
+    #memberPage .photo {
+        filter: saturate(.85);
+        background-size: cover;
+        background-position: center top;
+        -webkit-mask-image: linear-gradient(
+            black,transparent 75%
+        );
+        mask-image: linear-gradient(
+            black,transparent 75%
+        );
+    }
+
+    #memberPage .photo.active {
+        opacity: .65;
+    }
+
+    #memberPage .overlay {
+        background: linear-gradient(
+            180deg,
+            #06282d22,
+            #06282dbb 50%,
+            #06282d 100%
+        );
+    }
+
+    #memberPage .hero-content {
+        width: 100%;
+        padding: 30px 6% 20px;
+    }
+
+    #memberPage .hero h1 {
+        font-size: 42px;
+        line-height: 1.05;
+        margin: 12px 0;
+    }
+
+    #memberName {
+        font-style: italic;
+        color: #efd19a;
+        text-shadow: 0 0 24px #d4b47744;
+    }
+
+    #memberPage .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    #memberPage .subtitle {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    #memberPage .gold-line {
+        display: none;
+    }
+
+    .cinematic-inspiration {
+        position: relative;
+        overflow: hidden;
+        margin-top: 22px;
+        padding: 20px;
+        border-radius: 22px;
+        border: 1px solid #d4b47788;
+
+        background:
+            linear-gradient(
+                110deg,
+                #103b40ee,
+                #103b4077
+            ),
+            url('worship-bottom.jpg')
+            center / cover;
+
+        box-shadow:
+            inset 0 1px 2px #ffffff55,
+            inset 0 -2px 10px #d4b47722,
+            0 12px 35px #00000033;
+
+        -webkit-backdrop-filter: blur(15px);
+        backdrop-filter: blur(15px);
+    }
+
+    #memberPage .verse {
+        font-size: 27px;
+        line-height: 1.15;
+        margin: 12px 0;
+    }
+
+    #memberPage .reference {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    #todayDate {
+        margin-top: 14px;
+        font-size: 10px;
+    }
+
+    #memberPage .dashboard {
+        padding: 15px 5% 35px;
+        background:
+            radial-gradient(
+                ellipse at 100% 30%,
+                #d4b47718,
+                transparent 45%
+            ),
+            #06282d;
+    }
+
+    #memberPage .section-heading {
+        text-align: left;
+        margin-bottom: 16px;
+    }
+
+    #memberPage .section-heading h2 {
+        font-size: 30px;
+        margin: 6px 0;
+    }
+
+    #memberPage .section-heading p {
+        display: none;
+    }
+
+    #memberPage .menu {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 9px;
+    }
+
+    #memberPage .menu-item {
+        min-width: 0;
+        min-height: 88px;
+        padding: 12px 4px;
+        border-radius: 17px;
+        text-align: center;
+
+        background: linear-gradient(
+            145deg,
+            #ffffff25,
+            #ffffff06 55%,
+            #d4b47718
+        );
+
+        border: 1px solid #d4b47766;
+
+        box-shadow:
+            inset 0 1px 2px #ffffff44,
+            inset 0 -2px 8px #d4b47718,
+            0 6px 15px #00000033;
+    }
+
+    #memberPage .menu-item svg {
+        width: 25px;
+        height: 25px;
+        margin-bottom: 7px;
+        color: #e8cc94;
+        filter: drop-shadow(0 0 7px #d4b47755);
+    }
+
+    #memberPage .menu-item h3 {
+        font-family: 'Montserrat',sans-serif;
+        font-size: 9px;
+        font-weight: 500;
+        line-height: 1.4;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    #memberPage .menu-item p {
+        display: none;
+    }
+
+    #memberPage .sunday-preview {
+        border-radius: 20px;
+        margin: 18px 0 0;
+        max-width: none;
+
+        background:
+            linear-gradient(
+                110deg,
+                #103b40f5,
+                #103b4088
+            ),
+            url('worship-bottom.jpg')
+            center / cover;
+
+        box-shadow:
+            inset 0 1px 2px #ffffff44,
+            0 10px 30px #00000033;
+    }
+
+    #memberPage footer {
+        background: transparent;
+        color: #d4b477;
+        padding: 25px;
+    }
+
+    #cinematicNav {
+        position: fixed;
+        bottom: max(10px,env(safe-area-inset-bottom));
+        left: 3%;
+        right: 3%;
+        z-index: 1000;
+
+        display: grid;
+        grid-template-columns: repeat(5,minmax(0,1fr));
+        gap: 3px;
+
+        padding: 9px 5px;
+        border-radius: 24px;
+        border: 1px solid #d4b47788;
+
+        background: linear-gradient(
+            135deg,
+            #21494cf5,
+            #06282df5
+        );
+
+        -webkit-backdrop-filter: blur(24px);
+        backdrop-filter: blur(24px);
+
+        box-shadow:
+            inset 0 1px 2px #ffffff44,
+            0 10px 40px #00000066;
+    }
+
+    #cinematicNav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 48px;
+        padding: 7px 2px;
+        border-radius: 16px;
+        text-decoration: none;
+        color: #e8e3d8;
+        font-size: 9px;
+    }
+
+    #cinematicNav svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    #cinematicNav a:first-child {
+        color: #f4dbac;
+        background: linear-gradient(
+            145deg,
+            #d4b47755,
+            #d4b47711
+        );
+        box-shadow: inset 0 1px 1px #d4b47788;
+    }
+
+    .cinematic-inspiration::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+            115deg,
+            transparent 25%,
+            #f5d9a518 48%,
+            transparent 70%
+        );
+        transform: translateX(-100%);
+        animation: cinematicLight 9s infinite;
+    }
+
+    @keyframes cinematicLight {
+        0%,20% {
+            transform: translateX(-100%);
+        }
+        65%,100% {
+            transform: translateX(100%);
+        }
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .cinematic-inspiration::after {
+        animation: none;
+    }
+}
+</style>
+
+<script>
+(() => {
+
+    const page = document.getElementById('memberPage');
+    const hero = document.querySelector('.hero-content');
+    const dashboard = document.querySelector('.dashboard');
+    const menu = document.querySelector('.menu');
+
+    if (!page || !hero || !dashboard || !menu) return;
+
+    const english =
+        localStorage.getItem('gcog_language') === 'en';
+
+    const mobile = window.matchMedia('(max-width:800px)');
+
+    const verse = document.getElementById('dailyVerse');
+    const reference = document.getElementById('verseReference');
+    const label = verse.previousElementSibling;
+    const date = document.getElementById('todayDate');
+
+    const card = document.createElement('div');
+    card.className = 'cinematic-inspiration';
+
+    const nav = document.createElement('nav');
+    nav.id = 'cinematicNav';
+    nav.setAttribute(
+        'aria-label',
+        english ? 'Main navigation' : 'Navigation principale'
+    );
+
+    dashboard.id = 'cinematicDashboard';
+
+    nav.innerHTML = `
+        <a href="./membre.html" aria-current="page">
+            <i data-lucide="house"></i>
+            ${english ? 'Home' : 'Accueil'}
+        </a>
+        <a href="./calendrier.html">
+            <i data-lucide="calendar-days"></i>
+            Agenda
+        </a>
+        <a href="./chants.html">
+            <i data-lucide="music"></i>
+            ${english ? 'Songs' : 'Chants'}
+        </a>
+        <a href="./communaute.html">
+            <i data-lucide="messages-square"></i>
+            ${english ? 'Community' : 'Communauté'}
+        </a>
+        <a href="#cinematicDashboard">
+            <i data-lucide="layout-grid"></i>
+            ${english ? 'More' : 'Plus'}
+        </a>
+    `;
+
+    page.append(nav);
+
+    function updateLayout() {
+
+        const preview =
+            document.getElementById('sundayPreview');
+
+        const reflection =
+            document.getElementById('dailyReflection');
+
+        const inspirationLink =
+            document.getElementById('dailyInspirationLink');
+
+        const elements = [
+            label,
+            verse,
+            reference,
+            reflection,
+            inspirationLink
+        ].filter(Boolean);
+
+        if (mobile.matches) {
+
+            if (!card.isConnected) {
+                date.before(card);
+            }
+
+            elements.forEach(element => {
+                if (element.parentElement !== card) {
+                    card.append(element);
+                }
+            });
+
+            if (preview && preview.parentElement !== dashboard) {
+                menu.after(preview);
+            }
+
+        } else {
+
+            elements.forEach(element => {
+                if (element.parentElement !== hero) {
+                    date.before(element);
+                }
+            });
+
+            card.remove();
+
+            if (preview && preview.parentElement !== hero) {
+                date.after(preview);
+            }
+        }
+    }
+
+    updateLayout();
+
+    mobile.addEventListener('change', updateLayout);
+
+    const observer = new MutationObserver(updateLayout);
+
+    observer.observe(hero, {
+        childList: true
+    });
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+})();
+</script>
 </body>
 </html>
