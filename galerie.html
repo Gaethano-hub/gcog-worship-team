@@ -3619,5 +3619,489 @@ initializePage();
 
 <style>body.gcog-themed main {position:relative;isolation:isolate;} body.gcog-themed main::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('worship-bottom.jpg') center bottom / cover no-repeat;opacity:.15;mask-image:linear-gradient(transparent 45%,black);}</style>
 <script src="./aurora.js?v=3"></script>
+  <style>
+.stats {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+
+.media-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.media-filter {
+  padding: 10px 18px;
+  border: 1px solid rgba(212,180,119,.4);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.media-filter.active {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+.video-thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.video-play {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #08292e;
+  background: linear-gradient(135deg,#f5e4b8,#c6a05d);
+  box-shadow: 0 5px 25px #0007;
+}
+
+.video-play svg {
+  width: 23px;
+  height: 23px;
+}
+
+.video-duration {
+  position: absolute;
+  z-index: 4;
+  bottom: 10px;
+  right: 10px;
+  padding: 6px 10px;
+  background: #0009;
+  color: white;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+#galleryVideoPlayer {
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: black;
+}
+
+.viewer-arrow {
+  z-index: 5;
+}
+
+@media(max-width:650px) {
+  .stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+</style>
+
+<script>
+(() => {
+
+  const isVideo = item =>
+    /\.(mp4|mov)$/i.test(item.file_path || '');
+
+  allowedTypes['video/mp4'] = 'mp4';
+  allowedTypes['video/quicktime'] = 'mov';
+
+  let mediaFilter = 'all';
+
+  const videoStat = makeElement('div','stat glass');
+  videoStat.appendChild(makeIcon('film'));
+
+  const videoCount = makeElement('h2','','0');
+  videoCount.id = 'videoCount';
+
+  videoStat.appendChild(videoCount);
+  videoStat.appendChild(makeElement('p','','Vidéos'));
+
+  $('photoCount').closest('.stat').after(videoStat);
+
+  $('photoFiles').accept =
+    'image/jpeg,image/png,image/webp,video/mp4,video/quicktime,.mp4,.mov';
+
+  $('uploadDialog').querySelector('h2').textContent =
+    'Ajouter des photos et vidéos';
+
+  $('uploadPhotosButton').innerHTML =
+    '<i data-lucide="upload"></i> Ajouter des médias';
+
+  $('uploadDialog').querySelector('.upload-box p').innerHTML =
+    'Sélectionnez vos photos et vidéos.<br>' +
+    'JPG, PNG, WebP, MP4 ou MOV.<br>' +
+    'Photos : 15 Mo maximum.<br>' +
+    'Vidéos : 50 Mo maximum.';
+
+  $('startUploadButton').textContent =
+    'Importer les médias';
+
+  $('emptyPhotos').querySelector('h3').textContent =
+    'Aucun média';
+
+  $('emptyPhotos').querySelector('p').textContent =
+    'Les souvenirs de cet album apparaîtront ici.';
+
+  document.querySelector('.intro p').textContent =
+    'Chaque image, chaque vidéo raconte une histoire. ' +
+    'Revivons ensemble les moments de joie, de communion ' +
+    'et de louange qui unissent notre famille.';
+
+  $('albumPublished').parentElement.querySelector('small')
+    .textContent =
+    'Les membres approuvés pourront voir les photos et vidéos de cet album.';
+
+  $('uploadForm').addEventListener('submit', event => {
+
+    for (const file of $('photoFiles').files) {
+
+      const video = file.type.startsWith('video/');
+
+      const limit = (video ? 50 : 15) * 1024 * 1024;
+
+      if (file.size > limit || file.size === 0) {
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        showMessage(
+          'Taille non autorisée : ' + file.name,
+          'error',
+          'uploadMessage'
+        );
+
+        return;
+      }
+    }
+
+  }, true);
+
+  const filters = makeElement('div','media-filters');
+
+  [
+    ['all','Tout'],
+    ['photo','Photos'],
+    ['video','Vidéos']
+  ].forEach(([value,label]) => {
+
+    const button = makeElement(
+      'button',
+      'media-filter',
+      label
+    );
+
+    button.type = 'button';
+    button.dataset.filter = value;
+
+    button.addEventListener('click', () => {
+
+      mediaFilter = value;
+      renderOpenAlbum();
+
+    });
+
+    filters.appendChild(button);
+
+  });
+
+  $('photosGrid').before(filters);
+
+  function mediaCount(items) {
+
+    const videos = items.filter(isVideo).length;
+    const pictures = items.length - videos;
+
+    return pictures + ' photo(s) · ' +
+      videos + ' vidéo(s)';
+
+  }
+
+  const originalStats = updateStats;
+
+  updateStats = function() {
+
+    originalStats();
+
+    $('photoCount').textContent =
+      photos.filter(item => !isVideo(item)).length;
+
+    videoCount.textContent =
+      photos.filter(isVideo).length;
+
+  };
+
+  const originalAttachImage = attachImage;
+
+  attachImage = async function(container,item) {
+
+    if (!isVideo(item)) {
+      return originalAttachImage(container,item);
+    }
+
+    const play = makeElement('span','video-play');
+    play.appendChild(makeIcon('play'));
+    container.appendChild(play);
+
+    refreshIcons();
+
+    try {
+
+      const url = await getSignedUrl(item.file_path);
+
+      if (!container.isConnected) return;
+
+      const video = document.createElement('video');
+
+      video.className = 'video-thumbnail';
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+
+      video.addEventListener('loadedmetadata', () => {
+
+        if (Number.isFinite(video.duration)) {
+
+          const seconds = Math.floor(video.duration);
+
+          const duration =
+            Math.floor(seconds / 60) + ':' +
+            String(seconds % 60).padStart(2,'0');
+
+          container.appendChild(
+            makeElement('span','video-duration',duration)
+          );
+
+          if (video.duration > 0.2) {
+            video.currentTime = Math.min(0.5,video.duration / 2);
+          }
+        }
+
+      });
+
+      video.addEventListener('error', () => {
+        video.remove();
+      });
+
+      video.src = url;
+
+      container.prepend(video);
+
+    } catch(error) {
+      console.error(error);
+    }
+
+  };
+
+  const originalAlbumCard = createAlbumCard;
+
+  createAlbumCard = function(album) {
+
+    const card = originalAlbumCard(album);
+
+    const count = card.querySelector('.photo-count span');
+
+    if (count) {
+      count.textContent = mediaCount(albumPhotos(album.id));
+    }
+
+    return card;
+
+  };
+
+  const originalPhotoCard = createPhotoCard;
+
+  createPhotoCard = function(item,items,index) {
+
+    const card = originalPhotoCard(item,items,index);
+
+    if (isVideo(item)) {
+
+      card.querySelector('.photo-preview')
+        .setAttribute('aria-label','Lire la vidéo');
+
+      const info = card.querySelector('.photo-info');
+
+      info.prepend(
+        makeElement('div','cover-label','▶ VIDÉO')
+      );
+
+      card.querySelectorAll('.admin-actions button')
+        .forEach(button => {
+
+          if (button.textContent.trim() === 'Couverture') {
+            button.remove();
+          }
+
+        });
+
+    }
+
+    return card;
+
+  };
+
+  const originalOpenAlbum = openAlbum;
+
+  openAlbum = function(id) {
+
+    mediaFilter = 'all';
+
+    originalOpenAlbum(id);
+
+  };
+
+  const originalRenderAlbum = renderOpenAlbum;
+
+  renderOpenAlbum = function() {
+
+    originalRenderAlbum();
+
+    const items = albumPhotos(activeAlbumId);
+
+    const filtered = items.filter(item => {
+
+      if (mediaFilter === 'video') return isVideo(item);
+      if (mediaFilter === 'photo') return !isVideo(item);
+
+      return true;
+
+    });
+
+    $('openAlbumCount').textContent = mediaCount(items);
+
+    $('photosGrid').replaceChildren();
+
+    filtered.forEach((item,index) => {
+
+      $('photosGrid').appendChild(
+        createPhotoCard(item,filtered,index)
+      );
+
+    });
+
+    $('emptyPhotos').hidden = filtered.length !== 0;
+
+    filters.querySelectorAll('button').forEach(button => {
+
+      const active = button.dataset.filter === mediaFilter;
+
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
+
+    });
+
+    refreshIcons();
+
+  };
+
+  const player = document.createElement('video');
+
+  player.id = 'galleryVideoPlayer';
+  player.controls = true;
+  player.playsInline = true;
+  player.preload = 'metadata';
+  player.hidden = true;
+
+  $('viewerImage').after(player);
+
+  function stopVideo() {
+
+    player.pause();
+    player.onerror = null;
+    player.removeAttribute('src');
+    player.load();
+    player.hidden = true;
+
+  }
+
+  const originalViewer = showViewerPhoto;
+
+  showViewerPhoto = async function() {
+
+    stopVideo();
+
+    const item = viewerPhotos[viewerIndex];
+
+    if (!item) return;
+
+    if (!isVideo(item)) {
+      return originalViewer();
+    }
+
+    const request = ++viewerRequest;
+
+    $('viewerImage').hidden = true;
+    $('viewerImage').removeAttribute('src');
+
+    $('viewerLoading').hidden = false;
+    $('viewerLoading').textContent = 'Chargement de la vidéo...';
+
+    $('viewerCount').textContent =
+      (viewerIndex + 1) + ' / ' + viewerPhotos.length;
+
+    $('viewerCaption').textContent = item.caption || '';
+
+    $('previousPhoto').hidden = viewerPhotos.length < 2;
+    $('nextPhoto').hidden = viewerPhotos.length < 2;
+
+    try {
+
+      const url = await getSignedUrl(item.file_path);
+
+      if (request !== viewerRequest || !$('viewer').open) {
+        return;
+      }
+
+      player.onerror = () => {
+
+        if (request !== viewerRequest) return;
+
+        player.hidden = true;
+
+        $('viewerLoading').hidden = false;
+        $('viewerLoading').textContent =
+          'Vidéo indisponible. Essayez le format MP4.';
+
+      };
+
+      player.src = url;
+      player.hidden = false;
+
+      $('viewerLoading').hidden = true;
+
+    } catch(error) {
+
+      if (request === viewerRequest) {
+
+        $('viewerLoading').textContent =
+          'Impossible de charger la vidéo.';
+
+      }
+
+    }
+
+  };
+
+  $('viewer').addEventListener('close',stopVideo);
+
+  updateStats();
+
+  if (albums.length) {
+    renderAlbums();
+  }
+
+  refreshIcons();
+
+})();
+</script>
 </body>
 </html>
