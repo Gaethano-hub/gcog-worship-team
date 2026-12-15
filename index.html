@@ -3015,5 +3015,52 @@ document.querySelectorAll('#navigation a').forEach(link => {
 
 })();
 </script>
+    <style>
+.photo-container {
+    height: 850px;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+}
+
+.photo-container .team-photo {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 850px;
+    object-fit: contain !important;
+    object-position: center top !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        black 45%,
+        rgba(0,0,0,.85) 60%,
+        rgba(0,0,0,.35) 85%,
+        transparent 100%
+    ) !important;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        black 45%,
+        rgba(0,0,0,.85) 60%,
+        rgba(0,0,0,.35) 85%,
+        transparent 100%
+    ) !important;
+}
+
+@media (max-width: 850px) {
+    .photo-container {
+        height: 750px !important;
+    }
+
+    .photo-container .team-photo {
+        height: auto !important;
+        max-height: none !important;
+    }
+}
+</style>
 </body>
 </html>
