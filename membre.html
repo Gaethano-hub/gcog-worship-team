@@ -5197,5 +5197,64 @@ if (sundayMemberPage.hidden) {
     }
 }
 </style>
+  <script>
+(() => {
+    const hero = document.querySelector('#memberPage .hero');
+    if (!hero) return;
+
+    const images = [
+        'equipe-1.jpg',
+        'equipe-2.jpg',
+        'equipe-3.webp',
+        'equipe-4.webp',
+        'equipe-5.webp',
+        'equipe-6.webp',
+        'equipe-7.webp'
+    ];
+
+    hero.querySelectorAll('.photo').forEach(p => p.remove());
+
+    images.forEach((src, index) => {
+        const photo = document.createElement('div');
+
+        photo.className = 'photo' + 
+            (index === 0 ? ' active' : '');
+
+        photo.style.backgroundImage = `url("${src}")`;
+
+        hero.insertBefore(photo, hero.querySelector('.overlay'));
+    });
+})();
+</script>
+
+<style>
+@media (max-width: 800px) {
+    #memberPage .hero .photo {
+        inset: 0 0 auto 0;
+        height: 320px;
+        background-size: cover;
+        background-position: center 25%;
+        filter: saturate(.8);
+
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            black 0%,
+            black 15%,
+            rgba(0,0,0,.65) 40%,
+            rgba(0,0,0,.15) 75%,
+            transparent 100%
+        );
+
+        mask-image: linear-gradient(
+            to bottom,
+            black 0%,
+            black 15%,
+            rgba(0,0,0,.65) 40%,
+            rgba(0,0,0,.15) 75%,
+            transparent 100%
+        );
+    }
+}
+</style>
 </body>
 </html>
