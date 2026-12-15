@@ -2792,5 +2792,45 @@ document.querySelectorAll('#navigation a').forEach(link => {
 
 })();
 </script>
+    <style>
+@media (max-width: 850px) {
+
+    .photo-container .team-photo {
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            #000 0%,
+            #000 25%,
+            rgba(0,0,0,.85) 40%,
+            rgba(0,0,0,.45) 60%,
+            rgba(0,0,0,.12) 80%,
+            transparent 100%
+        ) !important;
+
+        mask-image: linear-gradient(
+            to bottom,
+            #000 0%,
+            #000 25%,
+            rgba(0,0,0,.85) 40%,
+            rgba(0,0,0,.45) 60%,
+            rgba(0,0,0,.12) 80%,
+            transparent 100%
+        ) !important;
+    }
+
+    .photo-container::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+            to bottom,
+            transparent 25%,
+            #08292e22 45%,
+            #08292e99 75%,
+            #08292e 100%
+        );
+    }
+}
+</style>
 </body>
 </html>
