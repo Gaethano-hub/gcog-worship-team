@@ -1141,5 +1141,535 @@ async function initialize() {
 initialize();
 </script>
 
+<style>
+/* ===== NOTRE HISTOIRE — HERITAGE EDITION ===== */
+
+.history-editorial {
+    max-width: 1150px;
+    margin: 0 auto 70px;
+    padding: 20px 30px;
+}
+
+.history-origin {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 65px;
+    align-items: center;
+    padding: 45px;
+    border: 1px solid #d4b47755;
+    border-radius: 24px;
+    background: linear-gradient(
+        135deg, #ffffff09, #ffffff02
+    );
+}
+
+.history-portrait {
+    position: relative;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #d4b477;
+    border-radius: 180px 180px 14px 14px;
+}
+
+.history-portrait img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 170px 170px 8px 8px;
+}
+
+.history-portrait figcaption {
+    text-align: center;
+    padding: 22px 8px 14px;
+}
+
+.history-portrait figcaption strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 500;
+    color: #f7f3e9;
+}
+
+.history-portrait figcaption span {
+    display: block;
+    color: #d4b477;
+    font-size: 11px;
+    line-height: 1.9;
+    margin-top: 8px;
+}
+
+.history-kicker {
+    color: #d4b477;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.history-big-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(85px, 12vw, 145px);
+    line-height: 1;
+    color: #d4b477;
+    margin: 15px 0;
+}
+
+.history-editorial h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 5vw, 49px);
+    line-height: 1.15;
+    font-weight: 500;
+    margin: 15px 0 25px;
+}
+
+.history-editorial p {
+    font-size: 14px;
+    line-height: 2.1;
+    color: #c8d8d4;
+    margin: 0 0 20px;
+}
+
+.history-chapter {
+    position: relative;
+    max-width: 850px;
+    margin: 75px auto;
+    padding: 15px 0 15px 45px;
+    border-left: 1px solid #d4b47777;
+}
+
+.history-chapter::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d4b477;
+    box-shadow: 0 0 20px #d4b47788;
+}
+
+.history-chapter-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    color: #d4b477;
+    opacity: .65;
+}
+
+.history-family {
+    padding: 45px;
+    border: 1px solid #d4b47755;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg, #d4b47712, #ffffff03
+    );
+}
+
+.history-family::before {
+    display: none;
+}
+
+.history-member-count {
+    font-family: 'Cormorant Garamond', serif;
+    color: #d4b477;
+    font-size: 100px;
+    line-height: 1;
+    text-align: center;
+}
+
+.history-member-label {
+    text-align: center;
+    color: #d4b477;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 12px 0 35px;
+}
+
+.history-team-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid #d4b47755;
+    margin: 30px 0;
+}
+
+.history-ending {
+    text-align: center;
+    padding: 65px 35px;
+    margin-top: 60px;
+    background: linear-gradient(
+        135deg, #f7f3e9, #e9dfc9
+    );
+    color: #08292e;
+    border-radius: 20px;
+}
+
+.history-ending .history-kicker {
+    color: #94703b;
+}
+
+.history-ending h2 {
+    color: #08292e;
+    font-size: clamp(35px, 6vw, 58px);
+}
+
+.history-ending p {
+    color: #415956;
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.history-ending-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 4vw, 34px) !important;
+    font-style: italic;
+    line-height: 1.5 !important;
+}
+
+.history-signature {
+    font-size: 11px;
+    line-height: 2;
+    letter-spacing: 1.5px;
+    color: #806438;
+    text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+    .history-editorial {
+        padding: 10px 18px;
+    }
+
+    .history-origin {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 25px;
+    }
+
+    .history-portrait {
+        max-width: 300px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .history-origin-text {
+        text-align: left;
+    }
+
+    .history-big-year {
+        font-size: 90px;
+    }
+
+    .history-chapter {
+        margin: 45px auto;
+        padding-left: 22px;
+    }
+
+    .history-family {
+        padding: 25px;
+    }
+
+    .history-ending {
+        padding: 40px 22px;
+    }
+
+    .history-editorial p {
+        font-size: 13px;
+        line-height: 1.95;
+    }
+}
+</style>
+
+<script>
+(function () {
+
+    const originalRenderHistory = renderHistory;
+
+    function addText(container, text) {
+        text.split(/\n\s*\n/)
+            .map(part => part.trim())
+            .filter(Boolean)
+            .forEach(part => {
+                container.append(
+                    element("p", "", part)
+                );
+            });
+    }
+
+    function getChapters(text, firstTitle) {
+        const chapters = [];
+        let current = {
+            title: firstTitle,
+            body: ""
+        };
+
+        text.split(/\r?\n/).forEach(line => {
+            if (line.startsWith("## ")) {
+                chapters.push(current);
+                current = {
+                    title: line.slice(3).trim(),
+                    body: ""
+                };
+            } else {
+                current.body += line + "\n";
+            }
+        });
+
+        chapters.push(current);
+        return chapters;
+    }
+
+    renderHistory = function () {
+
+        originalRenderHistory();
+
+        const old = document.getElementById(
+            "historyEditorial"
+        );
+
+        if (old) old.remove();
+
+        const foundation = entries.find(item =>
+            item.published &&
+            item.event_year === 2008 &&
+            item.category === "foundation" &&
+            item.title_fr ===
+                "La naissance d'une vision"
+        );
+
+        if (!foundation) return;
+
+        const timeline = $("timeline");
+
+        const published = entries.filter(
+            item => item.published
+        );
+
+        const originalCards = Array.from(
+            timeline.children
+        );
+
+        const foundationIndex =
+            published.findIndex(
+                item => item.id === foundation.id
+            );
+
+        if (originalCards[foundationIndex]) {
+            originalCards[foundationIndex].remove();
+        }
+
+        const story = element(
+            "section", "history-editorial"
+        );
+
+        story.id = "historyEditorial";
+
+        const chapters = getChapters(
+            tr(
+                foundation.description_fr,
+                foundation.description_en ||
+                foundation.description_fr
+            ),
+            tr(
+                foundation.title_fr,
+                foundation.title_en ||
+                foundation.title_fr
+            )
+        );
+
+        /* ===== FEATURED ORIGIN ===== */
+
+        const origin = element(
+            "div", "history-origin"
+        );
+
+        const portrait = element(
+            "figure", "history-portrait"
+        );
+
+        const photo = element("img");
+
+        photo.src =
+            safeImage(foundation.image_url) ||
+            "./soeur-katia.webp";
+
+        photo.alt = tr(
+            "Portrait de la sœur Katia",
+            "Portrait of Sister Katia"
+        );
+
+        photo.onerror = () => {
+            photo.hidden = true;
+        };
+
+        const caption = element("figcaption");
+
+        caption.append(
+            element(
+                "strong", "",
+                tr("Sœur Katia", "Sister Katia")
+            ),
+            element(
+                "span", "",
+                tr(
+                    "Pionnière du ministère de louange",
+                    "Pioneer of the worship ministry"
+                )
+            ),
+            element(
+                "span", "",
+                tr(
+                    "Depuis 2008 · Toujours engagée au service du Seigneur",
+                    "Since 2008 · Still dedicated to serving the Lord"
+                )
+            )
+        );
+
+        portrait.append(photo, caption);
+
+        const originText = element(
+            "div", "history-origin-text"
+        );
+
+        originText.append(
+            element(
+                "div", "history-kicker",
+                tr(
+                    "Là où tout a commencé",
+                    "Where it all began"
+                )
+            ),
+            element(
+                "div", "history-big-year", "2008"
+            ),
+            element(
+                "h2", "", chapters[0].title
+            )
+        );
+
+        addText(originText, chapters[0].body);
+
+        origin.append(portrait, originText);
+        story.append(origin);
+
+        /* ===== HISTORICAL CHAPTERS ===== */
+
+        chapters.slice(1).forEach((chapter, index) => {
+
+            const section = element(
+                "article",
+                "history-chapter" +
+                (index === 2 ? " history-family" : "")
+            );
+
+            section.append(
+                element(
+                    "div",
+                    "history-chapter-number",
+                    String(index + 2).padStart(2, "0")
+                ),
+                element("h2", "", chapter.title)
+            );
+
+            if (index === 2) {
+
+                section.append(
+                    element(
+                        "div",
+                        "history-member-count",
+                        "15+"
+                    ),
+                    element(
+                        "div",
+                        "history-member-label",
+                        tr(
+                            "Des voix consacrées au Seigneur",
+                            "Voices dedicated to the Lord"
+                        )
+                    )
+                );
+
+                const groupPhoto = element(
+                    "img", "history-team-photo"
+                );
+
+                groupPhoto.src = "./equipe-1.jpg";
+
+                groupPhoto.alt = tr(
+                    "Notre famille de louange",
+                    "Our worship family"
+                );
+
+                groupPhoto.loading = "lazy";
+
+                groupPhoto.onerror = () => {
+                    groupPhoto.remove();
+                };
+
+                section.append(groupPhoto);
+            }
+
+            addText(section, chapter.body);
+            story.append(section);
+        });
+
+        /* ===== CLOSING TRIBUTE ===== */
+
+        const ending = element(
+            "section", "history-ending"
+        );
+
+        ending.append(
+            element(
+                "div", "history-kicker",
+                tr(
+                    "Notre histoire · Notre héritage",
+                    "Our story · Our legacy"
+                )
+            ),
+            element(
+                "h2", "",
+                tr(
+                    "Plus qu'une équipe, une famille.",
+                    "More than a team, a family."
+                )
+            ),
+            element(
+                "p", "history-ending-quote",
+                tr(
+                    "« Les années passent, les voix changent, les épreuves se succèdent, mais la grâce de Dieu demeure et notre mission reste la même. »",
+                    "“Years pass, voices change, challenges arise, but God's grace remains, and our mission stays the same.”"
+                )
+            ),
+            element(
+                "div", "history-signature",
+                tr(
+                    "Unis par la foi. Fortifiés par la grâce. Rassemblés pour Sa gloire.",
+                    "United by faith. Strengthened by grace. Gathered for His glory."
+                )
+            )
+        );
+
+        story.append(ending);
+
+        timeline.before(story);
+
+        timeline.hidden =
+            timeline.children.length === 0;
+    };
+
+    const enhancedRender = renderHistory;
+
+    renderHistory = function () {
+        $("timeline").hidden = false;
+        enhancedRender();
+    };
+
+    renderHistory();
+
+})();
+</script>
+
 </body>
 </html>
