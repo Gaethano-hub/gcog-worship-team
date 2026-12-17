@@ -3104,5 +3104,37 @@ document.querySelectorAll('#navigation a').forEach(link => {
     }
 }
 </style>
+    <style>
+@media (min-width: 851px) {
+
+    .photo-container {
+        overflow: hidden !important;
+
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            black 0%,
+            black 45%,
+            rgba(0,0,0,0.8) 65%,
+            transparent 100%
+        ) !important;
+
+        mask-image: linear-gradient(
+            to bottom,
+            black 0%,
+            black 45%,
+            rgba(0,0,0,0.8) 65%,
+            transparent 100%
+        ) !important;
+    }
+
+    .photo-container .team-photo {
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+    }
+}
+</style>
 </body>
 </html>
