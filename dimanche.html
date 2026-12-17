@@ -7222,5 +7222,1797 @@ if ($('app').hidden) {
 </script>
     
 <script src="./aurora.js?v=3"></script>
+    <style>
+.month-nav {
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:12px;
+    align-items:center;
+    margin:20px 0;
+}
+
+.month-nav h3 {
+    text-align:center;
+    text-transform:capitalize;
+    color:var(--gold);
+    font-size:28px;
+    margin:0;
+}
+
+.month-nav input {
+    grid-column:1/-1;
+    width:min(100%,250px);
+    justify-self:center;
+}
+
+.month-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+}
+
+.month-day {
+    padding:22px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    background:linear-gradient(
+        145deg,
+        #ffffff18,
+        #08292e80
+    );
+    box-shadow:0 10px 30px #0003;
+    min-width:0;
+}
+
+.month-day h3 {
+    font-size:24px;
+    margin:8px 0;
+    text-transform:capitalize;
+}
+
+.month-day h4 {
+    color:var(--gold);
+    margin:20px 0 12px;
+    font-size:13px;
+}
+
+.month-day .schedule-card {
+    background:transparent;
+    box-shadow:none;
+    border:0;
+    padding:0;
+    margin:0;
+}
+
+.month-day .schedule-card::before {
+    display:none;
+}
+
+.month-day .schedule-card .section-label {
+    display:none;
+}
+
+.month-off {
+    background:#ffffff05;
+    border-style:dashed;
+    opacity:.85;
+}
+
+.month-off p {
+    color:var(--muted);
+    font-size:13px;
+}
+
+.month-status {
+    color:var(--gold);
+    font-size:12px;
+    margin:10px 0;
+}
+
+.month-status.ready {
+    color:#a7f3cc;
+}
+
+.month-arrival {
+    color:var(--muted);
+    font-size:12px;
+    margin:10px 0 16px;
+}
+
+.month-selects {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.month-selects .field {
+    min-width:0;
+}
+
+.month-selects label span {
+    font-size:11px;
+    color:var(--muted);
+    font-weight:600;
+}
+
+.month-selects select,
+.month-day > select {
+    width:100%;
+    min-width:0;
+    font-size:12px;
+    padding:11px;
+}
+
+.month-chips {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:10px 0;
+}
+
+.month-chips .mini-color {
+    width:22px;
+    height:22px;
+    min-width:22px;
+}
+
+.month-toolbar {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:20px 0;
+}
+
+.month-toolbar .notice {
+    width:100%;
+    margin:0;
+}
+
+.month-team-summary {
+    padding-top:12px;
+    margin-top:15px;
+    border-top:1px solid var(--border);
+}
+
+.month-team-summary p {
+    font-size:12px;
+    line-height:1.8;
+    color:var(--muted);
+}
+
+.month-rotation {
+    margin-top:22px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:16px;
+}
+
+.month-rotation summary {
+    color:var(--gold);
+    cursor:pointer;
+    font-size:13px;
+}
+
+.month-counts {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:15px;
+}
+
+.month-count {
+    border:1px solid #ffffff25;
+    padding:7px 11px;
+    border-radius:25px;
+    font-size:11px;
+}
+
+@media(max-width:760px) {
+    .month-grid {
+        grid-template-columns:1fr;
+    }
+
+    .month-day {
+        padding:17px;
+    }
+
+    .month-toolbar > .btn {
+        width:100%;
+    }
+
+    .month-nav h3 {
+        font-size:22px;
+    }
+}
+
+@media(max-width:360px) {
+    .month-selects {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+<script>
+(() => {
+
+    if (
+        window.gcogMonthlyPlannerInstalled ||
+        typeof plannerMonth !== 'undefined'
+    ) return;
+
+    window.gcogMonthlyPlannerInstalled = true;
+
+    let adminMonth = nextSunday().slice(0,7);
+    let calendarMonth = adminMonth;
+    let revision = 0;
+    let monthlyRows = [];
+
+    const edits = new Map();
+
+    const originalRender = renderScheduleLists;
+
+    function labelMonth(month) {
+        return new Intl.DateTimeFormat(
+            tr('fr-FR','en-US'),
+            {
+                month:'long',
+                year:'numeric',
+                timeZone:'UTC'
+            }
+        ).format(new Date(month+'-01T12:00:00Z'));
+    }
+
+    function sundays(month) {
+
+        const result = [];
+
+        const date = new Date(
+            month+'-01T12:00:00Z'
+        );
+
+        while (
+            date.toISOString().slice(0,7) === month
+        ) {
+
+            if(date.getUTCDay() === 0) {
+                result.push(
+                    date.toISOString().slice(0,10)
+                );
+            }
+
+            date.setUTCDate(
+                date.getUTCDate()+1
+            );
+        }
+
+        return result;
+    }
+
+    function shiftMonth(month,amount) {
+
+        const date = new Date(
+            month+'-01T12:00:00Z'
+        );
+
+        date.setUTCMonth(
+            date.getUTCMonth()+amount
+        );
+
+        return date.toISOString().slice(0,7);
+    }
+
+    function ordinal(date) {
+
+        const index = sundays(
+            date.slice(0,7)
+        ).indexOf(date);
+
+        if(index < 0) {
+            return tr(
+                'Événement spécial',
+                'Special event'
+            );
+        }
+
+        return tr(
+            [
+                '1er dimanche',
+                '2e dimanche',
+                '3e dimanche',
+                '4e dimanche',
+                '5e dimanche'
+            ][index],
+            [
+                '1st Sunday',
+                '2nd Sunday',
+                '3rd Sunday',
+                '4th Sunday',
+                '5th Sunday'
+            ][index]
+        );
+    }
+
+    function datesForMonth(month,records) {
+
+        return [...new Set([
+            ...sundays(month),
+            ...records.map(
+                record => record.service_date
+            )
+        ])].sort();
+    }
+
+    function monthNavigation(month,change) {
+
+        const nav = element('div','month-nav');
+
+        const previous = button(
+            '‹',
+            () => change(shiftMonth(month,-1)),
+            'btn secondary small'
+        );
+
+        const next = button(
+            '›',
+            () => change(shiftMonth(month,1)),
+            'btn secondary small'
+        );
+
+        const input = element('input');
+
+        input.type = 'month';
+        input.value = month;
+
+        input.onchange = () => {
+            if(/^\d{4}-\d{2}$/.test(input.value)) {
+                change(input.value);
+            }
+        };
+
+        nav.append(
+            previous,
+            element('h3','',labelMonth(month)),
+            next,
+            input
+        );
+
+        return nav;
+    }
+
+    function dateHeading(date) {
+
+        const heading = element('div');
+
+        heading.append(
+            element(
+                'div',
+                'section-label',
+                ordinal(date)
+            ),
+            element('h3','',formatDate(date))
+        );
+
+        return heading;
+    }
+
+    function canContinue() {
+
+        if(saving) return false;
+
+        if(edits.size) {
+
+            showToast(tr(
+                'Enregistrez vos modifications mensuelles.',
+                'Save your monthly changes first.'
+            ));
+
+            return false;
+        }
+
+        if(!$('editorPanel').hidden) {
+
+            showToast(tr(
+                'Enregistrez ou fermez le programme ouvert.',
+                'Save or close the open schedule.'
+            ));
+
+            return false;
+        }
+
+        return true;
+    }
+
+    function specialEvent(date) {
+
+        if(!isAdmin || !canContinue()) return;
+
+        newSchedule();
+
+        $('serviceDate').value =
+            date ||
+            sundays(adminMonth).find(d =>
+                d >= today() &&
+                !schedules.some(
+                    s => s.service_date === d
+                )
+            ) ||
+            adminMonth+'-01';
+
+        $('eventType').value = 'special';
+
+        $('titleFr').value = 'Événement spécial';
+        $('titleEn').value = 'Special event';
+
+        changeEventType();
+        renderLivePreview();
+    }
+
+    function excludedSunday(date,admin) {
+
+        const card = element(
+            'article',
+            'month-day month-off'
+        );
+
+        card.append(
+            dateHeading(date),
+            element(
+                'p',
+                '',
+                tr(
+                    'Autre groupe responsable',
+                    'Another group is responsible'
+                )
+            )
+        );
+
+        if(admin && date >= today()) {
+            card.append(button(
+                tr(
+                    'Prévoir une exception',
+                    'Plan an exception'
+                ),
+                () => specialEvent(date),
+                'btn secondary small'
+            ));
+        }
+
+        return card;
+    }
+
+    function teamSummary(card,team,lookup) {
+
+        const box = element(
+            'div',
+            'month-team-summary'
+        );
+
+        for(const role of ['backup','reserve']) {
+
+            const assigned = team.filter(
+                person => person.assignment === role
+            ).sort(
+                (a,b) => a.position-b.position
+            );
+
+            if(!assigned.length) continue;
+
+            const names = assigned.map(person =>
+                nameOf(
+                    lookup?.get(person.member_id) ||
+                    person
+                )
+            );
+
+            box.append(element(
+                'p',
+                '',
+                (
+                    role === 'backup'
+                    ? tr('Backups : ','Backup singers: ')
+                    : tr('Réserve : ','Reserve: ')
+                )+names.join(' · ')
+            ));
+        }
+
+        if(box.childElementCount) {
+            card.append(box);
+        }
+    }
+
+    function renderMemberMonth() {
+
+        const root = $('calendarView');
+
+        root.replaceChildren();
+
+        const header = element('div','glass panel');
+
+        header.append(
+            element(
+                'h2',
+                '',
+                tr(
+                    'Programme mensuel',
+                    'Monthly schedule'
+                )
+            ),
+            monthNavigation(
+                calendarMonth,
+                month => {
+                    calendarMonth = month;
+                    renderMemberMonth();
+                }
+            )
+        );
+
+        const grid = element('div','month-grid');
+
+        root.append(header,grid);
+
+        const month = calendarMonth;
+
+        const published = schedules.filter(s =>
+            s.published &&
+            s.service_date.startsWith(month+'-')
+        );
+
+        for(const date of datesForMonth(month,published)) {
+
+            const schedule = published.find(
+                s => s.service_date === date
+            );
+
+            if(!schedule) {
+
+                if(sundays(month).indexOf(date) === 3) {
+
+                    grid.append(
+                        excludedSunday(date,false)
+                    );
+
+                } else {
+
+                    const card = element(
+                        'article',
+                        'month-day month-off'
+                    );
+
+                    card.append(
+                        dateHeading(date),
+                        element(
+                            'p',
+                            '',
+                            tr(
+                                'Programme à venir',
+                                'Schedule not yet published'
+                            )
+                        )
+                    );
+
+                    grid.append(card);
+                }
+
+                continue;
+            }
+
+            const card = element(
+                'article',
+                'month-day'
+            );
+
+            card.append(
+                dateHeading(date),
+                createScheduleCard(schedule)
+            );
+
+            grid.append(card);
+
+            checked(
+                db.rpc('get_sunday_team',{
+                    p_schedule_id:schedule.id
+                })
+            ).then(team => {
+
+                if(
+                    card.isConnected &&
+                    calendarMonth === month
+                ) {
+                    teamSummary(card,team || []);
+                }
+
+            }).catch(console.error);
+        }
+
+        icons();
+    }
+
+    function makeRow(date,schedule,team) {
+
+        const slots = [];
+
+        for(const role of ['backup','reserve']) {
+
+            const count = role === 'backup' ? 5 : 1;
+
+            const people = team.filter(
+                p => p.assignment === role
+            ).sort(
+                (a,b) => a.position-b.position
+            );
+
+            for(let i=0;i<count;i++) {
+
+                slots.push({
+                    assignment:role,
+                    member_id:people[i]?.member_id || ''
+                });
+            }
+        }
+
+        return {
+            date,
+            schedule,
+            team,
+            slots,
+            outfitIds:(schedule?.outfits || [])
+                .map(c => c.id)
+        };
+    }
+
+    function validTeam(row) {
+
+        const ids = row.slots
+            .map(slot => slot.member_id)
+            .filter(Boolean);
+
+        return (
+            new Set(ids).size === ids.length &&
+            ids.every(id =>
+                members.some(member => member.id === id)
+            )
+        );
+    }
+
+    function completeRow(row) {
+
+        return (
+            validTeam(row) &&
+            row.slots.every(slot => slot.member_id) &&
+            row.outfitIds.length > 0
+        );
+    }
+
+    function updateRotation() {
+
+        const root = $('monthlyRotation');
+
+        if(!root) return;
+
+        const counts = new Map(
+            members.map(member => [
+                member.id,
+                {backup:0,reserve:0}
+            ])
+        );
+
+        for(const row of monthlyRows) {
+
+            for(const slot of row.slots || row.team || []) {
+
+                const count = counts.get(slot.member_id);
+
+                if(
+                    count &&
+                    ['backup','reserve'].includes(
+                        slot.assignment
+                    )
+                ) {
+                    count[slot.assignment]++;
+                }
+            }
+        }
+
+        root.replaceChildren();
+
+        const sorted = [...members].sort((a,b) => {
+
+            const ca = counts.get(a.id);
+            const cb = counts.get(b.id);
+
+            return (
+                ca.backup+ca.reserve -
+                cb.backup-cb.reserve
+            );
+        });
+
+        for(const member of sorted) {
+
+            const count = counts.get(member.id);
+
+            root.append(element(
+                'span',
+                'month-count',
+                nameOf(member)+
+                ' · '+count.backup+' B / '+
+                count.reserve+' R'
+            ));
+        }
+
+        const notice = $('monthlyDirty');
+
+        if(notice) {
+            notice.textContent = edits.size
+                ? tr(
+                    edits.size+
+                    ' modification(s) non enregistrée(s)',
+                    edits.size+' unsaved change(s)'
+                )
+                : tr(
+                    'Aucune modification en attente',
+                    'No unsaved changes'
+                );
+        }
+    }
+
+    function markEdited(row) {
+
+        edits.set(row.date,row);
+
+        updateRotation();
+    }
+
+    function editableCard(row) {
+
+        const card = element('article','month-day');
+
+        card.append(dateHeading(row.date));
+
+        const status = element('p','month-status');
+
+        function updateStatus() {
+
+            const ready = completeRow(row);
+
+            status.textContent = ready
+                ? tr('Prêt à publier','Ready to publish')
+                : tr(
+                    'Brouillon à compléter',
+                    'Incomplete draft'
+                );
+
+            status.classList.toggle('ready',ready);
+        }
+
+        updateStatus();
+
+        card.append(
+            status,
+            element(
+                'p',
+                'month-arrival',
+                tr('Arrivée : 9h30','Arrival: 9:30 AM')
+            )
+        );
+
+        const team = element('div','month-selects');
+        const selects = [];
+
+        function updateOptions() {
+
+            selects.forEach((select,index) => {
+
+                const assigned = new Set(
+                    row.slots
+                        .filter((_,i) => i !== index)
+                        .map(slot => slot.member_id)
+                        .filter(Boolean)
+                );
+
+                for(const option of select.options) {
+                    option.disabled =
+                        Boolean(
+                            option.value &&
+                            assigned.has(option.value)
+                        );
+                }
+            });
+
+            updateStatus();
+        }
+
+        row.slots.forEach((slot,index) => {
+
+            const field = element('label','field');
+
+            field.append(element(
+                'span',
+                '',
+                slot.assignment === 'backup'
+                    ? 'Backup '+(index+1)
+                    : tr('Réserviste','Reserve')
+            ));
+
+            const select = element('select');
+
+            select.append(new Option(
+                tr(
+                    'Choisir un membre',
+                    'Select a member'
+                ),
+                ''
+            ));
+
+            for(const member of members) {
+                select.append(new Option(
+                    nameOf(member),
+                    member.id
+                ));
+            }
+
+            if(
+                slot.member_id &&
+                !members.some(
+                    member => member.id === slot.member_id
+                )
+            ) {
+                select.append(new Option(
+                    tr(
+                        'Membre indisponible',
+                        'Unavailable member'
+                    ),
+                    slot.member_id
+                ));
+            }
+
+            select.value = slot.member_id;
+
+            select.onchange = () => {
+
+                slot.member_id = select.value;
+
+                markEdited(row);
+                updateOptions();
+            };
+
+            selects.push(select);
+
+            field.append(select);
+
+            team.append(field);
+        });
+
+        updateOptions();
+
+        card.append(
+            team,
+            element(
+                'h4',
+                '',
+                tr(
+                    'Couleurs & motifs',
+                    'Colors & patterns'
+                )
+            )
+        );
+
+        const chips = element('div','month-chips');
+        const colorSelect = element('select');
+
+        function updateColors() {
+
+            chips.replaceChildren();
+
+            for(const id of row.outfitIds) {
+
+                const color = colors.find(
+                    c => c.id === id
+                );
+
+                if(!color) continue;
+
+                const chip = element(
+                    'span',
+                    'color-chip'
+                );
+
+                chip.append(
+                    makeSwatch(color,true),
+                    element('span','',colorName(color)),
+                    button('×',() => {
+
+                        row.outfitIds =
+                            row.outfitIds.filter(
+                                value => value !== id
+                            );
+
+                        markEdited(row);
+                        updateColors();
+
+                    },'')
+                );
+
+                chips.append(chip);
+            }
+
+            colorSelect.replaceChildren(
+                new Option(
+                    tr(
+                        'Ajouter une couleur ou un motif',
+                        'Add a color or pattern'
+                    ),
+                    ''
+                )
+            );
+
+            const sortedColors = [...colors].sort(
+                (a,b) =>
+                    colorName(a).localeCompare(
+                        colorName(b)
+                    )
+            );
+
+            for(const color of sortedColors) {
+
+                if(!row.outfitIds.includes(color.id)) {
+                    colorSelect.append(new Option(
+                        colorName(color),
+                        color.id
+                    ));
+                }
+            }
+
+            updateStatus();
+        }
+
+        colorSelect.onchange = () => {
+
+            if(!colorSelect.value) return;
+
+            row.outfitIds.push(colorSelect.value);
+
+            markEdited(row);
+            updateColors();
+        };
+
+        updateColors();
+
+        card.append(chips,colorSelect);
+
+        if(row.schedule) {
+
+            const actions = element('div','actions');
+
+            actions.append(
+                button(
+                    tr(
+                        'Détails & inspirations',
+                        'Details & inspirations'
+                    ),
+                    () => {
+                        if(canContinue()) {
+                            editSchedule(row.schedule.id);
+                        }
+                    },
+                    'btn secondary small'
+                ),
+
+                button(
+                    tr('Supprimer','Delete'),
+                    () => {
+                        if(canContinue()) {
+                            deleteSchedule(row.schedule.id);
+                        }
+                    },
+                    'btn danger small'
+                )
+            );
+
+            card.append(actions);
+        }
+
+        return card;
+    }
+
+    async function renderAdminMonth() {
+
+        if(!isAdmin) return;
+
+        const version = ++revision;
+
+        const root = $('adminSchedules');
+
+        root.replaceChildren();
+
+        root.append(monthNavigation(
+            adminMonth,
+            month => {
+
+                if(!canContinue()) {
+                    renderAdminMonth();
+                    return;
+                }
+
+                adminMonth = month;
+
+                renderAdminMonth();
+            }
+        ));
+
+        const records = schedules.filter(s =>
+            s.service_date.startsWith(adminMonth+'-')
+        );
+
+        const loading = element(
+            'p',
+            'notice',
+            tr(
+                'Chargement du mois...',
+                'Loading month...'
+            )
+        );
+
+        root.append(loading);
+
+        let team = [];
+
+        try {
+
+            if(records.length) {
+
+                team = await checked(
+                    db.from('sunday_team')
+                        .select('*')
+                        .in(
+                            'schedule_id',
+                            records.map(s => s.id)
+                        )
+                        .order('position')
+                ) || [];
+            }
+
+        } catch(error) {
+
+            loading.textContent =
+                error.message || String(error);
+
+            return;
+        }
+
+        if(version !== revision) return;
+
+        loading.remove();
+
+        monthlyRows = [];
+
+        const lookup = new Map(
+            members.map(member => [
+                member.id,
+                member
+            ])
+        );
+
+        const toolbar = element(
+            'div',
+            'month-toolbar'
+        );
+
+        const notice = element('p','notice');
+
+        notice.id = 'monthlyDirty';
+
+        toolbar.append(
+            button(
+                tr(
+                    'Enregistrer les brouillons du mois',
+                    'Save monthly drafts'
+                ),
+                saveMonth,
+                'btn'
+            ),
+
+            button(
+                tr(
+                    'Publier le mois',
+                    'Publish month'
+                ),
+                publishMonth,
+                'btn secondary'
+            ),
+
+            notice
+        );
+
+        root.append(toolbar);
+
+        const grid = element('div','month-grid');
+
+        root.append(grid);
+
+        for(
+            const date of datesForMonth(
+                adminMonth,
+                records
+            )
+        ) {
+
+            const schedule = records.find(
+                s => s.service_date === date
+            );
+
+            const people = team.filter(
+                person =>
+                    person.schedule_id === schedule?.id
+            );
+
+            if(
+                !schedule &&
+                sundays(adminMonth).indexOf(date) === 3
+            ) {
+                grid.append(
+                    excludedSunday(date,true)
+                );
+
+                continue;
+            }
+
+            if(!schedule && date < today()) {
+
+                const card = element(
+                    'article',
+                    'month-day month-off'
+                );
+
+                card.append(
+                    dateHeading(date),
+                    element(
+                        'p',
+                        '',
+                        tr(
+                            'Aucun programme enregistré',
+                            'No saved schedule'
+                        )
+                    )
+                );
+
+                grid.append(card);
+
+                continue;
+            }
+
+            if(
+                schedule &&
+                (
+                    schedule.published ||
+                    schedule.event_type !== 'regular' ||
+                    date < today()
+                )
+            ) {
+
+                const card = element(
+                    'article',
+                    'month-day'
+                );
+
+                const detail = createScheduleCard(
+                    schedule,
+                    true
+                );
+
+                const actions = detail.querySelector(
+                    '.actions'
+                );
+
+                if(actions) {
+
+                    actions.replaceChildren();
+
+                    if(schedule.published) {
+
+                        actions.append(button(
+                            tr(
+                                'Voir le programme',
+                                'View schedule'
+                            ),
+                            () => openSchedule(schedule.id),
+                            'btn small'
+                        ));
+                    }
+
+                    actions.append(
+                        button(
+                            tr('Modifier','Edit'),
+                            () => {
+                                if(canContinue()) {
+                                    editSchedule(schedule.id);
+                                }
+                            },
+                            'btn secondary small'
+                        ),
+
+                        button(
+                            schedule.published
+                                ? tr('Dépublier','Unpublish')
+                                : tr('Publier','Publish'),
+                            () => {
+                                if(canContinue()) {
+                                    togglePublication(
+                                        schedule.id
+                                    );
+                                }
+                            },
+                            'btn secondary small'
+                        ),
+
+                        button(
+                            tr('Supprimer','Delete'),
+                            () => {
+                                if(canContinue()) {
+                                    deleteSchedule(schedule.id);
+                                }
+                            },
+                            'btn danger small'
+                        )
+                    );
+                }
+
+                card.append(
+                    dateHeading(date),
+                    detail
+                );
+
+                teamSummary(card,people,lookup);
+
+                monthlyRows.push({
+                    date,
+                    schedule,
+                    team:people
+                });
+
+                grid.append(card);
+
+                continue;
+            }
+
+            const row = edits.get(date) ||
+                makeRow(date,schedule,people);
+
+            monthlyRows.push(row);
+
+            grid.append(editableCard(row));
+        }
+
+        const rotation = element(
+            'details',
+            'month-rotation'
+        );
+
+        rotation.append(element(
+            'summary',
+            '',
+            tr(
+                'Répartition des membres · B = Backup / R = Réserve',
+                'Member rotation · B = Backup / R = Reserve'
+            )
+        ));
+
+        const counts = element(
+            'div',
+            'month-counts'
+        );
+
+        counts.id = 'monthlyRotation';
+
+        rotation.append(counts);
+
+        root.append(rotation);
+
+        updateRotation();
+
+        icons();
+    }
+
+    function lockMonth(locked) {
+
+        lockEditor(locked);
+
+        $('adminSchedules')
+            .querySelectorAll('button,input,select')
+            .forEach(node => {
+                node.disabled = locked;
+            });
+    }
+
+    async function saveRow(row) {
+
+        let id = row.schedule?.id;
+
+        if(!id) {
+
+            const inserted = await checked(
+                db.from('sunday_schedules')
+                    .insert({
+                        service_date:row.date,
+                        event_type:'regular',
+                        arrival_time:'09:30',
+                        title_fr:'Culte du dimanche',
+                        title_en:'Sunday Service',
+                        instructions_fr:null,
+                        instructions_en:null,
+                        inspiration_men_images:[],
+                        inspiration_women_images:[],
+                        inspiration_men_url:null,
+                        inspiration_women_url:null,
+                        published:false
+                    })
+                    .select('id')
+                    .single()
+            );
+
+            id = inserted.id;
+
+            row.schedule = {
+                id,
+                service_date:row.date,
+                event_type:'regular',
+                published:false
+            };
+
+        } else {
+
+            await checked(
+                db.from('sunday_schedules')
+                    .update({published:false})
+                    .eq('id',id)
+                    .eq('published',false)
+                    .select('id')
+                    .single()
+            );
+        }
+
+        const oldTeam = await checked(
+            db.from('sunday_team')
+                .select('*')
+                .eq('schedule_id',id)
+        ) || [];
+
+        const positions = {
+            backup:0,
+            reserve:0
+        };
+
+        const desired = row.slots
+            .filter(slot => slot.member_id)
+            .map(slot => ({
+                ...slot,
+                position:++positions[slot.assignment]
+            }));
+
+        const same = (a,b) => (
+            a.member_id === b.member_id &&
+            a.assignment === b.assignment &&
+            a.position === b.position
+        );
+
+        const removed = oldTeam.filter(
+            old => !desired.some(
+                person => same(old,person)
+            )
+        );
+
+        if(removed.length) {
+
+            await checked(
+                db.from('sunday_team')
+                    .delete()
+                    .in(
+                        'id',
+                        removed.map(person => person.id)
+                    )
+            );
+        }
+
+        const additions = desired.filter(
+            person => !oldTeam.some(
+                old => same(old,person)
+            )
+        ).map(person => {
+
+            const previous = oldTeam.find(old =>
+                old.member_id === person.member_id &&
+                old.assignment === person.assignment
+            );
+
+            return {
+                schedule_id:id,
+                member_id:person.member_id,
+                assignment:person.assignment,
+                position:person.position,
+                response:previous?.response || 'pending',
+                responded_at:previous?.responded_at || null
+            };
+        });
+
+        if(additions.length) {
+
+            await checked(
+                db.from('sunday_team')
+                    .insert(additions)
+            );
+        }
+
+        const existingOutfits = await checked(
+            db.from('sunday_outfits')
+                .select('outfit_id,position')
+                .eq('schedule_id',id)
+                .order('position')
+        ) || [];
+
+        if(
+            JSON.stringify(
+                existingOutfits.map(row => row.outfit_id)
+            ) !== JSON.stringify(row.outfitIds)
+        ) {
+
+            await checked(
+                db.from('sunday_outfits')
+                    .delete()
+                    .eq('schedule_id',id)
+            );
+
+            if(row.outfitIds.length) {
+
+                await checked(
+                    db.from('sunday_outfits')
+                        .insert(
+                            row.outfitIds.map(
+                                (outfit_id,index) => ({
+                                    schedule_id:id,
+                                    outfit_id,
+                                    position:index+1
+                                })
+                            )
+                        )
+                );
+            }
+        }
+    }
+
+    async function saveMonth() {
+
+        if(!isAdmin || saving) return;
+
+        if(!$('editorPanel').hidden) {
+
+            showToast(tr(
+                'Fermez le programme ouvert.',
+                'Close the open schedule first.'
+            ));
+
+            return;
+        }
+
+        const rows = monthlyRows.filter(row =>
+            row.slots &&
+            (
+                !row.schedule ||
+                edits.has(row.date)
+            )
+        );
+
+        if(!rows.length) {
+
+            showToast(tr(
+                'Tout est déjà enregistré.',
+                'Everything is already saved.'
+            ));
+
+            return;
+        }
+
+        if(rows.some(row => !validTeam(row))) {
+
+            showToast(tr(
+                'Vérifiez les membres sélectionnés et les doublons.',
+                'Check selected members and duplicates.'
+            ));
+
+            return;
+        }
+
+        lockMonth(true);
+
+        let saved = 0;
+
+        try {
+
+            for(const row of rows) {
+
+                edits.set(row.date,row);
+
+                await saveRow(row);
+
+                edits.delete(row.date);
+
+                saved++;
+            }
+
+            showToast(tr(
+                'Brouillons du mois enregistrés.',
+                'Monthly drafts saved.'
+            ));
+
+        } catch(error) {
+
+            showError(new Error(
+                tr(
+                    saved+' programme(s) enregistré(s). ',
+                    saved+' schedule(s) saved. '
+                )+
+                (error.message || String(error))
+            ));
+
+        } finally {
+
+            try {
+                await loadData();
+            } catch(error) {
+                showError(error);
+            }
+
+            lockMonth(false);
+
+            renderScheduleLists();
+        }
+    }
+
+    async function publishMonth() {
+
+        if(!isAdmin || !canContinue()) return;
+
+        const dates = sundays(adminMonth)
+            .filter(
+                (date,index) =>
+                    index !== 3 &&
+                    date >= today()
+            );
+
+        const records = schedules.filter(s =>
+            s.service_date.startsWith(adminMonth+'-') &&
+            s.service_date >= today()
+        );
+
+        if(
+            dates.some(date =>
+                !records.some(
+                    s => s.service_date === date
+                )
+            )
+        ) {
+
+            showToast(tr(
+                'Enregistrez tous les dimanches du mois avant de publier.',
+                'Save all scheduled Sundays before publishing.'
+            ));
+
+            return;
+        }
+
+        const drafts = records.filter(
+            schedule => !schedule.published
+        );
+
+        if(!drafts.length) {
+
+            showToast(tr(
+                'Aucun brouillon à publier.',
+                'No drafts to publish.'
+            ));
+
+            return;
+        }
+
+        const confirmed = window.confirm(tr(
+            'Publier '+drafts.length+
+            ' programme(s) et notifier les membres assignés ?',
+            'Publish '+drafts.length+
+            ' schedules and notify assigned members?'
+        ));
+
+        if(!confirmed) return;
+
+        lockMonth(true);
+
+        try {
+
+            const team = await checked(
+                db.from('sunday_team')
+                    .select(
+                        'schedule_id,member_id,assignment'
+                    )
+                    .in(
+                        'schedule_id',
+                        drafts.map(s => s.id)
+                    )
+            ) || [];
+
+            const incomplete = drafts.filter(s => {
+
+                const assigned = team.filter(
+                    person =>
+                        person.schedule_id === s.id
+                );
+
+                const backups = assigned.filter(
+                    person =>
+                        person.assignment === 'backup'
+                );
+
+                const reserves = assigned.filter(
+                    person =>
+                        person.assignment === 'reserve'
+                );
+
+                return (
+                    !(s.outfits || []).length ||
+
+                    new Set(
+                        assigned.map(p => p.member_id)
+                    ).size !== assigned.length ||
+
+                    assigned.some(person =>
+                        !members.some(
+                            m => m.id === person.member_id
+                        )
+                    ) ||
+
+                    (
+                        s.event_type === 'regular'
+                        ? (
+                            backups.length !== 5 ||
+                            reserves.length !== 1 ||
+                            String(s.arrival_time)
+                                .slice(0,5) !== '09:30'
+                        )
+                        : backups.length === 0
+                    )
+                );
+            });
+
+            if(incomplete.length) {
+
+                throw new Error(
+                    tr(
+                        'Programmes incomplets : ',
+                        'Incomplete schedules: '
+                    )+
+                    incomplete.map(
+                        s => formatDate(s.service_date)
+                    ).join(' · ')
+                );
+            }
+
+            const published = await checked(
+                db.from('sunday_schedules')
+                    .update({published:true})
+                    .in(
+                        'id',
+                        drafts.map(s => s.id)
+                    )
+                    .eq('published',false)
+                    .select('id')
+            ) || [];
+
+            if(published.length !== drafts.length) {
+
+                throw new Error(tr(
+                    'Certains programmes ont changé. Vérifiez le mois.',
+                    'Some schedules changed. Review the month.'
+                ));
+            }
+
+            showToast(tr(
+                'Programme mensuel publié avec succès.',
+                'Monthly schedule published successfully.'
+            ));
+
+        } catch(error) {
+
+            showError(error);
+
+        } finally {
+
+            try {
+
+                await loadData();
+
+            } catch(error) {
+
+                showError(error);
+            }
+
+            lockMonth(false);
+
+            renderScheduleLists();
+        }
+    }
+
+    renderScheduleLists = function() {
+
+        originalRender();
+
+        if(activeTab === 'calendar') {
+
+            renderMemberMonth();
+        }
+
+        if(activeTab === 'admin' && isAdmin) {
+
+            renderAdminMonth();
+        }
+    };
+
+    const adminHeader = $('adminView')
+        .querySelector('.section-header');
+
+    if(adminHeader) {
+
+        const heading = adminHeader.querySelector('h2');
+
+        if(heading) {
+
+            heading.dataset.fr = 'Organisation mensuelle';
+            heading.dataset.en = 'Monthly planning';
+
+            heading.textContent = tr(
+                'Organisation mensuelle',
+                'Monthly planning'
+            );
+        }
+
+        const specialButton = adminHeader
+            .querySelector('button');
+
+        if(specialButton) {
+
+            specialButton.removeAttribute('onclick');
+
+            specialButton.onclick = () => specialEvent();
+
+            const span = specialButton.querySelector('span');
+
+            if(span) {
+
+                span.dataset.fr = 'Événement spécial';
+                span.dataset.en = 'Special event';
+
+                span.textContent = tr(
+                    'Événement spécial',
+                    'Special event'
+                );
+            }
+        }
+    }
+
+    window.addEventListener(
+        'beforeunload',
+        event => {
+
+            if(edits.size) {
+
+                event.preventDefault();
+
+                event.returnValue = '';
+            }
+        }
+    );
+
+    if(!$('app').hidden) {
+
+        renderScheduleLists();
+    }
+
+})();
+</script>
 </body>
 </html>
