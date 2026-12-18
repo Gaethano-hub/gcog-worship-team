@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,initial-scale=1">
+
+<meta name="theme-color"
+      content="#103b40">
+
+<title>Présences et disponibilités | GCOG</title>
+
+<link rel="icon" href="logo.png">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+:root {
+    --ink:#f7f3e9;
+    --muted:#a8c2c1;
+    --gold:#d4b477;
+    --teal:#103b40;
+    --dark:#08292e;
+    --line:#d4b47745;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font:14px/1.5 Arial,sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 5%,
+            #d4b47728,
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #103b40,
+            #08292e 60%
+        );
+}
+
+header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 5%;
+    background:#faf5e9;
+    color:var(--teal);
+    gap:12px;
+}
+
+header a {
+    color:var(--teal);
+    text-decoration:none;
+    font-weight:bold;
+}
+
+header img {
+    width:48px;
+    vertical-align:middle;
+    margin-right:8px;
+}
+
+main {
+    max-width:1100px;
+    margin:auto;
+    padding:28px 16px 90px;
+}
+
+h1,h2,h3 {
+    font-family:Georgia,serif;
+    color:var(--gold);
+    margin:0 0 10px;
+}
+
+h1 {
+    font-size:clamp(32px,5vw,46px);
+}
+
+h2 {
+    font-size:25px;
+}
+
+p {
+    margin:6px 0 12px;
+    color:var(--muted);
+}
+
+.panel {
+    background:#ffffff08;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:20px;
+    margin:16px 0;
+    box-shadow:0 8px 30px #0002;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;
+}
+
+label {
+    display:block;
+    color:#e9dcc3;
+    font-size:12px;
+    font-weight:bold;
+}
+
+input,
+select,
+textarea,
+button {
+    font:inherit;
+    color:inherit;
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:10px;
+    background:#103b40;
+    max-width:100%;
+}
+
+input,
+select,
+textarea {
+    width:100%;
+    margin-top:4px;
+}
+
+button {
+    background:var(--gold);
+    color:var(--dark);
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:disabled {
+    opacity:.5;
+    cursor:wait;
+}
+
+textarea {
+    resize:vertical;
+}
+
+a {
+    color:var(--gold);
+}
+
+.scroll {
+    overflow:auto;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:380px;
+}
+
+td,th {
+    padding:9px;
+    border-bottom:1px solid #ffffff19;
+    text-align:left;
+    vertical-align:middle;
+}
+
+th {
+    color:var(--gold);
+    font-size:12px;
+}
+
+td input,
+td select {
+    min-width:100px;
+}
+
+.day {
+    display:grid;
+    grid-template-columns:1fr minmax(120px,180px);
+    align-items:center;
+    padding:9px 0;
+    border-bottom:1px solid #ffffff19;
+    gap:12px;
+}
+
+.subtle {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.status {
+    min-height:22px;
+    color:var(--gold);
+    overflow-wrap:anywhere;
+}
+
+.error {
+    color:#ffbebe;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+}
+
+.stat {
+    padding:10px;
+    border-radius:12px;
+    background:#ffffff08;
+    text-align:center;
+    border:1px solid var(--line);
+}
+
+.stat b {
+    display:block;
+    font-size:23px;
+    color:var(--gold);
+}
+
+[hidden] {
+    display:none!important;
+}
+
+@media(max-width:520px) {
+
+    main {
+        padding:16px 12px 80px;
+    }
+
+    .panel {
+        padding:14px;
+    }
+
+    .stats {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    header {
+        font-size:12px;
+    }
+
+    td,th {
+        padding:7px;
+    }
+
+    .day {
+        grid-template-columns:1fr 130px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="./membre.html">
+
+        <img src="logo.png" alt="">
+
+        Worship Team of GCOG
+
+    </a>
+
+    <a href="./membre.html">
+
+        ← Mon espace
+
+    </a>
+
+</header>
+
+<main>
+
+    <h1>Présences et disponibilités</h1>
+
+    <p id="welcome">
+        Chargement de votre espace…
+    </p>
+
+    <p id="message"
+       class="status"
+       role="status"
+       aria-live="polite"></p>
+
+    <div id="app" hidden>
+
+        <section class="panel">
+
+            <label>
+                Mois à consulter
+                <input type="month" id="month">
+            </label>
+
+            <button id="refresh">
+                Actualiser
+            </button>
+
+        </section>
+
+
+        <!-- AVAILABILITY -->
+
+        <section class="panel">
+
+            <h2>Mes disponibilités</h2>
+
+            <p>
+                Indiquez les dimanches où vous pouvez servir.
+            </p>
+
+            <div id="availability"></div>
+
+            <button id="saveAvailability">
+                Enregistrer mes disponibilités
+            </button>
+
+        </section>
+
+
+        <!-- PERSONAL ATTENDANCE HISTORY -->
+
+        <section class="panel">
+
+            <h2>Mon historique</h2>
+
+            <div id="stats" class="stats"></div>
+
+            <div class="scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Date / activité</th>
+                            <th>Statut</th>
+                            <th>Arrivée</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="history"></tbody>
+
+                </table>
+
+            </div>
+
+            <p class="subtle">
+                Les activités non renseignées ne sont
+                pas comptées comme absences.
+            </p>
+
+        </section>
+
+
+        <!-- PRIVATE ABSENCE REQUESTS -->
+
+        <section class="panel">
+
+            <h2>Signaler une absence</h2>
+
+            <p>
+                Votre motif et votre commentaire seront
+                visibles par l’administration,
+                pas les autres membres.
+            </p>
+
+            <label>
+
+                Activité
+
+                <select id="absenceEvent"></select>
+
+            </label>
+
+            <label>
+
+                Motif
+
+                <select id="reason"></select>
+
+            </label>
+
+            <label>
+
+                Commentaire facultatif
+
+                <textarea id="note"
+                          rows="3"
+                          maxlength="500"></textarea>
+
+            </label>
+
+            <button id="saveAbsence">
+                Envoyer à l’administration
+            </button>
+
+        </section>
+
+
+        <!-- ADMIN AREA -->
+
+        <div id="adminPanel" hidden>
+
+            <section class="panel">
+
+                <h2>Disponibilités de l’équipe</h2>
+
+                <div class="scroll">
+
+                    <table id="overview"></table>
+
+                </div>
+
+            </section>
+
+
+            <!-- EVENT MANAGEMENT -->
+
+            <section class="panel">
+
+                <h2>Planifier une activité</h2>
+
+                <div class="grid">
+
+                    <label>
+
+                        Activité existante à modifier
+
+                        <select id="editEvent"></select>
+
+                    </label>
+
+                    <label>
+
+                        Date
+
+                        <input id="eventDate"
+                               type="date">
+
+                    </label>
+
+                    <label>
+
+                        Nom de l’activité
+
+                        <input id="eventTitle"
+                               maxlength="150"
+                               placeholder="Culte du dimanche">
+
+                    </label>
+
+                    <label>
+
+                        Type
+
+                        <select id="eventKind">
+
+                            <option value="service">
+                                Culte du dimanche
+                            </option>
+
+                            <option value="rehearsal">
+                                Répétition
+                            </option>
+
+                            <option value="special">
+                                Événement spécial
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Heure d’arrivée
+
+                        <input id="eventTime"
+                               type="time"
+                               value="09:30">
+
+                    </label>
+
+                </div>
+
+                <button id="createEvent">
+                    Enregistrer l’activité
+                </button>
+
+            </section>
+
+
+            <!-- ATTENDANCE REGISTER -->
+
+            <section class="panel">
+
+                <h2>Registre des présences</h2>
+
+                <label>
+
+                    Choisir une activité
+
+                    <select id="adminEvent"></select>
+
+                </label>
+
+                <p id="arrivalHint"></p>
+
+                <div class="scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Membre</th>
+                                <th>Présence</th>
+                                <th>Arrivée</th>
+                                <th>Absence signalée</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="register"></tbody>
+
+                    </table>
+
+                </div>
+
+                <button id="saveRegister">
+                    Enregistrer les présences
+                </button>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+/* SUPABASE CONNECTION */
+
+const db = window.supabase.createClient(
+
+    'https://abijugtncrypyuqueoxw.supabase.co',
+
+    'sb_publishable_Soze6IRzsi5XNKH42uLnJA_sLRPx_wq'
+
+);
+
+const $ = id => document.getElementById(id);
+
+const tables = {
+
+    availability:'gcog_monthly_availability',
+
+    events:'gcog_attendance_events',
+
+    records:'gcog_attendance_records',
+
+    absences:'gcog_attendance_absences'
+
+};
+
+const avLabels = {
+
+    available:'Disponible',
+
+    unavailable:'Indisponible',
+
+    unsure:'À confirmer'
+
+};
+
+const states = {
+
+    present:'Présent',
+
+    late:'Retard',
+
+    excused:'Excusé',
+
+    absent:'Absent'
+
+};
+
+const reasons = {
+
+    work:'Obligation professionnelle',
+
+    personal:'Raison personnelle',
+
+    family:'Raison familiale',
+
+    travel:'Voyage',
+
+    other:'Autre'
+
+};
+
+let uid;
+let admin = false;
+let events = [];
+let availability = [];
+let records = [];
+let absences = [];
+let roster = [];
+let days = [];
+let chosenMonth = '';
+let busy = false;
+
+
+/* HELPERS */
+
+function node(tag,text='') {
+
+    const e = document.createElement(tag);
+
+    e.textContent = text;
+
+    return e;
+
+}
+
+function options(select,values,blank) {
+
+    select.replaceChildren();
+
+    if(blank !== undefined) {
+
+        select.append(new Option(blank,''));
+
+    }
+
+    for(const [value,label] of values) {
+
+        select.append(new Option(label,value));
+
+    }
+
+}
+
+function say(msg,error=false) {
+
+    $('message').textContent = msg;
+
+    $('message').classList.toggle(
+        'error',
+        error
+    );
+
+}
+
+function check(result) {
+
+    if(result.error) throw result.error;
+
+    return result.data;
+
+}
+
+function fmt(date) {
+
+    return new Date(
+        date+'T12:00:00Z'
+    ).toLocaleDateString('fr-FR',{
+
+        timeZone:'UTC',
+
+        weekday:'short',
+
+        day:'numeric',
+
+        month:'short'
+
+    });
+
+}
+
+function bounds(month) {
+
+    if(!/^\d{4}-\d{2}$/.test(month)) {
+
+        throw Error('Mois invalide');
+
+    }
+
+    const [y,m] =
+        month.split('-').map(Number);
+
+    const next =
+        new Date(Date.UTC(y,m,1))
+            .toISOString()
+            .slice(0,10);
+
+    return [month+'-01',next];
+
+}
+
+
+/* AUTOMATIC MONTHLY SUNDAYS */
+
+function sundayDates(month,monthEvents) {
+
+    const [y,m] =
+        month.split('-').map(Number);
+
+    const result = [];
+
+    let count = 0;
+
+    const totalDays =
+        new Date(Date.UTC(y,m,0)).getUTCDate();
+
+    for(let d=1; d<=totalDays; d++) {
+
+        const date =
+            new Date(Date.UTC(y,m-1,d));
+
+        if(date.getUTCDay() === 0) {
+
+            count++;
+
+            const iso =
+                date.toISOString().slice(0,10);
+
+            const exception =
+                monthEvents.some(event =>
+
+                    event.kind === 'service' &&
+
+                    event.event_date === iso
+
+                );
+
+            if(count !== 4 || exception) {
+
+                result.push(iso);
+
+            }
+
+        }
+
+    }
+
+    return result;
+
+}
+
+
+/* BUSY AND ERROR HANDLING */
+
+async function run(fn) {
+
+    if(busy) return;
+
+    busy = true;
+
+    const controls = [
+
+        ...document.querySelectorAll(
+            'button,input,select,textarea'
+        )
+
+    ].filter(e=>!e.disabled);
+
+    controls.forEach(e=>e.disabled=true);
+
+    try {
+
+        await fn();
+
+    } catch(e) {
+
+        say(e.message || String(e),true);
+
+    } finally {
+
+        busy = false;
+
+        controls.forEach(e=>e.disabled=false);
+
+    }
+
+}
+
+
+/* LOAD MONTHLY DATA */
+
+async function load() {
+
+    const month = $('month').value;
+
+    const [start,end] = bounds(month);
+
+    const old = $('adminEvent').value;
+
+    const oldAbs = $('absenceEvent').value;
+
+    events = check(
+
+        await db
+
+            .from(tables.events)
+
+            .select('*')
+
+            .gte('event_date',start)
+
+            .lt('event_date',end)
+
+            .order('event_date')
+
+            .order('arrival_time')
+
+    ) || [];
+
+    availability = check(
+
+        await db
+
+            .from(tables.availability)
+
+            .select('*')
+
+            .gte('service_date',start)
+
+            .lt('service_date',end)
+
+    ) || [];
+
+    const ids =
+        events.map(event=>event.id);
+
+    records = [];
+    absences = [];
+
+    if(ids.length) {
+
+        records = check(
+
+            await db
+
+                .from(tables.records)
+
+                .select('*')
+
+                .in('event_id',ids)
+
+        ) || [];
+
+        absences = check(
+
+            await db
+
+                .from(tables.absences)
+
+                .select('*')
+
+                .in('event_id',ids)
+
+        ) || [];
+
+    }
+
+    if(admin) {
+
+        roster = check(
+
+            await db.rpc('gcog_attendance_roster')
+
+        ) || [];
+
+    }
+
+    chosenMonth = month;
+
+    days = sundayDates(month,events);
+
+    renderAvailability();
+
+    renderHistory();
+
+    const eventOptions =
+        events.map(event=>[
+
+            event.id,
+
+            fmt(event.event_date)+' — '+event.title
+
+        ]);
+
+    options(
+
+        $('absenceEvent'),
+
+        eventOptions,
+
+        'Choisir une activité'
+
+    );
+
+    if(eventOptions.some(([id])=>id===oldAbs)) {
+
+        $('absenceEvent').value = oldAbs;
+
+    }
+
+    renderAbsence();
+
+    if(admin) {
+
+        renderOverview();
+
+        options(
+
+            $('adminEvent'),
+
+            eventOptions,
+
+            'Choisir une activité'
+
+        );
+
+        options(
+
+            $('editEvent'),
+
+            eventOptions,
+
+            'Nouvelle activité'
+
+        );
+
+        if(eventOptions.some(([id])=>id===old)) {
+
+            $('adminEvent').value = old;
+
+        }
+
+        renderRegister();
+
+    }
+
+}
+
+
+/* DISPLAY AVAILABILITY */
+
+function renderAvailability() {
+
+    $('availability').replaceChildren();
+
+    for(const date of days) {
+
+        const row = node('div');
+
+        row.className = 'day';
+
+        const label = node('label',fmt(date));
+
+        const select = node('select');
+
+        options(
+
+            select,
+
+            Object.entries(avLabels),
+
+            'Non renseigné'
+
+        );
+
+        select.dataset.date = date;
+
+        select.id = 'av-'+date;
+
+        label.htmlFor = select.id;
+
+        select.value = availability.find(a =>
+
+            a.member_id === uid &&
+
+            a.service_date === date
+
+        )?.availability || '';
+
+        if(select.value) {
+
+            select.options[0].disabled = true;
+
+        }
+
+        row.append(label,select);
+
+        $('availability').append(row);
+
+    }
+
+    $('availability').append(
+
+        node(
+
+            'p',
+
+            'Le quatrième dimanche est réservé à un autre groupe, sauf exception planifiée.'
+
+        )
+
+    );
+
+}
+
+
+/* PERSONAL HISTORY */
+
+function renderHistory() {
+
+    $('history').replaceChildren();
+
+    $('stats').replaceChildren();
+
+    const own =
+        records.filter(r=>r.member_id===uid);
+
+    for(const [key,label] of Object.entries(states)) {
+
+        const card = node('div');
+
+        card.className = 'stat';
+
+        card.append(
+
+            node(
+
+                'b',
+
+                String(
+                    own.filter(r=>r.status===key).length
+                )
+
+            ),
+
+            node('span',label)
+
+        );
+
+        $('stats').append(card);
+
+    }
+
+    for(const event of events) {
+
+        const record =
+            own.find(r=>r.event_id===event.id);
+
+        const tr = node('tr');
+
+        [
+
+            fmt(event.event_date)+' — '+event.title,
+
+            record
+                ? states[record.status]
+                : 'Non renseigné',
+
+            record?.arrival_time?.slice(0,5) || '—'
+
+        ].forEach(value=>{
+
+            tr.append(node('td',value));
+
+        });
+
+        $('history').append(tr);
+
+    }
+
+}
+
+
+/* PRIVATE ABSENCE DISPLAY */
+
+function renderAbsence() {
+
+    const record = absences.find(a=>
+
+        a.event_id === $('absenceEvent').value &&
+
+        a.member_id === uid
+
+    );
+
+    $('reason').value =
+        record?.reason || '';
+
+    $('note').value =
+        record?.note || '';
+
+}
+
+
+/* ADMIN MONTHLY OVERVIEW */
+
+function renderOverview() {
+
+    const table = $('overview');
+
+    table.replaceChildren();
+
+    let tr = node('tr');
+
+    tr.append(node('th','Membre'));
+
+    days.forEach(date=>{
+
+        tr.append(node('th',fmt(date)));
+
+    });
+
+    table.append(tr);
+
+    for(const member of roster) {
+
+        tr = node('tr');
+
+        tr.append(
+
+            node('td',member.display_name)
+
+        );
+
+        for(const date of days) {
+
+            const record =
+                availability.find(a=>
+
+                    a.member_id === member.id &&
+
+                    a.service_date === date
+
+                );
+
+            tr.append(
+
+                node(
+
+                    'td',
+
+                    record
+                        ? avLabels[record.availability]
+                        : '—'
+
+                )
+
+            );
+
+        }
+
+        table.append(tr);
+
+    }
+
+}
+
+
+/* ADMIN ATTENDANCE REGISTER */
+
+function renderRegister() {
+
+    const event = events.find(e=>
+
+        e.id === $('adminEvent').value
+
+    );
+
+    $('register').replaceChildren();
+
+    $('arrivalHint').textContent =
+
+        event
+
+            ? 'Heure d’arrivée prévue : '+
+              event.arrival_time.slice(0,5)
+
+            : 'Sélectionnez une activité.';
+
+    if(!event) return;
+
+    for(const member of roster) {
+
+        const record = records.find(r=>
+
+            r.event_id === event.id &&
+
+            r.member_id === member.id
+
+        );
+
+        const absence = absences.find(a=>
+
+            a.event_id === event.id &&
+
+            a.member_id === member.id
+
+        );
+
+        const tr = node('tr');
+
+        tr.dataset.member = member.id;
+
+        const status = node('select');
+
+        options(
+
+            status,
+
+            Object.entries(states),
+
+            'Non renseigné'
+
+        );
+
+        status.value = record?.status || '';
+
+        if(record) {
+
+            status.options[0].disabled = true;
+
+        }
+
+        const arrival = node('input');
+
+        arrival.type = 'time';
+
+        arrival.value =
+            record?.arrival_time?.slice(0,5) || '';
+
+        const c1 = node('td');
+
+        const c2 = node('td');
+
+        c1.append(status);
+        c2.append(arrival);
+
+        tr.append(
+
+            node('td',member.display_name),
+
+            c1,
+
+            c2,
+
+            node(
+
+                'td',
+
+                absence
+
+                    ? reasons[absence.reason] +
+                      (absence.note ? ' — '+absence.note : '')
+
+                    : '—'
+
+            )
+
+        );
+
+        $('register').append(tr);
+
+    }
+
+}
+
+
+/* REFRESH AND CHANGE MONTH */
+
+$('refresh').onclick = () => run(async()=>{
+
+    await load();
+
+    say('Données actualisées.');
+
+});
+
+$('month').onchange = () => run(async()=>{
+
+    await load();
+
+    say('Mois chargé.');
+
+});
+
+
+/* SAVE AVAILABILITY */
+
+$('saveAvailability').onclick = () => run(async()=>{
+
+    if($('month').value !== chosenMonth) {
+
+        throw Error('Actualisez le mois.');
+
+    }
+
+    const rows = [
+
+        ...$('availability').querySelectorAll('select')
+
+    ]
+
+    .filter(select=>select.value)
+
+    .map(select=>({
+
+        member_id:uid,
+
+        service_date:select.dataset.date,
+
+        availability:select.value
+
+    }));
+
+    if(!rows.length) {
+
+        throw Error('Sélectionnez vos disponibilités.');
+
+    }
+
+    check(
+
+        await db
+
+            .from(tables.availability)
+
+            .upsert(rows,{
+
+                onConflict:'member_id,service_date'
+
+            })
+
+    );
+
+    await load();
+
+    say('✓ Disponibilités enregistrées.');
+
+});
+
+
+/* SAVE PRIVATE ABSENCE */
+
+$('absenceEvent').onchange = renderAbsence;
+
+$('saveAbsence').onclick = () => run(async()=>{
+
+    const id = $('absenceEvent').value;
+
+    const reason = $('reason').value;
+
+    if(
+
+        !events.some(e=>e.id===id) ||
+
+        !reasons[reason]
+
+    ) {
+
+        throw Error('Choisissez une activité et un motif.');
+
+    }
+
+    check(
+
+        await db
+
+            .from(tables.absences)
+
+            .upsert({
+
+                event_id:id,
+
+                member_id:uid,
+
+                reason,
+
+                note:$('note').value.trim()
+
+            },{
+
+                onConflict:'event_id,member_id'
+
+            })
+
+    );
+
+    await load();
+
+    say('✓ Absence signalée.');
+
+});
+
+
+/* LOAD EXISTING EVENT FOR EDITING */
+
+$('editEvent').onchange = () => {
+
+    const event = events.find(e=>
+
+        e.id === $('editEvent').value
+
+    );
+
+    $('eventDate').value =
+        event?.event_date || '';
+
+    $('eventTitle').value =
+        event?.title || '';
+
+    $('eventKind').value =
+        event?.kind || 'service';
+
+    $('eventTime').value =
+        event?.arrival_time?.slice(0,5) || '09:30';
+
+};
+
+
+/* CREATE OR UPDATE EVENT */
+
+$('createEvent').onclick = () => run(async()=>{
+
+    if(!admin) return;
+
+    const date = $('eventDate').value;
+
+    const title = $('eventTitle').value.trim();
+
+    const kind = $('eventKind').value;
+
+    const time = $('eventTime').value;
+
+    if(!date || !title || !time) {
+
+        throw Error('Remplissez les champs.');
+
+    }
+
+    const row = {
+
+        event_date:date,
+
+        title,
+
+        kind,
+
+        arrival_time:time
+
+    };
+
+    const id = $('editEvent').value;
+
+    if(id) {
+
+        if(!confirm('Modifier cette activité ?')) {
+
+            return;
+
+        }
+
+        check(
+
+            await db
+
+                .from(tables.events)
+
+                .update(row)
+
+                .eq('id',id)
+
+                .select('id')
+
+                .single()
+
+        );
+
+    } else {
+
+        check(
+
+            await db
+
+                .from(tables.events)
+
+                .insert(row)
+
+                .select('id')
+
+                .single()
+
+        );
+
+    }
+
+    $('month').value =
+        date.slice(0,7);
+
+    await load();
+
+    $('editEvent').value = '';
+
+    $('editEvent').dispatchEvent(
+        new Event('change')
+    );
+
+    say('✓ Activité enregistrée.');
+
+});
+
+
+/* SAVE ATTENDANCE */
+
+$('adminEvent').onchange = renderRegister;
+
+$('saveRegister').onclick = () => run(async()=>{
+
+    if(!admin) return;
+
+    const event = events.find(e=>
+
+        e.id === $('adminEvent').value
+
+    );
+
+    if(!event) {
+
+        throw Error('Sélectionnez une activité.');
+
+    }
+
+    const rows = [
+
+        ...$('register').querySelectorAll('tr')
+
+    ].flatMap(tr=>{
+
+        const status =
+            tr.querySelector('select').value;
+
+        const arrival =
+            tr.querySelector('input').value;
+
+        if(!status) return [];
+
+        return [{
+
+            event_id:event.id,
+
+            member_id:tr.dataset.member,
+
+            status,
+
+            arrival_time:
+
+                ['present','late'].includes(status)
+
+                    ? arrival || null
+
+                    : null
+
+        }];
+
+    });
+
+    if(!rows.length) {
+
+        throw Error('Renseignez au moins une présence.');
+
+    }
+
+    if(!confirm('Enregistrer ces présences ?')) {
+
+        return;
+
+    }
+
+    check(
+
+        await db
+
+            .from(tables.records)
+
+            .upsert(rows,{
+
+                onConflict:'event_id,member_id'
+
+            })
+
+    );
+
+    await load();
+
+    say('✓ Présences enregistrées.');
+
+});
+
+
+/* INITIALIZATION AND SECURITY */
+
+(async()=>{
+
+    try {
+
+        const {
+
+            data:{user},
+
+            error
+
+        } = await db.auth.getUser();
+
+        if(error || !user) {
+
+            location.replace('./connexion.html');
+
+            return;
+
+        }
+
+        const approved = check(
+
+            await db.rpc('gcog_attendance_member')
+
+        );
+
+        if(approved !== true) {
+
+            $('welcome').textContent =
+                'Accès réservé aux membres approuvés.';
+
+            return;
+
+        }
+
+        uid = user.id;
+
+        admin = check(
+
+            await db.rpc('gcog_attendance_admin')
+
+        ) === true;
+
+        $('welcome').textContent =
+
+            admin
+
+                ? 'Espace de gestion et suivi personnel.'
+
+                : 'Consultez et gérez vos informations personnelles.';
+
+        const parts = new Intl.DateTimeFormat(
+
+            'en-US',
+
+            {
+
+                timeZone:'America/New_York',
+
+                year:'numeric',
+
+                month:'2-digit'
+
+            }
+
+        ).formatToParts(new Date());
+
+        $('month').value =
+
+            parts.find(p=>p.type==='year').value +
+
+            '-' +
+
+            parts.find(p=>p.type==='month').value;
+
+        options(
+
+            $('reason'),
+
+            Object.entries(reasons),
+
+            'Choisir un motif'
+
+        );
+
+        $('adminPanel').hidden = !admin;
+
+        await load();
+
+        $('app').hidden = false;
+
+        db.auth.onAuthStateChange(event=>{
+
+            if(event === 'SIGNED_OUT') {
+
+                location.replace('./connexion.html');
+
+            }
+
+        });
+
+    } catch(e) {
+
+        say(e.message || String(e),true);
+
+        $('welcome').textContent =
+            'Impossible de charger cet espace.';
+
+    }
+
+})();
+
+</script>
+
+</body>
+
+</html>
