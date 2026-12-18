@@ -1744,7 +1744,550 @@ $('saveRegister').onclick = () => run(async()=>{
 })();
 
 </script>
+      <style>
 
+/* =========================================
+   GCOG — ÉMERAUDE & LUMIÈRE
+========================================= */
+
+body {
+
+    position: relative;
+    isolation: isolate;
+
+    background: linear-gradient(
+        135deg,
+        #041b20 0%,
+        #0c3838 35%,
+        #164b42 65%,
+        #051f26 100%
+    ) !important;
+
+    min-height: 100vh;
+
+}
+
+/* FLOWING EMERALD LIGHT */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+    inset: -20%;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse at 15% 25%,
+            #287f6f80,
+            transparent 45%
+        ),
+
+        radial-gradient(
+            ellipse at 85% 65%,
+            #397b6980,
+            transparent 40%
+        ),
+
+        repeating-linear-gradient(
+            145deg,
+            transparent 0%,
+            transparent 25%,
+            #bda16a12 35%,
+            #8fc3aa18 42%,
+            transparent 55%
+        );
+
+    animation: emeraldFlow 22s ease-in-out infinite alternate;
+
+}
+
+/* CHAMPAGNE GOLD LIGHT */
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+    inset: -10%;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse at 90% 5%,
+            #e5c88b35,
+            transparent 40%
+        ),
+
+        radial-gradient(
+            ellipse at 10% 85%,
+            #c4964c25,
+            transparent 35%
+        ),
+
+        linear-gradient(
+            125deg,
+            transparent 20%,
+            #e4c18b10 35%,
+            transparent 50%,
+            #f8dda514 65%,
+            transparent 80%
+        );
+
+    animation: champagneLight 18s ease-in-out infinite alternate;
+
+}
+
+/* LUXURY GLASS PANELS */
+
+.panel {
+
+    background: linear-gradient(
+        145deg,
+        rgba(23,70,65,.92),
+        rgba(7,31,38,.93)
+    ) !important;
+
+    border: 1px solid rgba(218,190,132,.35);
+
+    border-radius: 22px;
+
+    box-shadow:
+
+        inset 0 1px 1px rgba(255,255,255,.12),
+
+        inset 0 -1px 8px rgba(212,180,119,.06),
+
+        0 15px 45px rgba(0,0,0,.25);
+
+    position: relative;
+
+}
+
+/* GOLD REFLECTION ON THE PANELS */
+
+.panel::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 15%;
+    right: 15%;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d4b477,
+        transparent
+    );
+
+    pointer-events: none;
+
+}
+
+/* ELEGANT PAGE TITLE */
+
+h1 {
+
+    color: #f2d8a0 !important;
+
+    text-shadow: 0 0 30px #d4b47735;
+
+}
+
+h2 {
+
+    color: #e8cd95 !important;
+
+}
+
+/* CHAMPAGNE HEADER */
+
+header {
+
+    background: linear-gradient(
+        120deg,
+        #fffdf6,
+        #e9dcc0,
+        #fffdf6
+    ) !important;
+
+    border-bottom: 1px solid #c5a66a;
+
+    box-shadow: 0 6px 25px #0003;
+
+}
+
+/* GOLD BUTTONS */
+
+button {
+
+    background: linear-gradient(
+        135deg,
+        #f4dfad,
+        #d4b477,
+        #b89554
+    ) !important;
+
+    border: 1px solid #e7cd97;
+
+    color: #123a37 !important;
+
+    box-shadow: 0 4px 18px #d4b47720;
+
+}
+
+/* SOFT ANIMATIONS */
+
+@keyframes emeraldFlow {
+
+    0% {
+        transform: translate(-3%,-2%) rotate(-3deg);
+    }
+
+    50% {
+        transform: translate(3%,1%) rotate(2deg);
+    }
+
+    100% {
+        transform: translate(-1%,4%) rotate(-1deg);
+    }
+
+}
+
+@keyframes champagneLight {
+
+    0% {
+        transform: translateX(-4%);
+        opacity: .55;
+    }
+
+    100% {
+        transform: translateX(4%);
+        opacity: .9;
+    }
+
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media(max-width:600px) {
+
+    .panel {
+
+        border-radius: 18px;
+
+        box-shadow: 0 8px 25px #0003;
+
+    }
+
+    body::before {
+
+        animation-duration: 30s;
+
+    }
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+
+    body::before,
+    body::after {
+
+        animation: none;
+
+    }
+
+}
+
+</style>
+<style>
+
+/* =========================================
+   GCOG — ÉMERAUDE & LUMIÈRE
+========================================= */
+
+body {
+
+    position: relative;
+    isolation: isolate;
+
+    background: linear-gradient(
+        135deg,
+        #041b20 0%,
+        #0c3838 35%,
+        #164b42 65%,
+        #051f26 100%
+    ) !important;
+
+    min-height: 100vh;
+
+}
+
+/* FLOWING EMERALD LIGHT */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+    inset: -20%;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse at 15% 25%,
+            #287f6f80,
+            transparent 45%
+        ),
+
+        radial-gradient(
+            ellipse at 85% 65%,
+            #397b6980,
+            transparent 40%
+        ),
+
+        repeating-linear-gradient(
+            145deg,
+            transparent 0%,
+            transparent 25%,
+            #bda16a12 35%,
+            #8fc3aa18 42%,
+            transparent 55%
+        );
+
+    animation: emeraldFlow 22s ease-in-out infinite alternate;
+
+}
+
+/* CHAMPAGNE GOLD LIGHT */
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+    inset: -10%;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+            ellipse at 90% 5%,
+            #e5c88b35,
+            transparent 40%
+        ),
+
+        radial-gradient(
+            ellipse at 10% 85%,
+            #c4964c25,
+            transparent 35%
+        ),
+
+        linear-gradient(
+            125deg,
+            transparent 20%,
+            #e4c18b10 35%,
+            transparent 50%,
+            #f8dda514 65%,
+            transparent 80%
+        );
+
+    animation: champagneLight 18s ease-in-out infinite alternate;
+
+}
+
+/* LUXURY GLASS PANELS */
+
+.panel {
+
+    background: linear-gradient(
+        145deg,
+        rgba(23,70,65,.92),
+        rgba(7,31,38,.93)
+    ) !important;
+
+    border: 1px solid rgba(218,190,132,.35);
+
+    border-radius: 22px;
+
+    box-shadow:
+
+        inset 0 1px 1px rgba(255,255,255,.12),
+
+        inset 0 -1px 8px rgba(212,180,119,.06),
+
+        0 15px 45px rgba(0,0,0,.25);
+
+    position: relative;
+
+}
+
+/* GOLD REFLECTION ON THE PANELS */
+
+.panel::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 15%;
+    right: 15%;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d4b477,
+        transparent
+    );
+
+    pointer-events: none;
+
+}
+
+/* ELEGANT PAGE TITLE */
+
+h1 {
+
+    color: #f2d8a0 !important;
+
+    text-shadow: 0 0 30px #d4b47735;
+
+}
+
+h2 {
+
+    color: #e8cd95 !important;
+
+}
+
+/* CHAMPAGNE HEADER */
+
+header {
+
+    background: linear-gradient(
+        120deg,
+        #fffdf6,
+        #e9dcc0,
+        #fffdf6
+    ) !important;
+
+    border-bottom: 1px solid #c5a66a;
+
+    box-shadow: 0 6px 25px #0003;
+
+}
+
+/* GOLD BUTTONS */
+
+button {
+
+    background: linear-gradient(
+        135deg,
+        #f4dfad,
+        #d4b477,
+        #b89554
+    ) !important;
+
+    border: 1px solid #e7cd97;
+
+    color: #123a37 !important;
+
+    box-shadow: 0 4px 18px #d4b47720;
+
+}
+
+/* SOFT ANIMATIONS */
+
+@keyframes emeraldFlow {
+
+    0% {
+        transform: translate(-3%,-2%) rotate(-3deg);
+    }
+
+    50% {
+        transform: translate(3%,1%) rotate(2deg);
+    }
+
+    100% {
+        transform: translate(-1%,4%) rotate(-1deg);
+    }
+
+}
+
+@keyframes champagneLight {
+
+    0% {
+        transform: translateX(-4%);
+        opacity: .55;
+    }
+
+    100% {
+        transform: translateX(4%);
+        opacity: .9;
+    }
+
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media(max-width:600px) {
+
+    .panel {
+
+        border-radius: 18px;
+
+        box-shadow: 0 8px 25px #0003;
+
+    }
+
+    body::before {
+
+        animation-duration: 30s;
+
+    }
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+
+    body::before,
+    body::after {
+
+        animation: none;
+
+    }
+
+}
+
+</style>
 </body>
 
 </html>
