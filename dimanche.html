@@ -9014,5 +9014,405 @@ if ($('app').hidden) {
 
 })();
 </script>
+    <style>
+#gcogConfirmDialog {
+  width: min(740px, 94vw);
+  max-height: 86vh;
+  overflow: auto;
+  margin: auto;
+  padding: clamp(16px, 4vw, 30px);
+  border: 1px solid #c6a86a;
+  border-radius: 24px;
+  color: #fff9ed;
+  background: linear-gradient(145deg, #123d42, #09252f);
+  box-shadow: 0 24px 90px #0008;
+}
+
+#gcogConfirmDialog::backdrop {
+  background: #051b24bd;
+  backdrop-filter: blur(5px);
+}
+
+#gcogConfirmDialog h2 {
+  color: #f5d99c;
+  margin: 0;
+}
+
+#gcogConfirmDialog .gc-head,
+#gcogConfirmDialog .gc-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#gcogConfirmDialog .gc-card {
+  padding: 16px;
+  margin-top: 14px;
+  border: 1px solid #e7c78640;
+  border-radius: 16px;
+  background: #ffffff0c;
+}
+
+#gcogConfirmDialog .gc-person {
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+
+#gcogConfirmDialog .gc-person:last-child {
+  border-bottom: 0;
+}
+
+#gcogConfirmDialog .gc-person small {
+  display: block;
+  opacity: .8;
+}
+
+#gcogConfirmDialog .gc-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 16px 0;
+}
+
+#gcogConfirmDialog .gc-status {
+  border-radius: 30px;
+  padding: 6px 10px;
+  font-size: .85rem;
+}
+
+#gcogConfirmDialog .confirmed {
+  background: #195c48;
+  color: #c4ffdc;
+}
+
+#gcogConfirmDialog .pending {
+  background: #624c25;
+  color: #ffe1a3;
+}
+
+#gcogConfirmDialog .declined {
+  background: #783840;
+  color: #ffd6dc;
+}
+
+#gcogConfirmDialog .gc-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+</style>
+
+<script>
+(() => {
+  if (document.getElementById('gcogConfirmDialog')) return;
+
+  const make = (tag, cls, text) => element(tag, cls, text);
+
+  const dialog = make('dialog', '');
+  dialog.id = 'gcogConfirmDialog';
+
+  const head = make('div', 'gc-head');
+  const title = make('h2', '');
+
+  title.id = 'gcogConfirmTitle';
+  dialog.setAttribute('aria-labelledby', title.id);
+
+  const close = button(
+    '✕',
+    () => dialog.close(),
+    'btn secondary small'
+  );
+
+  close.setAttribute(
+    'aria-label',
+    tr('Fermer', 'Close')
+  );
+
+  head.append(title, close);
+
+  const nav = make('div', '');
+  const content = make('div', '');
+
+  content.setAttribute('aria-live', 'polite');
+
+  dialog.append(head, nav, content);
+  document.getElementById('app').append(dialog);
+
+  let month = nextSunday().slice(0, 7);
+  let revision = 0;
+  let busy = false;
+
+  const launch = button('', () => {
+    title.textContent = tr(
+      'Confirmations du mois',
+      'Monthly confirmations'
+    );
+
+    close.setAttribute(
+      'aria-label',
+      tr('Fermer', 'Close')
+    );
+
+    if (!dialog.open) dialog.showModal();
+
+    refresh();
+
+  }, 'tab');
+
+  const label = make(
+    'span',
+    '',
+    tr('Confirmations', 'Confirmations')
+  );
+
+  label.dataset.fr = 'Confirmations';
+  label.dataset.en = 'Confirmations';
+
+  launch.append(label);
+
+  document.querySelector('nav.tabs').append(launch);
+
+  function state(person) {
+    return ['confirmed', 'declined'].includes(person.response)
+      ? person.response
+      : 'pending';
+  }
+
+  function badge(status, count) {
+    return make(
+      'span',
+      'gc-status ' + status,
+      (count === undefined ? '' : count + ' · ') +
+      statusName(status)
+    );
+  }
+
+  async function answer(person, response) {
+    if (busy) return;
+
+    if (!window.confirm(
+      tr(
+        'Enregistrer votre réponse ?',
+        'Save your response?'
+      )
+    )) return;
+
+    busy = true;
+
+    dialog.querySelectorAll('button, input').forEach(control => {
+      if (control !== close) control.disabled = true;
+    });
+
+    try {
+      await checked(
+        db.rpc('respond_to_sunday', {
+          p_assignment_id: person.assignment_id,
+          p_response: response
+        })
+      );
+
+      showToast(
+        tr('Réponse enregistrée.', 'Response saved.')
+      );
+
+      if (activeTab === 'current') renderCurrent();
+
+    } catch (error) {
+      showError(error);
+
+    } finally {
+      busy = false;
+
+      if (dialog.open) refresh();
+    }
+  }
+
+  async function refresh() {
+    if (busy) return;
+
+    const request = ++revision;
+
+    nav.replaceChildren(
+      monthControls(month, value => {
+        month = value;
+        refresh();
+      })
+    );
+
+    content.replaceChildren(
+      make('p', '', tr('Chargement…', 'Loading…'))
+    );
+
+    try {
+      const services = await checked(
+        db.from('sunday_schedules')
+          .select('id,service_date,title_fr,title_en')
+          .eq('published', true)
+          .gte('service_date', month + '-01')
+          .lt(
+            'service_date',
+            monthShift(month, 1) + '-01'
+          )
+          .order('service_date')
+      ) || [];
+
+      const groups = await Promise.all(
+        services.map(async service => ({
+          service,
+          team: await checked(
+            db.rpc('get_sunday_team', {
+              p_schedule_id: service.id
+            })
+          ) || []
+        }))
+      );
+
+      if (request !== revision || !dialog.open) return;
+
+      const visible = groups.map(({service, team}) => ({
+        service,
+
+        team: isAdmin
+          ? team
+          : team.filter(
+              p => p.member_id === currentUser.id
+            )
+
+      })).filter(group => isAdmin || group.team.length);
+
+      content.replaceChildren();
+
+      const people = visible.flatMap(group => group.team);
+
+      const stats = make('div', 'gc-counts');
+
+      for (const status of [
+        'confirmed',
+        'pending',
+        'declined'
+      ]) {
+        stats.append(
+          badge(
+            status,
+            people.filter(p => state(p) === status).length
+          )
+        );
+      }
+
+      content.append(stats);
+
+      if (!visible.length) {
+        content.append(
+          make('p', '', tr(
+            'Aucune affectation publiée pour ce mois.',
+            'No published assignments for this month.'
+          ))
+        );
+
+        return;
+      }
+
+      for (const {service, team} of visible) {
+
+        const card = make('article', 'gc-card');
+
+        card.append(
+          make('h3', '', formatDate(service.service_date))
+        );
+
+        if (scheduleTitle(service)) {
+          card.append(
+            make('p', '', scheduleTitle(service))
+          );
+        }
+
+        if (!team.length) {
+          card.append(
+            make('p', '', tr(
+              'Aucun membre affecté.',
+              'No assigned members.'
+            ))
+          );
+        }
+
+        for (const person of team) {
+
+          const row = make('div', 'gc-person');
+          const info = make('div', '');
+
+          info.append(
+            make('strong', '', nameOf(person)),
+
+            make(
+              'small',
+              '',
+              person.assignment === 'reserve'
+                ? tr('Réserve', 'Reserve')
+                : tr('Backup', 'Backup')
+            )
+          );
+
+          row.append(
+            info,
+            badge(state(person))
+          );
+
+          if (
+            person.member_id === currentUser.id &&
+            service.service_date >= today()
+          ) {
+
+            const actions = make('div', 'gc-actions');
+
+            const yes = button(
+              tr('Je confirme', 'I confirm'),
+              () => answer(person, 'confirmed'),
+              'btn small'
+            );
+
+            const no = button(
+              tr('Indisponible', 'Unavailable'),
+              () => answer(person, 'declined'),
+              'btn danger small'
+            );
+
+            yes.disabled = state(person) === 'confirmed';
+            no.disabled = state(person) === 'declined';
+
+            actions.append(yes, no);
+            info.append(actions);
+          }
+
+          card.append(row);
+        }
+
+        content.append(card);
+      }
+
+    } catch (error) {
+
+      if (request !== revision || !dialog.open) return;
+
+      content.replaceChildren(
+        make('p', '', tr(
+          'Impossible de charger les confirmations. Réessayez.',
+          'Unable to load confirmations. Please try again.'
+        )),
+
+        button(
+          tr('Réessayer', 'Try again'),
+          refresh,
+          'btn small'
+        )
+      );
+
+      console.error(error);
+    }
+  }
+})();
+</script>
 </body>
 </html>
