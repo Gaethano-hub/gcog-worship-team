@@ -5258,5 +5258,57 @@ if (sundayMemberPage.hidden) {
 </style>
   <script src="./member-photo-manager.js?v=1"></script>
   <script src="./gestion-site.js?v=1"></script>
+  <script>
+(() => {
+
+    const menu = document.querySelector('.menu');
+
+    if(!menu || document.getElementById('presencesCard')) {
+        return;
+    }
+
+    const english =
+        localStorage.getItem('gcog_language') === 'en';
+
+    const card = document.createElement('button');
+
+    card.id = 'presencesCard';
+
+    card.className = 'menu-item';
+
+    card.type = 'button';
+
+    card.innerHTML = `
+        <i data-lucide="clipboard-check"></i>
+
+        <h3>
+            ${english
+                ? 'Attendance & Availability'
+                : 'Présences & Disponibilités'}
+        </h3>
+
+        <p>
+            ${english
+                ? 'Manage your availability and attendance history.'
+                : 'Gérez vos disponibilités et consultez votre historique de présences.'}
+        </p>
+    `;
+
+    card.addEventListener('click', () => {
+
+        location.href = './presences.html';
+
+    });
+
+    menu.append(card);
+
+    if(window.lucide) {
+
+        lucide.createIcons();
+
+    }
+
+})();
+</script>
 </body>
 </html>
