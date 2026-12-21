@@ -2853,3 +2853,256 @@
   });
 
 })();
+/* =========================================
+   GCOG — COMPLETE THEME COLOR CORRECTION
+========================================= */
+
+;(() => {
+
+  if (window.gcogColorFix) return;
+
+  window.gcogColorFix = true;
+
+  const watched = new WeakSet();
+
+  function watch(doc) {
+
+    if (!doc?.head || watched.has(doc)) return;
+
+    watched.add(doc);
+
+    const fix = doc.createElement("style");
+
+    fix.id = "gcog-color-fix";
+
+    doc.head.append(fix);
+
+    function update() {
+
+      const source = doc.querySelector(
+        "style#gcogCustomDesign,style#gcog-design-css"
+      );
+
+      const match = source?.textContent.match(
+        /(main|#memberPage)\s*\{\s*background-color\s*:\s*(#[0-9a-f]{6})\s*!important/i
+      );
+
+      if (!match) {
+
+        fix.textContent = "";
+
+        return;
+      }
+
+      const [, root, c] = match;
+
+      const dark = "#" + c.slice(1)
+        .match(/../g)
+        .map(v =>
+          Math.round(parseInt(v, 16) * 0.45)
+            .toString(16)
+            .padStart(2, "0")
+        )
+        .join("");
+
+      fix.textContent = `
+
+        html:root,
+        html body {
+          --teal: ${c} !important;
+          --dark: ${dark} !important;
+        }
+
+        html body {
+          background: ${dark} !important;
+        }
+
+        html body ${root} {
+
+          background: linear-gradient(
+            145deg,
+            ${dark},
+            ${c} 45%,
+            ${dark}
+          ) !important;
+
+        }
+
+        /* ANIMATED BACKGROUND */
+
+        html body #gcogAurora {
+
+          background: linear-gradient(
+            125deg,
+            ${dark},
+            ${c},
+            ${dark}
+          ) !important;
+
+        }
+
+        html body #gcogAurora .gcog-aurora-light {
+
+          background: radial-gradient(
+            ellipse,
+            ${c},
+            transparent 70%
+          ) !important;
+
+        }
+
+        /* HOME SLIDESHOW */
+
+        html body main
+        .photo-container.gcog-managed::after {
+
+          background: linear-gradient(
+            90deg,
+            ${dark}66,
+            transparent 72%
+          ) !important;
+
+        }
+
+        /* HOMEPAGE CARDS */
+
+        html body main .quick-card,
+        html body main .verse-card {
+
+          background: linear-gradient(
+            135deg,
+            ${c}cc,
+            ${dark}dd
+          ) !important;
+
+        }
+
+        html body main .about::after {
+
+          background: linear-gradient(
+            ${dark}88,
+            ${c}33
+          ) !important;
+
+        }
+
+        /* MEMBER SPACE */
+
+        html body #memberPage .hero {
+
+          background-color: ${c} !important;
+
+        }
+
+        html body #memberPage .hero .overlay {
+
+          background:
+
+            linear-gradient(
+              90deg,
+              ${dark}ed,
+              ${c}99 40%,
+              transparent 90%
+            ),
+
+            linear-gradient(
+              0deg,
+              ${dark},
+              transparent 40%
+            )
+
+          !important;
+
+        }
+
+        html body #memberPage .dashboard {
+
+          background:
+
+            linear-gradient(
+              ${dark},
+              ${c}dd,
+              ${dark}bb
+            ),
+
+            url("worship-bottom.jpg")
+            center bottom / cover no-repeat
+
+          !important;
+
+        }
+
+        /* TEXT VISIBILITY */
+
+        html body ${root} .hero-content {
+
+          text-shadow:
+            0 2px 7px #0009;
+
+        }
+
+        /* MOBILE */
+
+        @media(max-width:850px) {
+
+          html body #memberPage .hero .overlay,
+
+          html body main
+          .photo-container.gcog-managed::after {
+
+            background: linear-gradient(
+              0deg,
+              ${dark}ea,
+              ${c}66 55%,
+              transparent
+            ) !important;
+
+          }
+
+        }
+
+      `;
+    }
+
+    new MutationObserver(changes => {
+
+      if (
+        changes.some(m =>
+          m.target !== fix &&
+          !fix.contains(m.target)
+        )
+      ) {
+        update();
+      }
+
+    }).observe(doc.head, {
+
+      childList: true,
+      subtree: true,
+      characterData: true
+
+    });
+
+    update();
+
+  }
+
+  watch(document);
+
+  document.addEventListener("load", e => {
+
+    const frame = e.target;
+
+    if (
+      frame.matches?.(
+        "#gcogStudio iframe,#gsStudio iframe"
+      )
+    ) {
+
+      watch(frame.contentDocument);
+
+    }
+
+  }, true);
+
+})();
