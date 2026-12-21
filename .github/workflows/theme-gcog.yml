@@ -1,83 +1,1830 @@
-name: Installer les thèmes GCOG
+;(() => {
+  if (window.gcogSilk) return;
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - ".github/workflows/theme-gcog.yml"
+  window.gcogSilk = true;
+  window.gcogColorFix = true;
 
-permissions:
-  contents: write
+  /* ==========================================
+     GCOG — LUXURY SILK THEMES
+     ========================================== */
 
-jobs:
-  install:
-    runs-on: ubuntu-latest
+  const themes = {
+    original: {
+      bg: "#064638",
+      accent: "#f3d693",
+      symbol: "✦"
+    },
 
-    steps:
-      - name: Charger le site
-        uses: actions/checkout@v5
-        with:
-          ref: main
+    aurora: {
+      bg: "#342641",
+      accent: "#f1d9ab",
+      symbol: "✧"
+    },
 
-      - name: Vérifier le thème
-        run: |
-          test -s theme-global.js
-          node --check theme-global.js
+    christmas: {
+      bg: "#630e27",
+      accent: "#f9daa0",
+      symbol: "❄"
+    },
 
-      - name: Connecter toutes les pages
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
+    easter: {
+      bg: "#ded2f3",
+      accent: "#493164",
+      symbol: "❀"
+    },
 
-          for page in Path('.').glob('*.html'):
-              data = page.read_bytes()
+    thanks: {
+      bg: "#542e20",
+      accent: "#f6c990",
+      symbol: "❧"
+    },
 
-              if re.search(
-                  rb'''<script\b[^>]*\bsrc\s*=\s*["'](?:\./)?theme-global\.js[?"']''',
-                  data,
-                  re.I
-              ):
-                  continue
+    newyear: {
+      bg: "#f7eedf",
+      accent: "#720f27",
+      symbol: "✦"
+    },
 
-              head = re.search(
-                  rb'</head\s*>',
-                  data,
-                  re.I
-              )
+    love: {
+      bg: "#eac1cc",
+      accent: "#721d39",
+      symbol: "♥"
+    },
 
-              if not head:
-                  raise ValueError(
-                      f"Missing </head> in {page}"
-                  )
+    birthday: {
+      bg: "#492067",
+      accent: "#ffe2a8",
+      symbol: "✶"
+    }
+  };
 
-              tag = b'<script src="./theme-global.js"></script>\n'
+  themes.thanksgiving = themes.thanks;
 
-              pos = head.start()
+  const oldColors = {
+    "073f45": "aurora",
+    "073d30": "christmas",
+    "544573": "easter",
+    "683d29": "thanks",
+    "142447": "newyear",
+    "673949": "love",
+    "3b2c54": "birthday"
+  };
 
-              page.write_bytes(
-                  data[:pos] + tag + data[pos:]
-              )
+  const SUPABASE_URL =
+    "https://abijugtncrypyuqueoxw.supabase.co";
 
-              print(f"Theme installed: {page}")
-          PY
+  const SUPABASE_KEY =
+    "sb_publishable_Soze6IRzsi5XNKH42uLnJA_sLRPx_wq";
 
-      - name: Enregistrer les modifications
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+  /* ==========================================
+     DIFFERENT SILK PATTERN FOR EVERY PAGE
+     ========================================== */
 
-          git add -- *.html
+  const pages = [
+    "index",
+    "chants",
+    "dimanche",
+    "membre",
+    "galerie",
+    "priere",
+    "calendrier",
+    "histoire",
+    "ministere",
+    "equipe",
+    "anniversaires",
+    "annonces",
+    "communaute",
+    "documents",
+    "inspiration",
+    "croissance",
+    "profil",
+    "connexion",
+    "presences",
+    "repetitions",
+    "admin",
+    "gestion-site",
+    "tenues",
+    "programmes",
+    "notifications"
+  ];
 
-          if git diff --cached --quiet; then
-            echo "Toutes les pages sont déjà connectées."
-            exit 0
-          fi
+  const aliases = {
+    disponibilites: "presences",
+    repetition: "repetitions",
+    programme: "programmes",
+    reglement: "documents",
+    organisation: "dimanche",
+    "notifications-admin": "notifications"
+  };
 
-          git switch -c "gcog-silk-${GITHUB_RUN_ID}"
+  function currentDate() {
+    return new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "America/New_York"
+    }).format(new Date());
+  }
 
-          git commit -m "Installation des thèmes de soie animés"
+  function currentYear() {
+    const day = currentDate();
 
-          git push origin HEAD
+    return Number(day.slice(0, 4)) +
+      (day.slice(5, 7) === "12" ? 1 : 0);
+  }
+
+  function validColor(value) {
+    return /^#[a-f0-9]{6}$/i.test(value);
+  }
+
+  function isLight(color) {
+    const [r, g, b] = color
+      .slice(1)
+      .match(/../g)
+      .map(value => parseInt(value, 16));
+
+    return (
+      0.299 * r +
+      0.587 * g +
+      0.114 * b
+    ) > 150;
+  }
+
+  function selectTheme(config) {
+    const day = currentDate();
+    const home = config.home || {};
+
+    const season = Array.isArray(config.seasons)
+      ? config.seasons.find(item =>
+          item?.from <= day &&
+          day <= item.until
+        )
+      : null;
+
+    if (season) {
+      return {
+        ...home,
+        theme: season.theme,
+        bg: null,
+        accent: null
+      };
+    }
+
+    return home;
+  }
+
+  function getPattern(doc) {
+    const route = (doc.location?.pathname || "")
+      .split("/")
+      .pop()
+      .replace(/\.html?$/i, "")
+      .toLowerCase();
+
+    const slug = doc !== document
+      ? doc.querySelector("#memberPage")
+        ? "membre"
+        : "index"
+      : route || "index";
+
+    let n = pages.indexOf(aliases[slug] || slug);
+
+    if (n < 0) {
+      n = 1 + Array.from(slug).reduce(
+        (hash, ch) =>
+          (hash * 31 + ch.charCodeAt(0)) % 24,
+        0
+      );
+    }
+
+    const k = Math.max(0, (n - 1) % 6);
+
+    return {
+      home: n === 0,
+      index: n,
+
+      art: n
+        ? "gcog-motifs.png"
+        : "gcog-ivoire.png",
+
+      size: n
+        ? "204% 308%"
+        : "100% 124%",
+
+      position: n
+        ? (
+            (k % 2 ? "99%" : "1%") +
+            " " +
+            [".65%", "50%", "99.35%"][
+              Math.floor(k / 2)
+            ]
+          )
+        : "center top",
+
+      transform: n
+        ? [
+            "none",
+            "scaleX(-1)",
+            "scaleY(-1)",
+            "scale(-1)"
+          ][Math.floor((n - 1) / 6)]
+        : "none",
+
+      angle: [
+        137, 32, 168, 56, 115,
+        203, 74, 147, 19, 228,
+        96, 185, 43, 122, 252,
+        63, 208, 153, 81, 235,
+        104, 174, 27, 132, 217
+      ][n] ?? 135
+    };
+  }
+
+  /* ==========================================
+     INSTALL THE DESIGN
+     ========================================== */
+
+  function install(doc) {
+    const win = doc.defaultView;
+    const route = getPattern(doc);
+
+    const css = doc.createElement("style");
+    css.id = "gcog-luxury-theme";
+
+    doc.head.appendChild(css);
+
+    const fabric = doc.createElement("div");
+    fabric.id = "gcogFabric";
+    fabric.setAttribute("aria-hidden", "true");
+
+    doc.body.appendChild(fabric);
+
+    const canvas = doc.createElement("canvas");
+    canvas.id = "gcogSilk";
+    canvas.setAttribute("aria-hidden", "true");
+
+    doc.body.appendChild(canvas);
+
+    const context = canvas.getContext("2d");
+
+    const legacy = doc.getElementById("gcog-color-fix");
+
+    if (legacy) {
+      legacy.disabled = true;
+    }
+
+    const reduceMotion = win.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    /* ==========================================
+       NEW YEAR GREETING
+       ========================================== */
+
+    const logo = route.home
+      ? doc.querySelector(".hero-content .main-logo")
+      : null;
+
+    const greeting = doc.createElement("div");
+
+    greeting.id = "gcogGreeting";
+    greeting.hidden = true;
+
+    const lettering = doc.createElement("img");
+
+    lettering.alt = "Bonne année 2027";
+
+    const fallback = doc.createElement("span");
+
+    lettering.onerror = () => {
+      lettering.hidden = true;
+      fallback.hidden = false;
+    };
+
+    lettering.onload = () => {
+      if (!greeting.hidden && lettering.dataset.active === "1") {
+        lettering.hidden = false;
+        fallback.hidden = true;
+      }
+    };
+
+    greeting.append(lettering, fallback);
+
+    if (logo) {
+      logo.before(greeting);
+    }
+
+    /* ==========================================
+       MOBILE PHOTO POSITION
+       ========================================== */
+
+    const hero = route.home
+      ? doc.querySelector("main .hero")
+      : null;
+
+    function alignPhoto() {
+      if (!hero) return;
+
+      const main = hero.closest("main");
+
+      if (!main) return;
+
+      const top =
+        hero.getBoundingClientRect().bottom -
+        main.getBoundingClientRect().top;
+
+      main.style.setProperty(
+        "--gcog-photo-top",
+        Math.max(0, top - win.innerWidth * 0.66) + "px"
+      );
+    }
+
+    if (hero && win.ResizeObserver) {
+      const observer = new win.ResizeObserver(alignPhoto);
+
+      observer.observe(hero);
+      observer.observe(hero.closest("main"));
+    }
+
+    let animationTimer;
+    let currentOptions = {};
+
+    /* ==========================================
+       APPLY COLORS AND SILK
+       ========================================== */
+
+    function draw(options = {}) {
+      currentOptions = options;
+
+      win.clearTimeout(animationTimer);
+
+      const key = Object.hasOwn(themes, options.theme)
+        ? options.theme
+        : "original";
+
+      const theme = themes[key];
+
+      const bg = validColor(options.bg)
+        ? options.bg
+        : theme.bg;
+
+      const accent = validColor(options.accent)
+        ? options.accent
+        : theme.accent;
+
+      const symbol = theme.symbol;
+
+      const light = isLight(bg);
+
+      const ink = light
+        ? "#351923"
+        : "#fffaf0";
+
+      const title = isLight(accent) === light
+        ? ink
+        : accent;
+
+      const buttonText = isLight(accent)
+        ? "#28151b"
+        : "#ffffff";
+
+      const gold = light
+        ? "#af793b"
+        : "#efd093";
+
+      const card = light
+        ? "#fffcf3df"
+        : "#120917a8";
+
+      const speed = Math.max(
+        3,
+        Math.min(25, Number(options.speed) || 12)
+      );
+
+      const still =
+        reduceMotion.matches ||
+        options.motion === false;
+
+      const occasion = key === "newyear" && !!logo;
+
+      const english = /^en/i.test(
+        doc.documentElement.lang
+      );
+
+      const year = currentYear();
+
+      const useArtwork =
+        occasion &&
+        year === 2027 &&
+        !english &&
+        light;
+
+      greeting.hidden = !occasion;
+
+      lettering.dataset.active = useArtwork ? "1" : "0";
+
+      if (useArtwork && !lettering.getAttribute("src")) {
+        lettering.src = "gcog-2027.png";
+      }
+
+      lettering.hidden =
+        !useArtwork ||
+        !lettering.complete ||
+        !lettering.naturalWidth;
+
+      fallback.hidden = !lettering.hidden;
+
+      fallback.textContent =
+        (english ? "Happy New Year " : "Bonne année ") +
+        year;
+
+      const ivory =
+        key === "newyear" &&
+        bg.toLowerCase() === "#f7eedf";
+
+      const crowdColor = key === "newyear"
+        ? accent
+        : light
+          ? title
+          : bg;
+
+      const angle = route.angle;
+
+      const x = 12 + ((route.index * 29) % 76);
+      const y = 10 + ((route.index * 37) % 80);
+
+      css.textContent = `
+
+      /* =======================================
+         GLOBAL THEME
+         ======================================= */
+
+      html:root,
+      html body {
+        --teal: ${bg} !important;
+        --dark: ${bg} !important;
+        --gold: ${title} !important;
+        --light-gold: ${title} !important;
+        --ivory: ${ink} !important;
+        --white: ${ink} !important;
+
+        --gcog-bg: ${bg};
+        --gcog-accent: ${accent};
+        --gcog-gold: ${gold};
+        --gcog-ink: ${ink};
+      }
+
+      html:root {
+        background: ${bg} !important;
+      }
+
+      html body {
+        isolation: isolate;
+        background: transparent !important;
+        color: ${ink} !important;
+        min-height: 100vh;
+      }
+
+      html body #gcogAurora,
+      .gcog-theme-layer,
+      .gs-sky {
+        display: none !important;
+      }
+
+      html body main,
+      html body #memberPage,
+      html body .dashboard,
+      html body .hero,
+      html body #memberPage .hero,
+      html body .about {
+        background: transparent !important;
+      }
+
+      /* =======================================
+         ANIMATED SILK BACKGROUND
+         ======================================= */
+
+      #gcogFabric {
+        position: fixed;
+        inset: 0;
+        z-index: -22;
+        pointer-events: none;
+        overflow: hidden;
+        isolation: isolate;
+
+        background:
+          radial-gradient(
+            ellipse 110% 65% at ${x}% ${y}%,
+            transparent 28%,
+            ${light ? "#ffffff98" : "#ffffff20"} 42%,
+            transparent 59%
+          ),
+
+          radial-gradient(
+            ellipse 95% 120% at ${100 - x}% ${100 - y}%,
+            transparent 30%,
+            ${light ? "#bc955c24" : "#00000035"} 50%,
+            transparent 69%
+          ),
+
+          linear-gradient(
+            ${angle}deg,
+            ${bg} 0%,
+            ${light ? "#fffaf0" : bg} 25%,
+            ${bg} 53%,
+            ${light ? "#ffffff" : bg} 76%,
+            ${bg} 100%
+          );
+      }
+
+      #gcogFabric::before,
+      #gcogFabric::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      #gcogFabric::before {
+        background-image: url("${route.art}");
+        background-position: ${route.position};
+        background-size: ${route.size};
+        background-repeat: no-repeat;
+
+        transform: ${route.transform};
+
+        mix-blend-mode: ${
+          ivory
+            ? "normal"
+            : light
+              ? "multiply"
+              : "luminosity"
+        };
+
+        opacity: ${
+          ivory
+            ? 1
+            : light
+              ? 0.78
+              : 0.28
+        };
+      }
+
+      #gcogFabric::after {
+        inset: -12%;
+
+        background:
+          radial-gradient(
+            ellipse 110% 58% at ${x}% ${y}%,
+            transparent 35%,
+            #ffffff60 48%,
+            transparent 62%
+          ),
+
+          linear-gradient(
+            ${angle}deg,
+            transparent 12%,
+            #ffffff20 26%,
+            #ffffffaa 41%,
+            transparent 52%,
+            #bc81333d 60%,
+            transparent 73%
+          );
+
+        background-size: 150% 220%;
+        mix-blend-mode: soft-light;
+
+        animation: ${
+          still
+            ? "none"
+            : `gcogSilkLight ${speed}s ease-in-out infinite alternate`
+        };
+      }
+
+      @keyframes gcogSilkLight {
+        0% {
+          background-position: 0% 0%;
+          transform: translate3d(-2%, -1%, 0);
+        }
+
+        50% {
+          background-position: 55% 40%;
+          transform: translate3d(1%, 2%, 0);
+        }
+
+        100% {
+          background-position: 100% 100%;
+          transform: translate3d(3%, -2%, 0);
+        }
+      }
+
+      #gcogSilk {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -20;
+        pointer-events: none;
+      }
+
+      /* =======================================
+         HEADER AND NAVIGATION
+         ======================================= */
+
+      html body header,
+      html body #navigation,
+      html body footer {
+        background: ${
+          light ? "#fff9efed" : bg + "ee"
+        } !important;
+
+        color: ${ink} !important;
+        border-color: ${gold} !important;
+
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      html body :is(
+        header,
+        footer,
+        #navigation
+      ) :is(
+        a,
+        span,
+        button,
+        .brand,
+        .brand-name,
+        h3,
+        p
+      ) {
+        color: ${ink} !important;
+      }
+
+      html body header nav a:hover,
+      html body header nav a.active {
+        color: ${title} !important;
+        border-color: ${gold} !important;
+      }
+
+      html body .gold-line {
+        background: ${gold} !important;
+      }
+
+      /* =======================================
+         CARDS AND PANELS
+         ======================================= */
+
+      html body :is(
+        .quick-card,
+        .verse-card,
+        .panel,
+        .menu-item,
+        .glass,
+        .gs-party,
+        .gs-banner,
+        [id*="birthday" i][id*="banner" i],
+        [class*="birthday" i][class*="card" i]
+      ) {
+        background: ${card} !important;
+        color: ${ink} !important;
+
+        border: 1px solid ${gold}88 !important;
+        border-radius: 20px;
+
+        box-shadow: 0 8px 24px #18091612;
+
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+      }
+
+      html body :is(
+        .quick-card,
+        .panel,
+        .menu-item,
+        .verse-card,
+        .section-heading,
+        .page-heading,
+        .about,
+        .glass
+      ) :is(
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        small,
+        span,
+        .empty-state,
+        .card-text,
+        .verse-heading
+      ) {
+        color: ${ink} !important;
+        text-shadow: none !important;
+      }
+
+      html body :is(
+        .music-notes,
+        .eyebrow,
+        .motto,
+        .reference,
+        .icon-box,
+        .card-link,
+        .panel-heading a,
+        .menu-item svg
+      ) {
+        color: ${title} !important;
+        text-shadow: none !important;
+      }
+
+      html body :is(
+        .gold-button,
+        .admin-button,
+        #gcog-photo-manage,
+        .login,
+        .logout,
+        .gs-count
+      ) {
+        background: ${accent} !important;
+        color: ${buttonText} !important;
+
+        border: 1px solid ${gold} !important;
+      }
+
+      html body header :is(.login, .logout),
+      html body #navigation a.login,
+      html body header .login *,
+      html body header .logout *,
+      html body .gold-button * {
+        color: ${buttonText} !important;
+      }
+
+      html body :is(
+        .glass,
+        .menu-item
+      ) :is(
+        .gold-button,
+        .admin-button
+      ) * {
+        color: ${buttonText} !important;
+      }
+
+      /* =======================================
+         HERO CONTENT
+         ======================================= */
+
+      html body .hero-content {
+        background: transparent !important;
+        color: ${ink} !important;
+
+        padding: clamp(12px, 2vw, 30px);
+        border-radius: 25px;
+        box-sizing: border-box;
+        max-width: 100%;
+      }
+
+      html body .hero-content :is(
+        p,
+        h1,
+        h2,
+        .verse,
+        .subtitle,
+        .date,
+        #dailyVerse
+      ) {
+        color: ${ink} !important;
+        text-shadow: none !important;
+        background: transparent !important;
+      }
+
+      html body .background-overlay {
+        background: ${bg}80 !important;
+      }
+
+      html body #memberPage .hero-content {
+        background:
+          radial-gradient(
+            ellipse,
+            ${bg}ed 5%,
+            ${bg}be 55%,
+            transparent 75%
+          ) !important;
+
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      html body #memberPage .hero .overlay {
+        background:
+          linear-gradient(
+            90deg,
+            ${bg}cc,
+            transparent 75%
+          ) !important;
+      }
+
+      /* =======================================
+         NEW YEAR CALLIGRAPHY
+         ======================================= */
+
+      #gcogGreeting {
+        text-align: center;
+        margin: 0 auto 12px;
+      }
+
+      #gcogGreeting[hidden],
+      #gcogGreeting [hidden] {
+        display: none !important;
+      }
+
+      #gcogGreeting img {
+        width: 100%;
+        max-width: 570px;
+        display: block;
+        margin: auto;
+
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      #gcogGreeting span {
+        display: block;
+
+        font-family:
+          "Snell Roundhand",
+          "Apple Chancery",
+          "Cormorant Garamond",
+          Georgia,
+          cursive;
+
+        font-size: clamp(42px, 6vw, 105px);
+        font-style: italic;
+        font-weight: 600;
+        line-height: 1.1;
+
+        color: ${title};
+      }
+
+      ${
+        occasion
+          ? `
+            html body .hero-content .main-logo {
+              display: none !important;
+            }
+          `
+          : ""
+      }
+
+      /* =======================================
+         ORIGINAL WORSHIP SILHOUETTES
+         ======================================= */
+
+      html body #about::before,
+      html body .about::before,
+      html body .bottom-photo {
+        background:
+          linear-gradient(
+            ${crowdColor},
+            ${crowdColor}
+          ),
+          url("worship-bottom.jpg")
+          center bottom / cover no-repeat !important;
+
+        background-blend-mode: color !important;
+
+        opacity: 1 !important;
+        filter: none !important;
+
+        -webkit-mask-image:
+          linear-gradient(
+            transparent,
+            #000 40%
+          ) !important;
+
+        mask-image:
+          linear-gradient(
+            transparent,
+            #000 40%
+          ) !important;
+      }
+
+      html body #about::after,
+      html body .about::after {
+        background:
+          linear-gradient(
+            transparent,
+            ${crowdColor}b3 28%,
+            ${crowdColor}44 70%,
+            transparent
+          ) !important;
+      }
+
+      html body #about,
+      html body .about {
+        padding-top:
+          clamp(72px, 7vw, 120px) !important;
+      }
+
+      html body #about :is(.eyebrow, h2, p),
+      html body .about :is(.eyebrow, h2, p) {
+        color: #fff9ec !important;
+
+        text-shadow:
+          0 1px 7px #220311,
+          0 2px 14px #200011 !important;
+      }
+
+      html body .about h2,
+      html body .verse-heading {
+        font-family:
+          "Cormorant Garamond",
+          Georgia,
+          serif !important;
+
+        font-style: italic;
+      }
+
+      /* =======================================
+         LUXURY BIRTHDAY SECTION
+         ======================================= */
+
+      html body #gcogBirthday,
+      html body .gcog-birthday {
+        background:
+          radial-gradient(
+            ellipse,
+            ${bg}f7 0%,
+            ${bg}70 55%,
+            transparent 75%
+          ) !important;
+
+        color: ${title} !important;
+
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+
+        min-height: 0 !important;
+
+        padding:
+          clamp(16px, 2vw, 32px)
+          2% !important;
+
+        margin: 12px auto 24px !important;
+        text-align: center !important;
+      }
+
+      #gcogBirthday::before,
+      #gcogBirthday::after {
+        background: transparent !important;
+      }
+
+      html body #gcogBirthday
+      .gcog-birthday-content,
+
+      html body #gcogBirthday
+      .gcog-birthday-content * {
+        color: ${title} !important;
+        text-shadow: none !important;
+
+        -webkit-text-fill-color:
+          currentColor !important;
+      }
+
+      html body #gcogBirthday
+      #gcogBirthdayTitle {
+        font:
+          italic 600
+          clamp(24px, 3vw, 52px)/1.1
+          "Cormorant Garamond",
+          Georgia,
+          serif !important;
+
+        margin: 4px auto !important;
+      }
+
+      html body #gcogBirthday
+      #gcogBirthdayClock {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: clamp(9px, 1.25vw, 20px) !important;
+        margin: 16px auto !important;
+      }
+
+      html body #gcogBirthday
+      #gcogBirthdayClock >
+      :not([hidden]):not(:empty) {
+        background:
+          linear-gradient(
+            145deg,
+            ${accent},
+            ${accent}e8
+          ) !important;
+
+        border-radius: 50% !important;
+
+        border: 1px solid ${gold} !important;
+
+        outline: 1px solid ${gold};
+        outline-offset: 3px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        width: clamp(52px, 6.4vw, 92px) !important;
+        height: clamp(52px, 6.4vw, 92px) !important;
+
+        min-width: 0 !important;
+        padding: 0 !important;
+
+        box-sizing: border-box;
+
+        box-shadow:
+          0 5px 15px #25081218 !important;
+      }
+
+      html body #gcogBirthday
+      #gcogBirthdayClock > *,
+
+      html body #gcogBirthday
+      #gcogBirthdayClock > * * {
+        color: ${buttonText} !important;
+
+        -webkit-text-fill-color:
+          currentColor !important;
+
+        letter-spacing: 0 !important;
+      }
+
+      #gcogBirthday
+      #gcogBirthdayClock > * > :first-child {
+        font-size:
+          clamp(18px, 2.1vw, 32px) !important;
+      }
+
+      #gcogBirthday
+      #gcogBirthdayClock > * > :last-child {
+        font-size:
+          clamp(7px, .68vw, 10px) !important;
+      }
+
+      html body #gcogBirthday
+      [class*="balloon" i]:not([class*="balloons" i]) {
+        background:
+          radial-gradient(
+            ellipse at 30% 20%,
+            #ffffffaa,
+            transparent 17%
+          ),
+          radial-gradient(
+            ellipse at 35% 40%,
+            ${gold},
+            ${accent} 90%
+          ) !important;
+      }
+
+      html body #gcogBirthday
+      [class*="balloon" i]:nth-child(even):not([class*="balloons" i]) {
+        background:
+          radial-gradient(
+            ellipse at 35% 35%,
+            #fffdf3,
+            #f4d899 45%,
+            #a27632
+          ) !important;
+      }
+
+      html body .verse-card small {
+        background: ${accent} !important;
+        color: ${buttonText} !important;
+      }
+
+      /* =======================================
+         HOMEPAGE
+         ======================================= */
+
+      ${route.home ? `
+
+      html body main .hero {
+        min-height:
+          clamp(425px, 43vw, 740px) !important;
+
+        align-items: center !important;
+        padding: 2vw 3vw !important;
+      }
+
+      html body main .hero .hero-content {
+        width: 40% !important;
+        text-align: center;
+
+        padding: 0 !important;
+        background: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+      }
+
+      html body main .hero-content .main-logo {
+        max-width: min(380px, 100%) !important;
+      }
+
+      html body main .hero .motto {
+        color: ${title} !important;
+        letter-spacing: .23em !important;
+        margin: 1.5vw 0 !important;
+      }
+
+      html body main .hero .hero-description {
+        font-size:
+          clamp(17px, 1.6vw, 27px) !important;
+      }
+
+      html body main .hero .cross {
+        display: none !important;
+      }
+
+      html body main .hero .gold-button {
+        font:
+          italic 600
+          clamp(19px, 2vw, 34px)/1.2
+          "Cormorant Garamond",
+          Georgia,
+          serif !important;
+
+        border: 2px solid ${gold} !important;
+        box-shadow: 0 2px 8px #38071922 !important;
+      }
+
+      /* =======================================
+         BORDERLESS SLIDESHOW
+         ======================================= */
+
+      html body main .photo-container,
+      html body main .photo-container.gcog-managed {
+        inset: 0 0 auto auto !important;
+
+        width: 57% !important;
+
+        height:
+          clamp(425px, 43vw, 740px) !important;
+
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background-color: transparent !important;
+
+        -webkit-mask-image:
+          linear-gradient(
+            90deg,
+            transparent,
+            #000 12%,
+            #000 89%,
+            transparent
+          ) !important;
+
+        mask-image:
+          linear-gradient(
+            90deg,
+            transparent,
+            #000 12%,
+            #000 89%,
+            transparent
+          ) !important;
+      }
+
+      html body main .photo-container img {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+
+        -webkit-mask-image:
+          linear-gradient(
+            transparent,
+            #000 8%,
+            #000 80%,
+            transparent
+          ) !important;
+
+        mask-image:
+          linear-gradient(
+            transparent,
+            #000 8%,
+            #000 80%,
+            transparent
+          ) !important;
+
+        filter: none !important;
+      }
+
+      html body main .photo-container::after,
+      html body main .photo-container.gcog-managed::after {
+        background:
+          linear-gradient(
+            90deg,
+            ${bg}66,
+            transparent 32%
+          ) !important;
+
+        opacity: ${
+          Math.min(
+            1,
+            Math.max(
+              0,
+              0.4 + (Number(options.strength ?? 40) || 0) / 100
+            )
+          )
+        } !important;
+      }
+
+      html body main .photo-container
+      .gcog-managed-photo.is-active {
+        opacity: 1 !important;
+      }
+
+      html body main .photo-container
+      img.gcog-managed-photo {
+        -webkit-mask-image:
+          linear-gradient(
+            transparent,
+            #000 7%,
+            #000 83%,
+            transparent
+          ),
+          linear-gradient(
+            90deg,
+            transparent,
+            #000 8%,
+            #000 92%,
+            transparent
+          ) !important;
+
+        -webkit-mask-composite:
+          source-in !important;
+
+        mask-image:
+          linear-gradient(
+            transparent,
+            #000 7%,
+            #000 83%,
+            transparent
+          ),
+          linear-gradient(
+            90deg,
+            transparent,
+            #000 8%,
+            #000 92%,
+            transparent
+          ) !important;
+
+        mask-composite: intersect !important;
+      }
+
+      /* =======================================
+         HOMEPAGE SHORTCUTS
+         ======================================= */
+
+      html body main .quick-links {
+        display: grid !important;
+
+        grid-template-columns:
+          repeat(
+            auto-fit,
+            minmax(130px, 1fr)
+          ) !important;
+
+        gap: 8px !important;
+        margin: 1vw auto 3vw !important;
+      }
+
+      html body main .quick-links .quick-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        padding: 10px 2px !important;
+        min-height: 100px !important;
+
+        text-align: center !important;
+
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+
+        transition:
+          transform .35s ease,
+          background .35s ease;
+      }
+
+      html body main .quick-links .quick-card:hover {
+        background: ${card} !important;
+        transform: translateY(-5px);
+      }
+
+      html body main .quick-card .icon-box,
+      html body main .quick-card .icon-box svg {
+        width: 44px !important;
+        height: 44px !important;
+
+        color: ${title} !important;
+
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+      }
+
+      html body main .quick-links .quick-card h2 {
+        font:
+          700
+          clamp(14px, 1.28vw, 22px)/1.2
+          "Cormorant Garamond",
+          Georgia,
+          serif !important;
+
+        text-transform: uppercase;
+        color: ${title} !important;
+        letter-spacing: .03em !important;
+      }
+
+      html body main .quick-card .card-text p,
+      html body main .quick-card .card-link,
+      html body main .music-decoration {
+        display: none !important;
+      }
+
+      /* =======================================
+         EVENTS AND DAILY VERSE
+         ======================================= */
+
+      html body main .dashboard :is(
+        .verse-card,
+        .panel
+      ) {
+        outline: 1px solid ${gold}99;
+        outline-offset: -5px;
+
+        border-color: ${gold} !important;
+        background: ${card} !important;
+
+        text-align: center;
+        padding: 18px !important;
+      }
+
+      html body main .dashboard :is(
+        .verse-heading,
+        .panel-heading h2
+      ) {
+        font:
+          italic 600
+          clamp(23px, 2.35vw, 44px)/1.1
+          "Cormorant Garamond",
+          Georgia,
+          serif !important;
+
+        color: ${title} !important;
+      }
+
+      html body main .dashboard .panel-heading {
+        flex-wrap: wrap;
+      }
+
+      html body main .dashboard .verse-card small {
+        color: ${buttonText} !important;
+      }
+
+      /* =======================================
+         FOOTER
+         ======================================= */
+
+      html body footer,
+      html body footer span,
+      html body footer p,
+      html body footer a {
+        background: ${accent} !important;
+        color: ${buttonText} !important;
+      }
+
+      /* =======================================
+         MOBILE VERSION
+         ======================================= */
+
+      @media (max-width: 850px) {
+
+        html body main .hero {
+          padding: 24px 5% 68vw !important;
+          min-height: 0 !important;
+          justify-content: center !important;
+        }
+
+        html body main .hero .hero-content {
+          width: 100% !important;
+          max-width: 490px !important;
+        }
+
+        #gcogGreeting img {
+          max-width: min(74vw, 360px);
+        }
+
+        html body main .hero .hero-description {
+          font-size: 17px !important;
+          margin: 12px auto !important;
+        }
+
+        html body main .hero .gold-button {
+          margin: 10px auto !important;
+        }
+
+        html body main .photo-container,
+        html body main .photo-container.gcog-managed {
+          width: 100% !important;
+          height: 66vw !important;
+
+          top:
+            var(--gcog-photo-top, 310px)
+            !important;
+
+          left: 0 !important;
+          right: 0 !important;
+        }
+
+        html body main .quick-links {
+          grid-template-columns:
+            repeat(3, minmax(0, 1fr)) !important;
+
+          gap: 5px !important;
+        }
+
+        html body main .quick-links .quick-card h2 {
+          font-size: 12px !important;
+          overflow-wrap: anywhere;
+        }
+
+        html body main .quick-links .quick-card {
+          min-height: 88px !important;
+        }
+
+        html body main .quick-card .icon-box svg {
+          width: 32px !important;
+          height: 32px !important;
+        }
+
+        html body #gcogBirthday {
+          padding: 18px 4px !important;
+        }
+
+        html body #gcogBirthday #gcogBirthdayClock {
+          gap: 12px !important;
+        }
+
+      }
+
+      ` : ""}
+
+      @media (prefers-reduced-motion: reduce) {
+        #gcogFabric::after {
+          animation: none !important;
+        }
+      }
+
+      `;
+
+      alignPhoto();
+
+      /* ==========================================
+         ANIMATED GOLD PARTICLES
+         ========================================== */
+
+      if (!context) return;
+
+      const width = canvas.width =
+        win.innerWidth < 650 ? 360 : 680;
+
+      const height = canvas.height = Math.max(
+        320,
+        Math.min(
+          800,
+          Math.round(
+            width *
+            win.innerHeight /
+            Math.max(1, win.innerWidth)
+          )
+        )
+      );
+
+      function animate() {
+        if (doc.hidden) return;
+
+        const time = still
+          ? 1
+          : win.performance.now() / 1000;
+
+        context.clearRect(0, 0, width, height);
+
+        context.fillStyle = gold;
+
+        for (let i = 0; i < 26; i++) {
+          context.globalAlpha =
+            0.28 +
+            0.22 * Math.sin(time * 1.7 + i);
+
+          context.font = (9 + i % 8) + "px Georgia";
+
+          context.fillText(
+            symbol,
+            (i * 137) % width +
+              8 * Math.sin(i + time),
+
+            (i * 83 + time * 9) %
+              (height + 22)
+          );
+        }
+
+        /* ========================================
+           NEW YEAR FIREWORKS
+           ======================================== */
+
+        if (key === "newyear") {
+          for (let i = 0; i < 3; i++) {
+            const age = (time + 2 * i) % 6;
+
+            if (age > 1.8) continue;
+
+            context.globalAlpha =
+              0.78 * (1 - age / 1.8);
+
+            context.fillStyle =
+              i % 2 === 0 ? gold : accent;
+
+            for (let n = 0; n < 40; n++) {
+              const radius =
+                (24 + n % 4 * 5) *
+                (1 - Math.exp(-age * 2.8));
+
+              const direction =
+                n * Math.PI / 20;
+
+              context.fillRect(
+                width * [0.12, 0.85, 0.7][i] +
+                  radius * Math.cos(direction),
+
+                height * [0.26, 0.72, 0.14][i] +
+                  radius * Math.sin(direction) +
+                  age * age * 7,
+
+                1.8,
+                1.8
+              );
+            }
+          }
+        }
+
+        context.globalAlpha = 1;
+
+        if (!still) {
+          animationTimer = win.setTimeout(
+            animate,
+            60
+          );
+        }
+      }
+
+      animate();
+    }
+
+    const redraw = () => draw(currentOptions);
+
+    doc.addEventListener(
+      "visibilitychange",
+      redraw
+    );
+
+    win.addEventListener(
+      "resize",
+      redraw
+    );
+
+    reduceMotion.addEventListener?.(
+      "change",
+      redraw
+    );
+
+    return draw;
+  }
+
+  /* ==========================================
+     SUPABASE THEME SETTINGS
+     ========================================== */
+
+  function start() {
+    const apply = install(document);
+
+    let config = {};
+    let revision = -1;
+    let day = currentDate();
+
+    async function load() {
+      try {
+        const response = await fetch(
+          SUPABASE_URL +
+          "/rest/v1/gcog_design" +
+          "?slot=eq.live&select=config,revision",
+          {
+            headers: {
+              apikey: SUPABASE_KEY
+            },
+            cache: "no-store"
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            "HTTP " + response.status
+          );
+        }
+
+        const rows = await response.json();
+
+        const row = rows[0];
+
+        if (!row) {
+          if (revision === -1) {
+            apply({});
+          }
+
+          return;
+        }
+
+        if (row.revision < revision) return;
+
+        revision = row.revision;
+        config = row.config || {};
+
+        apply(selectTheme(config));
+
+      } catch (error) {
+        if (revision === -1) {
+          apply({});
+        }
+
+        console.warn(
+          "Thème indisponible",
+          error
+        );
+      }
+    }
+
+    load();
+
+    /* ==========================================
+       REFRESH AFTER SAVING A THEME
+       ========================================== */
+
+    document.addEventListener(
+      "close",
+      event => {
+        if (
+          event.target.matches?.(
+            "#gcogStudio, #gsStudio"
+          )
+        ) {
+          load();
+        }
+      },
+      true
+    );
+
+    window.addEventListener(
+      "pageshow",
+      event => {
+        if (event.persisted) {
+          load();
+        }
+      }
+    );
+
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        if (!document.hidden) {
+          load();
+        }
+      }
+    );
+
+    /* ==========================================
+       AUTOMATIC SEASONAL CHANGES
+       ========================================== */
+
+    setInterval(() => {
+      if (day !== currentDate()) {
+        day = currentDate();
+
+        apply(selectTheme(config));
+      }
+    }, 60000);
+
+    /* ==========================================
+       LIVE PREVIEW IN ADMIN CUSTOMIZATION
+       ========================================== */
+
+    document.addEventListener(
+      "load",
+      event => {
+        if (
+          !event.target.matches?.(
+            "#gcogStudio iframe, #gsStudio iframe"
+          )
+        ) {
+          return;
+        }
+
+        const doc = event.target.contentDocument;
+
+        if (
+          !doc?.body ||
+          doc.getElementById("gcogSilk")
+        ) {
+          return;
+        }
+
+        const preview = install(doc);
+
+        let previous;
+
+        function sync() {
+          const style = doc.querySelector(
+            "#gcogCustomDesign, #gcog-design-css"
+          )?.textContent;
+
+          if (!style || style === previous) {
+            return;
+          }
+
+          previous = style;
+
+          const bg = style.match(
+            /(?:main|#memberPage)\s*\{\s*background-color:\s*#([\da-f]{6})/i
+          )?.[1]?.toLowerCase();
+
+          const theme =
+            oldColors[bg] || "original";
+
+          const accent = style.match(
+            /\.gold-button[^{]*\{[^}]*background(?:-color)?:\s*(#[\da-f]{6})/i
+          )?.[1];
+
+          preview({
+            theme,
+
+            bg:
+              bg && !oldColors[bg]
+                ? "#" + bg
+                : null,
+
+            accent:
+              oldColors[bg]
+                ? null
+                : accent,
+
+            motion:
+              /animation\s*:/.test(style),
+
+            speed:
+              style.match(
+                /animation:[\w ]+?([\d.]+)s/
+              )?.[1]
+          });
+        }
+
+        new MutationObserver(sync).observe(
+          doc.head,
+          {
+            subtree: true,
+            childList: true,
+            characterData: true
+          }
+        );
+
+        sync();
+      },
+      true
+    );
+  }
+
+  /* ==========================================
+     INITIALIZATION
+     ========================================== */
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      start
+    );
+  } else {
+    start();
+  }
+})();
