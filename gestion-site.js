@@ -33,57 +33,57 @@
 
     original: {
       name: "Original",
-      bg: "",
-      gold: "",
+      bg: "#064638",
+      gold: "#f3d693",
       symbol: ""
     },
 
     aurora: {
       name: "Aurore céleste",
-      bg: "#073f45",
-      gold: "#f3cc79",
+      bg: "#392847",
+      gold: "#f2d9aa",
       symbol: "✦"
     },
 
     christmas: {
       name: "Noël",
-      bg: "#073d30",
-      gold: "#f5cd79",
+      bg: "#630e27",
+      gold: "#f9daa0",
       symbol: "❄"
     },
 
     easter: {
       name: "Pâques",
-      bg: "#544573",
-      gold: "#f7e0ab",
+      bg: "#ded2f3",
+      gold: "#493164",
       symbol: "✧"
     },
 
     thanksgiving: {
       name: "Action de grâce",
-      bg: "#683d29",
-      gold: "#ffcf8a",
+      bg: "#542e20",
+      gold: "#f6c990",
       symbol: "❧"
     },
 
     newyear: {
       name: "Nouvel An",
-      bg: "#142447",
-      gold: "#f4ce83",
+      bg: "#f7eedf",
+      gold: "#720f27",
       symbol: "✦"
     },
 
     love: {
       name: "Saint-Valentin",
-      bg: "#673949",
-      gold: "#ffdad1",
+      bg: "#e1adba",
+      gold: "#621930",
       symbol: "♥"
     },
 
     birthday: {
       name: "Anniversaire",
-      bg: "#3b2c54",
-      gold: "#ffda79",
+      bg: "#492067",
+      gold: "#ffe2a8",
       symbol: "✶"
     }
 
@@ -698,7 +698,7 @@
 
     if (!doc?.body) return;
 
-    const p = settings[key] || {};
+    const p = {...settings[key],theme:settings.home?.theme,bg:settings.home?.bg,accent:settings.home?.accent};
 
     const day = today();
 
@@ -881,26 +881,6 @@
           opacity: .2;
           transform: translateY(-45px);
         }
-
-      }
-
-      @media(prefers-reduced-motion:no-preference) {
-
-        ${p.motion !== false ? `
-
-          .gcog-theme-layer::before {
-            animation: gcogWave
-              ${duration}s ease-in-out
-              infinite alternate;
-          }
-
-          .gcog-theme-layer i {
-            animation: gcogSparkle
-              ${duration / 2}s ease-in-out
-              infinite alternate;
-          }
-
-        ` : ""}
 
       }
 
@@ -1329,6 +1309,7 @@
     if (!previewDoc) return;
 
     applyDesign(previewDoc, page, config);
+    window.gcogFabricStudio?.preview(previewDoc,config);
 
   }
 
@@ -1800,7 +1781,10 @@
 
   /* APPEARANCE */
 
-  function appearance(p) {
+  function appearance(local) {
+    config.home ||= {};
+    const p=config.home;
+    help("Un seul thème pour tout le site. Chaque page conserve ses propres plis de soie. Le sélecteur ci-dessous change uniquement l’aperçu.");
 
     showPageSelector();
 
@@ -1834,19 +1818,12 @@
         theme.symbol
       );
 
-      sample.style.background = `
-        radial-gradient(
-          ellipse at 75% 105%,
-          ${theme.gold || "#eee"},
-          transparent 45%
-        ),
-        linear-gradient(
-          145deg,
-          ${theme.bg || "#b69d68"},
-          #081e29
-        )
-      `;
-
+      sample.style.backgroundColor=theme.bg;
+      sample.style.color=theme.gold;
+      sample.style.backgroundImage='url("./gcog-motifs.png")';
+      sample.style.backgroundSize="204% 308%";
+      sample.style.backgroundPosition="99% 99.35%";
+      sample.style.backgroundBlendMode=id==="newyear"?"normal":"multiply";
       choice.prepend(sample);
 
       grid.append(choice);
@@ -1854,6 +1831,23 @@
     }
 
     panel.append(grid);
+    const engine=window.gcogFabricStudio;
+    if(engine){
+      const gallery=element("details");
+      gallery.append(element("summary","","Aperçu des 20 fonds de soie"));
+      const list=element("div","gs-themes");
+      const names={index:"Accueil",membre:"Espace membre",dimanche:"Dimanche",chants:"Chants",calendrier:"Calendrier",galerie:"Galerie",equipe:"Équipe",anniversaires:"Anniversaires",communaute:"Communauté",documents:"Documents",inspiration:"Inspiration",croissance:"Croissance",priere:"Prière",annonces:"Annonces",profil:"Profil",connexion:"Connexion",histoire:"Histoire",ministere:"Ministère",presences:"Présences",admin:"Administration"};
+      for(const [slug,label] of Object.entries(names)){
+        const r=engine.sample(slug,config);
+        const item=element("div");
+        const box=element("div");
+        box.style.cssText="isolation:isolate;overflow:hidden;border-radius:9px;height:72px;background:"+r.bg;
+        const img=element("div");
+        Object.assign(img.style,{height:"100%",backgroundImage:'url("./'+r.art+'")',backgroundSize:r.size,backgroundPosition:r.pos,backgroundRepeat:"no-repeat",transform:r.transform,opacity:r.opacity,mixBlendMode:r.mode,filter:r.mode==="normal"?"none":r.mode==="multiply"?"grayscale(1)":"grayscale(1) brightness(.64) contrast(1.9)"});
+        box.append(img);item.append(box,element("small","",label));list.append(item);
+      }
+      gallery.append(list);panel.append(gallery);
+    }
 
     const theme =
       themes[p.theme] || themes.original;
@@ -1873,7 +1867,7 @@
     );
 
     control(
-      panel, p, "font",
+      panel, local, "font",
       "Police d’écriture",
       "select", "",
       [
@@ -1886,28 +1880,20 @@
     );
 
     control(
-      panel, p, "light",
+      panel, local, "light",
       "Luminosité des photos",
       "range", 100, [40, 150]
     );
 
-    control(
-      panel, p, "motion",
-      "Animer le thème",
-      "checkbox", true
-    );
+
 
     control(
-      panel, p, "strength",
+      panel, local, "strength",
       "Intensité du filtre",
       "range", 40, [0, 100]
     );
 
-    control(
-      panel, p, "speed",
-      "Durée de l’animation",
-      "range", 12, [3, 30]
-    );
+
 
   }
 
