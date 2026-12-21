@@ -109,6 +109,8 @@
       const title=bright(a)===light?ink:a;
       const button=bright(a)?"#24151b":"#fff";
       const gold=light?"#af793b":"#efd093";
+      const deep=key==="newyear"?"#49091f":light?title:bg;
+      const rich=key==="newyear"?"#841d3b":"color-mix(in srgb,"+deep+" 86%,#fff)";
       const card=light?"#fffcf3e8":"#120917b8";
       const occasion=key==="newyear"&&!!logo;
       const en=/^en/i.test(doc.documentElement.lang);
@@ -140,7 +142,7 @@
           background:${light?"#fff9efed":bg+"ee"}!important;
           color:${ink}!important;border-color:${gold}!important
         }
-        html body :is(header,footer,#navigation) :is(a,span,button,.brand,.brand-name,h3,p){
+        html body :where(header,footer,#navigation) :is(a,span,button,.brand,.brand-name,h3,p){
           color:${ink}!important
         }
         html body :is(.quick-card,.verse-card,.panel,.menu-item,.glass,.gs-party,
@@ -320,7 +322,175 @@
             html body main .quick-links .quick-card{min-height:88px!important}
             html body main .quick-card .icon-box svg{width:32px!important;height:32px!important}
           }
+          /* Keep the full slideshow frame and each positioned photo feathered. */
+          html body main .photo-container,
+          html body main .photo-container.gcog-managed,
+          html body main .photo-container img:is(.team-photo,.gcog-managed-photo){
+            --fade-x:linear-gradient(90deg,transparent,#0004 3%,#000c 7%,#000 12%,#000 89%,#000c 94%,#0004 98%,transparent);
+            --fade-y:linear-gradient(180deg,transparent,#0008 4%,#000 10%,#000 78%,#000d 84%,#0005 94%,transparent 100%);
+            -webkit-mask-image:var(--fade-x),var(--fade-y)!important;
+            -webkit-mask-composite:source-in!important;
+            mask-image:var(--fade-x),var(--fade-y)!important;
+            mask-composite:intersect!important;
+            mask-repeat:no-repeat!important;
+            mask-size:100% 100%!important;
+            box-shadow:none!important;border:0!important;outline:0!important
+          }
+          html body main .photo-container.gcog-managed {background:transparent!important}
+          html body main .photo-container.gcog-managed::after {background:none!important}
+          html body main .photo-container img:is(.team-photo,.gcog-managed-photo){
+            --fade-x:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+            --fade-y:linear-gradient(transparent,#000 5%,#000 90%,transparent)
+          }
+          html body footer{
+            background:${deep}!important;border-top:1px solid #d9b676!important;
+            font-size:clamp(12px,1vw,15px)!important;letter-spacing:.055em!important;
+            line-height:1.7!important;padding:20px 14px!important
+          }
+          html body footer,html body footer :is(.footer-text,span,a,p,small){
+            color:#fff9ec!important;-webkit-text-fill-color:currentColor!important;opacity:1!important
+          }
+          html body footer :is(.footer-text,span,a,p,small){background:none!important}
+          html body footer span.footer-divider{color:#f7d997!important}
+          html body header a.login,html body header a.login *{
+            color:${button}!important;-webkit-text-fill-color:currentColor!important
+          }
+          html body #gcogBirthday.gcog-birthday{
+            background:linear-gradient(115deg,${deep},${rich} 52%,${deep})!important;
+            border:1px solid #dbb773!important;border-radius:20px!important;
+            outline:1px solid #e3c18066!important;outline-offset:-7px;
+            box-shadow:0 10px 26px #37081926!important;
+            width:min(92%,1300px)!important;box-sizing:border-box;
+            margin:20px auto 32px!important;padding:clamp(24px,2.5vw,38px) 12px!important
+          }
+          html body #gcogBirthday.gcog-birthday .gcog-birthday-content,
+          html body #gcogBirthday.gcog-birthday .gcog-birthday-content *{
+            color:#fff9ec!important;-webkit-text-fill-color:currentColor!important
+          }
+          html body #gcogBirthday.gcog-birthday .gcog-birthday-content :is(.gcog-birthday-label,#gcogBirthdayTitle,#gcogBirthdayDate){
+            color:#ffe1a7!important
+          }
+          html body #gcogBirthday.gcog-birthday #gcogBirthdayClock>.gcog-birthday-unit:not([hidden]):not(:empty),
+          html body #gcogBirthday.gcog-birthday #gcogBirthdayReplay{
+            background:linear-gradient(145deg,#fff9ec,#f8deb0)!important;
+            outline-color:#e5c07b!important;color:#561026!important
+          }
+          html body #gcogBirthday.gcog-birthday #gcogBirthdayClock>.gcog-birthday-unit *{
+            color:#561026!important
+          }
+          html body #gcogBirthday .gcog-birthday-message{margin:15px auto 0!important}
+          html body main .quick-links .quick-card .icon-box{
+            width:clamp(54px,5vw,72px)!important;height:clamp(54px,5vw,72px)!important;
+            display:grid!important;place-items:center;border-radius:50%!important;
+            margin:0 auto 10px!important;box-sizing:border-box;
+            background:linear-gradient(145deg,${rich},${deep})!important;
+            color:#ffe5b0!important;border:1px solid #d5ac61!important;
+            box-shadow:0 4px 12px #350a1b22,inset 0 0 0 3px ${deep},inset 0 0 0 4px #f5d59c55!important
+          }
+          html body main .quick-links .quick-card .icon-box svg{
+            width:52%!important;height:52%!important;color:#ffe5b0!important;stroke:currentColor!important
+          }
+          @media(max-width:600px){
+            html body #gcogBirthday.gcog-birthday{width:94%!important;padding-inline:8px!important}
+            html body #gcogBirthday.gcog-birthday #gcogBirthdayClock{gap:10px!important}
+            html body #gcogBirthday.gcog-birthday .gcog-balloon{opacity:.3;width:26px;height:34px}
+            html body main .quick-links .quick-card{justify-content:flex-start!important}
+          }
         `:''}
+        html:root,html body{
+          --muted:${light?"#503744":"#f0e2d4"}!important;
+          --read-panel:${light?"#fffbf4":"#211922"};
+          --read-field:${light?"#fffefa":"#17141c"};
+          --read-fg:${ink};
+          --read-accent:${light?"#62152d":"#ffe2a6"};
+        }
+        html body header :is(.brand,.brand-name,a) small,html body header small{color:${ink}!important}
+        html body #about.about::after{
+          background:linear-gradient(transparent 0%,${deep}cc 23%,${deep}c9 73%,${deep}66 91%,transparent)!important
+        }
+        ${!route.home?`
+        html body :is(.auth-container,.admin,.celebration,.notification-panel,.notifications-panel,.modal-content,
+           .form-card,.welcome,.glass,.panel,.profile-card,.event-card,.content-card,.album-card,
+           .announcement-card,.prayer-card,.song-card,.document-card,.member-card,.notification-item,
+           .resource-card,.upcoming-card,.empty-state,.history-ending,.history-origin,.history-chapter,.faq,
+           dialog:not(#gcogStudio,#gsStudio,#gcogBirthdayPopup):not(:has(video,.viewer-image))) {
+          background:var(--read-panel)!important;color:var(--read-fg)!important;border-color:${gold}88!important
+        }
+        html body :is(.page-heading,.intro,.hero,.welcome,.subtitle,.section-heading,.empty-state,
+          .auth-container,.admin,.celebration,.panel,.glass,.form-card,.content-card,.faq,.history-origin,
+          .history-chapter,.upcoming-card,.history-ending,.privacy-note,.upload-box,.notification-panel,
+          dialog:not(#gcogStudio,#gsStudio,#gcogBirthdayPopup):not(:has(video,.viewer-image)))
+          :is(h1,h2,h3,h4,p,label,small,summary,.eyebrow,.subtitle,.verse,.otp-divider,.forgot,.dialog-description),
+        html body :is(.subtitle,.session-info,.session-info span,.announcement-content,.card-content,.content-card p,
+          .event-description,.file-name,.history-editorial p,.next-info p,.privacy-note p,.prayer-content,
+          .stat p,.stat span,.sunday-preview-date,.badge.draft,.badge.information,.badge.urgent,.empty,.status,.legend-item,.event-meta,.date,.author,.voice,.profile-email,
+          .file-meta,.description,.privacy-note,.notification-message,.notification-footer,.notification-empty,
+          .push-settings-status,.sunday-empty,.sunday-color-english,.daily-reflection,.reflection,.photo-help,
+          .field,.form-group,.checkbox-row,.checkbox-option,.card-date,.admin h2,.error,.message.error,
+          .otp-button,.tab,.action.secondary,.outline-button,.close-button,.small-button,.history-kicker,
+          .history-chapter-number,.history-member-count,.history-member-label){
+          color:var(--read-fg)!important;text-shadow:none!important
+        }
+        html body :is(.intro,.hero,.page-heading,.auth-container,.welcome) :is(h1,h2,.eyebrow){
+          color:var(--read-accent)!important
+        }
+        html body :is(.tab,.outline-button,.small-button,.action.secondary,.close-button,.otp-button,
+          .status,.language button,.notification-bell,.menu-button,.gcog-home-button){
+          color:var(--read-fg)!important;background:var(--read-panel)!important;border-color:${gold}!important
+        }
+        html body :is(.tab.active,.btn.primary,.primary,.admin-button,.gold-button,.day.today .day-number,
+          .media-filter.active,.support-button.supported,.language button.active,.logout,.login,
+          .approve,.video-play,.push-settings-button,.reject,.btn.danger,.delete-button),
+        html body :is(.tab.active,.btn.primary,.primary,.admin-button,.gold-button,.day.today .day-number,
+          .media-filter.active,.support-button.supported,.language button.active,.logout,.login,
+          .approve,.video-play,.push-settings-button,.reject,.btn.danger,.delete-button) :is(span,small,strong){
+          color:${button}!important;background:${a}!important;-webkit-text-fill-color:currentColor!important
+        }
+        html body #notice button{background:${a}!important;color:${button}!important}
+        html body :is(.badge.urgent,.badge.draft,.badge.information,.badge.success,.message.error,.message.success){
+          background:var(--read-panel)!important;color:var(--read-fg)!important
+        }
+        html body .message.error{border-left:4px solid #c64756!important}
+        html body .message.success{border-left:4px solid #3f9871!important}
+        html body :is(.reject,.btn.danger,.delete-button),html body :is(.reject,.btn.danger,.delete-button) :is(span,strong,small){background:#821c32!important;color:#fff!important}
+        html body :is(.approved,.published,.status.approved){color:#114f33!important;background:#e5faeb!important}
+        html body :is(.pending,.status.pending){color:#5d3507!important;background:#fff0cb!important}
+        html body :is(.rejected,.status.rejected){color:#74122a!important;background:#ffe9ec!important}
+        html body :is(.initials,#initials,.viewer-loading,#viewerLoading,.history-portrait figcaption,.history-portrait figcaption span,.history-portrait figcaption strong){
+          color:#fffaf0!important;background:#41132a!important
+        }
+        html body :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=submit],[type=button],[type=image]),textarea,select,option){
+          color:var(--read-fg)!important;background:var(--read-field)!important;
+          -webkit-text-fill-color:currentColor!important;caret-color:currentColor;
+          border-color:${light?"#896c76":"#c5a9ab"}!important;color-scheme:${light?"light":"dark"}
+        }
+        html body :is(input,textarea)::placeholder{
+          color:${light?"#654d56":"#d6c9d0"}!important;opacity:1!important;-webkit-text-fill-color:currentColor!important
+        }
+        html body :is(button,a,input,select,textarea):focus-visible{outline:3px solid var(--read-accent);outline-offset:3px}
+        ${doc.location.pathname.endsWith("/presences.html")?"html body h1,html body h2{color:var(--read-accent)!important}":""}
+        html body footer,html body footer :is(span,p,small,a){color:var(--read-fg)!important}
+        `:''}
+        html body #memberPage header,html body #cinematicNav{
+          background:var(--read-panel)!important;color:var(--read-fg)!important
+        }
+        html body #memberPage header .brand :is(h2,span),html body #memberPage header a,
+        html body #memberPage header button,html body #memberPage header svg,
+        html body #cinematicNav :is(a,button,span,svg){
+          color:var(--read-fg)!important;opacity:1!important
+        }
+        html body #memberPage header :is(#logoutButton,button[aria-pressed=true]),
+        html body #memberPage header :is(#logoutButton,button[aria-pressed=true]) :is(span,svg){
+          background:${a}!important;color:${button}!important;-webkit-text-fill-color:currentColor!important
+        }
+        html body #memberPage :is(.sunday-preview,.cinematic-inspiration,.menu-item){
+          background:var(--read-panel)!important;color:var(--read-fg)!important
+        }
+        html body #memberPage :is(.sunday-preview,.cinematic-inspiration,.menu-item)
+        :is(.eyebrow,.verse,.reference,h2,h3,p,a,small,.sunday-empty,.sunday-preview-date,.sunday-color-english){
+          color:var(--read-fg)!important;text-shadow:none!important
+        }
+        html body #memberPage .menu-item h3{font-size:clamp(11px,1.2vw,17px);font-weight:600}
       `;
       align();
     }
@@ -357,4 +527,3 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
   else start();
 })();
-
