@@ -702,7 +702,7 @@
 
     const day = today();
 
-    const seasonal = (
+ const seasonal = p.themeMode === "manual" ? undefined : (
       Array.isArray(settings.seasons)
         ? settings.seasons
         : []
@@ -1784,6 +1784,18 @@
   function appearance(local) {
     config.home ||= {};
     const p=config.home;
+     control(
+  panel,
+  p,
+  "themeMode",
+  "Mode d’activation",
+  "select",
+  "auto",
+  [
+    ["manual", "Manuel — Thème sélectionné"],
+    ["auto", "Automatique — Calendrier saisonnier"]
+  ]
+);
     help("Un seul thème pour tout le site. Chaque page conserve ses propres plis de soie. Le sélecteur ci-dessous change uniquement l’aperçu.");
 
     showPageSelector();
@@ -1800,7 +1812,8 @@
 
         () => change(() => {
 
-          p.theme = id;
+     p.theme = id;
+p.themeMode = "manual"; 
 
           delete p.bg;
           delete p.accent;
