@@ -5311,5 +5311,167 @@ if (sundayMemberPage.hidden) {
 
 })();
 </script>
+  <style>
+/* =========================================
+   ESPACE MEMBRE — DESKTOP HERO FUSION
+   Mobile design remains unchanged
+========================================= */
+
+@media (min-width: 801px) {
+
+    #memberPage .hero {
+        position: relative !important;
+        isolation: isolate;
+        display: flex !important;
+        align-items: center !important;
+        min-height: 570px !important;
+        overflow: hidden !important;
+        background: linear-gradient(
+            115deg,
+            #245b50 0%,
+            #397568 55%,
+            #54897a 100%
+        ) !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Seamless slideshow */
+
+    #memberPage .hero .photo {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+
+        background-size: cover !important;
+        background-position: center 42% !important;
+        background-repeat: no-repeat !important;
+
+        filter: saturate(.85) brightness(1.05) !important;
+
+        -webkit-mask-image: linear-gradient(
+            90deg,
+            transparent 0%,
+            transparent 15%,
+            rgba(0,0,0,.15) 28%,
+            rgba(0,0,0,.65) 48%,
+            black 72%
+        ) !important;
+
+        mask-image: linear-gradient(
+            90deg,
+            transparent 0%,
+            transparent 15%,
+            rgba(0,0,0,.15) 28%,
+            rgba(0,0,0,.65) 48%,
+            black 72%
+        ) !important;
+
+        opacity: 0 !important;
+        transition: opacity 2s ease-in-out !important;
+        border-radius: 0 !important;
+        z-index: 0 !important;
+    }
+
+    #memberPage .hero .photo.active {
+        opacity: .92 !important;
+    }
+
+    #memberPage .hero .photo.two {
+        background-position: center 38% !important;
+    }
+
+    /* Delicate emerald shade */
+
+    #memberPage .hero .overlay {
+        position: absolute !important;
+        inset: 0 !important;
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(36,91,80,.75) 0%,
+                rgba(36,91,80,.48) 28%,
+                rgba(57,117,104,.18) 65%,
+                rgba(57,117,104,.12) 100%
+            ),
+            linear-gradient(
+                0deg,
+                #397568 0%,
+                rgba(57,117,104,.35) 12%,
+                transparent 35%
+            ) !important;
+
+        pointer-events: none;
+        z-index: 1 !important;
+    }
+
+    /* Welcome section */
+
+    #memberPage .hero-content {
+        position: relative !important;
+        z-index: 3 !important;
+
+        width: 48% !important;
+        max-width: 680px !important;
+        padding: 65px 0 65px 7% !important;
+
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    #memberPage .hero h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(48px, 5vw, 82px) !important;
+        font-weight: 400 !important;
+        line-height: 1.02 !important;
+        color: #fffaf0 !important;
+        margin: 18px 0 !important;
+        text-shadow: 0 3px 18px #123c3825 !important;
+    }
+
+    #memberPage #memberName {
+        color: #f2d9a5 !important;
+        font-style: italic;
+        font-weight: 400 !important;
+    }
+
+    #memberPage .hero .eyebrow {
+        color: #ead5aa !important;
+        letter-spacing: 3px !important;
+        font-size: 11px !important;
+    }
+
+    #memberPage .hero .subtitle {
+        color: #f5f1e8 !important;
+        font-size: 14px !important;
+        line-height: 1.9 !important;
+        max-width: 420px;
+    }
+
+    #memberPage .hero .gold-line {
+        background: linear-gradient(
+            90deg,
+            #e7cc95,
+            transparent
+        ) !important;
+
+        width: 110px !important;
+        height: 1px !important;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (min-width: 801px) and
+(prefers-reduced-motion: reduce) {
+
+    #memberPage .hero .photo {
+        transition: none !important;
+    }
+}
+</style>
 </body>
 </html>
