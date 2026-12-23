@@ -346,7 +346,252 @@
 
     `;
 
-    if (!home) return;
+   if (doc.getElementById("memberPage")) {
+
+  const m = "html body #memberPage";
+
+  style.textContent += `
+
+    /* MEMBER PORTAL */
+
+    ${m} {
+      background: ${bg} !important;
+
+      --tile: color-mix(
+        in srgb,
+        ${a} 80%,
+        #100e14
+      );
+    }
+
+    /* HEADER AND FOOTER */
+
+    ${m} :is(header,footer,#cinematicNav) {
+      background: ${bar} !important;
+      color: ${ink} !important;
+      border-color: #c9ab74 !important;
+    }
+
+    ${m} :is(header,footer,#cinematicNav)
+    :is(
+      .brand h2,
+      .brand span,
+      a,
+      button,
+      svg,
+      small,
+      p
+    ) {
+      color: ${ink} !important;
+      border-color: ${ink} !important;
+    }
+
+    ${m} header :is(button,a) {
+      background: transparent !important;
+    }
+
+    ${m} header button[aria-pressed="true"],
+    ${m} #cinematicNav a[aria-current="page"] {
+      background: ${ink}18 !important;
+      box-shadow: inset 0 -2px ${ink};
+    }
+
+    /* MEMBER SLIDESHOW */
+
+    ${m} .hero {
+      background: var(--tile) !important;
+    }
+
+    ${m} .hero .overlay {
+      background:
+        linear-gradient(
+          105deg,
+          ${a}ed,
+          #120d1670
+        ) !important;
+    }
+
+    ${m} .hero-content :where(
+      h1,
+      #memberName,
+      .subtitle,
+      .eyebrow,
+      .verse,
+      .reference,
+      .date,
+      #dailyReflection,
+      #dailyInspirationLink
+    ) {
+      color: #fffaf2 !important;
+      text-shadow: 0 1px 5px #0009;
+    }
+
+    ${m} .hero .gold-line {
+      background: #efd197 !important;
+    }
+
+    /* DASHBOARD BACKGROUND */
+
+    ${m} .dashboard {
+      background:
+        linear-gradient(
+          ${bg} 5%,
+          ${panel}ee 75%,
+          ${bg}cc
+        ),
+        url("./worship-bottom.jpg")
+        center bottom / cover !important;
+    }
+
+    ${m} .section-heading
+    :is(h2,p,.eyebrow) {
+      color: ${a} !important;
+      text-shadow: none !important;
+    }
+
+    /* DAILY BIBLE VERSE */
+
+    ${m} .hero-content
+    .cinematic-inspiration {
+      background:
+        linear-gradient(
+          135deg,
+          ${panel},
+          ${bg}
+        ) !important;
+
+      border-color: #c9ab74 !important;
+    }
+
+    ${m} .hero-content
+    .cinematic-inspiration
+    :is(
+      div,
+      p,
+      a,
+      span,
+      #dailyVerse,
+      #dailyInspirationLink,
+      #verseReference,
+      #dailyReflection
+    ) {
+      color: ${a} !important;
+      text-shadow: none !important;
+    }
+
+    /* PREMIUM MEMBER CARDS */
+
+    ${m} :is(.menu-item,.sunday-preview) {
+      background:
+        linear-gradient(
+          145deg,
+          ${a},
+          var(--tile)
+        ) !important;
+
+      color: #fffaf2 !important;
+
+      border:
+        1px solid #cbaa67 !important;
+
+      box-shadow:
+        0 6px 16px #160e1826 !important;
+    }
+
+    ${m} .menu-item {
+      border-radius: 18px;
+      text-align: center;
+      padding: 20px 12px;
+      min-width: 0;
+    }
+
+    /* GOLD CIRCULAR ICONS */
+
+    ${m} .menu-item > svg {
+      display: block;
+      box-sizing: border-box;
+
+      width: 56px;
+      height: 56px;
+
+      padding: 12px;
+      margin: 0 auto 12px;
+
+      border-radius: 50%;
+
+      color: var(--tile) !important;
+
+      background:
+        linear-gradient(
+          135deg,
+          #fffbed,
+          #efd197
+        );
+
+      filter: none;
+    }
+
+    /* CARD TITLES */
+
+    ${m} .menu-item h3 {
+      color: white !important;
+
+      font-size: 19px;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    ${m} .menu-item p,
+    ${m} .sunday-preview :is(
+      h3,
+      .sunday-preview-date,
+      .sunday-color-name,
+      .sunday-color-english,
+      .sunday-empty
+    ) {
+      color: #fffaf2 !important;
+    }
+
+    /* MOBILE APPLICATION */
+
+    @media (max-width:800px) {
+
+      ${m} .dashboard .menu {
+        grid-template-columns:
+          repeat(2,minmax(0,1fr));
+
+        gap: 10px;
+      }
+
+      ${m} .menu-item {
+        padding: 15px 8px;
+      }
+
+      ${m} .menu-item h3 {
+        font-size: 16px;
+      }
+
+      ${m} .menu-item > svg {
+        width: 48px;
+        height: 48px;
+        padding: 10px;
+      }
+
+      ${m} .hero .overlay {
+        background:
+          linear-gradient(
+            #0002,
+            ${a}99 270px,
+            var(--tile) 420px
+          ) !important;
+      }
+
+    }
+
+  `;
+}
+
+if (!home) return;
 
     style.textContent += `
 
