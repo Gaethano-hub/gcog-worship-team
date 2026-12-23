@@ -702,7 +702,7 @@
 
     const day = today();
 
- const seasonal = p.themeMode === "manual" ? undefined : (
+const seasonal = settings.home?.themeMode === "manual" ? undefined : (
       Array.isArray(settings.seasons)
         ? settings.seasons
         : []
