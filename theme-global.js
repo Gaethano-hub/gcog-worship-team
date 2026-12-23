@@ -1951,3 +1951,375 @@ if (!home) return;
   }
 
 })();
+/* ==========================================
+   GCOG — SEAMLESS DESKTOP MEMBER HERO
+========================================== */
+
+;(() => {
+
+  if (window.gcogDesktopHeroReady) return;
+
+  window.gcogDesktopHeroReady = true;
+
+  function install(doc) {
+
+    if (!doc.getElementById("memberPage")) return;
+
+    let style = doc.getElementById(
+      "gcogDesktopHero"
+    );
+
+    if (!style) {
+
+      style = doc.createElement("style");
+      style.id = "gcogDesktopHero";
+
+      doc.head.append(style);
+
+    }
+
+    const m =
+      "html:has(#memberFinish:not(:empty)) body #memberPage#memberPage";
+
+    style.textContent = `
+
+      @media (min-width: 801px) {
+
+        /* ONE UNIFIED HERO */
+
+        ${m} .hero {
+
+          --hero-tone: color-mix(
+            in srgb,
+            var(--tile) 78%,
+            var(--fade) 22%
+          );
+
+          position: relative !important;
+          isolation: isolate;
+
+          display: flex !important;
+          align-items: center !important;
+
+          min-height: 640px !important;
+
+          padding: 0 0 65px !important;
+
+          overflow: hidden !important;
+
+          background: var(--hero-tone) !important;
+
+          border: none !important;
+          box-shadow: none !important;
+
+        }
+
+        /* FULL-WIDTH SLIDESHOW */
+
+        ${m} .hero .gcog-member-photo-container {
+
+          position: absolute !important;
+
+          inset: 0 !important;
+
+          width: 100% !important;
+          height: 100% !important;
+
+          border-radius: 0 !important;
+
+          background: transparent !important;
+
+          -webkit-mask-image: none !important;
+          mask-image: none !important;
+
+          overflow: hidden !important;
+
+          z-index: 0 !important;
+
+        }
+
+        ${m} .hero .photo,
+        ${m} .hero .gcog-managed-photo {
+
+          position: absolute !important;
+
+          inset: 0 !important;
+
+          width: 100% !important;
+          height: 100% !important;
+
+          background-size: cover !important;
+
+          background-position:
+            center 35% !important;
+
+          background-repeat: no-repeat !important;
+
+          object-fit: cover !important;
+          object-position: center 35% !important;
+
+          border-radius: 0 !important;
+
+          filter:
+            saturate(.88)
+            contrast(.97)
+            brightness(1.04) !important;
+
+          -webkit-mask-image: linear-gradient(
+            90deg,
+            transparent 0%,
+            transparent 8%,
+            #0003 24%,
+            #0009 42%,
+            black 68%
+          ) !important;
+
+          mask-image: linear-gradient(
+            90deg,
+            transparent 0%,
+            transparent 8%,
+            #0003 24%,
+            #0009 42%,
+            black 68%
+          ) !important;
+
+          opacity: 0 !important;
+
+          transition:
+            opacity 2s ease-in-out !important;
+
+        }
+
+        ${m} .hero .photo.active,
+        ${m} .hero .gcog-managed-photo.is-active {
+
+          opacity: 1 !important;
+
+        }
+
+        /* SOFT SEASONAL COLOR OVERLAY */
+
+        ${m} .hero .overlay {
+
+          position: absolute !important;
+
+          inset: 0 !important;
+
+          background:
+
+            linear-gradient(
+              to top,
+              var(--fade) 0%,
+              color-mix(
+                in srgb,
+                var(--fade) 65%,
+                transparent
+              ) 5%,
+              transparent 24%
+            ),
+
+            linear-gradient(
+              90deg,
+              var(--hero-tone) 0%,
+
+              color-mix(
+                in srgb,
+                var(--hero-tone) 85%,
+                transparent
+              ) 23%,
+
+              color-mix(
+                in srgb,
+                var(--hero-tone) 42%,
+                transparent
+              ) 48%,
+
+              color-mix(
+                in srgb,
+                var(--hero-tone) 15%,
+                transparent
+              ) 75%,
+
+              color-mix(
+                in srgb,
+                var(--hero-tone) 12%,
+                transparent
+              ) 100%
+            ) !important;
+
+          pointer-events: none !important;
+
+          z-index: 1 !important;
+
+        }
+
+        /* WELCOME TEXT */
+
+        ${m} .hero .hero-content {
+
+          position: relative !important;
+
+          z-index: 3 !important;
+
+          width: 48% !important;
+
+          max-width: 720px !important;
+
+          padding: 55px 0 40px 7% !important;
+
+          margin: 0 !important;
+
+          background: transparent !important;
+
+          border: none !important;
+
+          box-shadow: none !important;
+
+          text-align: left !important;
+
+        }
+
+        ${m} .hero .hero-content h1 {
+
+          font-size:
+            clamp(48px, 5vw, 78px) !important;
+
+          line-height: 1.05 !important;
+
+          font-weight: 500 !important;
+
+          margin: 16px 0 20px !important;
+
+          color: #fffaf2 !important;
+
+          text-shadow:
+            0 2px 12px #0003 !important;
+
+        }
+
+        ${m} .hero h1 #memberName {
+
+          color: #fffaf2 !important;
+
+          font-style: italic !important;
+
+          text-shadow:
+            0 2px 12px #0003 !important;
+
+        }
+
+        ${m} .hero .subtitle {
+
+          max-width: 420px !important;
+
+          font-size: 13px !important;
+
+          line-height: 1.9 !important;
+
+          color: #fffaf2 !important;
+
+        }
+
+        ${m} .hero .eyebrow {
+
+          font-size: 10px !important;
+
+          letter-spacing: 3px !important;
+
+          color: #fff2d7 !important;
+
+        }
+
+        ${m} .hero .gold-line {
+
+          width: 100px !important;
+
+          height: 1px !important;
+
+          margin: 25px 0 !important;
+
+          background: linear-gradient(
+            90deg,
+            #efd399,
+            transparent
+          ) !important;
+
+        }
+
+        /* DAILY INSPIRATION */
+
+        ${m} .hero .verse {
+
+          font-size:
+            clamp(24px, 2.4vw, 34px) !important;
+
+          line-height: 1.35 !important;
+
+          max-width: 450px !important;
+
+        }
+
+        /* KEEP THE HERO AND DASHBOARD CONNECTED */
+
+        ${m} .dashboard {
+
+          margin-top: 0 !important;
+
+          border-top: none !important;
+
+        }
+
+      }
+
+      /* ACCESSIBILITY */
+
+      @media (min-width: 801px)
+      and (prefers-reduced-motion: reduce) {
+
+        ${m} .hero .photo,
+        ${m} .hero .gcog-managed-photo {
+
+          transition: none !important;
+
+        }
+
+      }
+
+    `;
+
+  }
+
+  /* ADMIN THEME PREVIEW */
+
+  const studio = window.gcogFabricStudio;
+
+  if (studio) {
+
+    const previousPreview = studio.preview;
+
+    studio.preview = function(doc, config) {
+
+      previousPreview(doc, config);
+
+      install(doc);
+
+    };
+
+  }
+
+  /* LIVE WEBSITE */
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => install(document)
+    );
+
+  } else {
+
+    install(document);
+
+  }
+
+})();
