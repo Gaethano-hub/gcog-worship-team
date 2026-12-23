@@ -3377,5 +3377,326 @@ document.querySelectorAll('#navigation a').forEach(link => {
 
 })();
 </script>
+    <style>
+/* HOMEPAGE — SIGNATURE ICON COLLECTION */
+
+html body .quick-links .quick-card .icon-box {
+    width: 65px !important;
+    height: 75px !important;
+    flex-shrink: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+html body .quick-links .quick-card
+.icon-box .homepage-art-icon {
+    width: 65px !important;
+    height: 75px !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    filter: drop-shadow(0 5px 5px #00000030);
+    transition: transform .4s ease;
+}
+
+@media (hover: hover) {
+    .quick-card:hover .homepage-art-icon {
+        transform: translateY(-4px) scale(1.08);
+    }
+}
+
+@media (max-width: 850px) {
+
+    html body .quick-links .quick-card .icon-box {
+        width: 43px !important;
+        height: 55px !important;
+    }
+
+    html body .quick-links .quick-card
+    .icon-box .homepage-art-icon {
+        width: 43px !important;
+        height: 55px !important;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .homepage-art-icon {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+</style>
+
+<script>
+/* HOMEPAGE CUSTOM ICON ARTWORK */
+
+(function () {
+
+    const artwork = {
+
+        calendar: `
+            <rect x="15" y="20" width="72" height="73"
+                rx="9" fill="url(#shadow)"/>
+
+            <rect x="10" y="15" width="72" height="73"
+                rx="9" fill="url(#ivory)"/>
+
+            <path d="M10 24Q10 15 19 15H73Q82 15 82 24V37H10Z"
+                fill="url(#gold)"/>
+
+            <rect x="25" y="7" width="6" height="20"
+                rx="3" fill="url(#metal)"/>
+
+            <rect x="61" y="7" width="6" height="20"
+                rx="3" fill="url(#metal)"/>
+
+            <path d="M23 48H69M23 59H69M23 70H69"
+                stroke="#bca57b" stroke-width="1.5"/>
+
+            <path d="M34 43V77M46 43V77M58 43V77"
+                stroke="#bca57b" stroke-width="1.5"/>
+
+            <circle cx="70" cy="75" r="17"
+                fill="url(#gold)"/>
+
+            <path d="M62 75L68 81L79 68"
+                stroke="#fff8e9" stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round" fill="none"/>
+        `,
+
+        music: `
+            <path d="M5 35Q28 27 49 40V91Q27 78 5 85Z"
+                fill="url(#ivory)"/>
+
+            <path d="M49 40Q70 27 94 35V85Q72 78 49 91Z"
+                fill="url(#paper)"/>
+
+            <path d="M49 40V91"
+                stroke="#9b7845" stroke-width="2"/>
+
+            <path d="M14 48L39 53M14 55L39 60
+                     M14 62L39 67M14 69L39 74
+                     M59 53L84 48M59 60L84 55
+                     M59 67L84 62M59 74L84 69"
+                stroke="#b49b72" stroke-width="1.2"/>
+
+            <path d="M44 18L78 9V48H71V23L51 28V57H44Z"
+                fill="url(#gold)"/>
+
+            <ellipse cx="37" cy="57" rx="13" ry="8"
+                transform="rotate(-20 37 57)"
+                fill="url(#gold)"/>
+
+            <ellipse cx="64" cy="48" rx="13" ry="8"
+                transform="rotate(-20 64 48)"
+                fill="url(#gold)"/>
+        `,
+
+        team: `
+            <path d="M7 78Q7 52 26 52Q44 52 44 78Z"
+                fill="url(#metal)"/>
+
+            <circle cx="26" cy="36" r="13"
+                fill="url(#gold)"/>
+
+            <path d="M56 78Q56 52 74 52Q93 52 93 78Z"
+                fill="url(#metal)"/>
+
+            <circle cx="74" cy="36" r="13"
+                fill="url(#gold)"/>
+
+            <path d="M24 87V76Q24 49 50 49Q76 49 76 76V87Z"
+                fill="url(#ivory)"/>
+
+            <circle cx="50" cy="29" r="17"
+                fill="url(#ivory)"/>
+
+            <path d="M8 88Q50 101 92 88"
+                stroke="url(#gold)" stroke-width="3"
+                stroke-linecap="round" fill="none"/>
+
+            <path d="M50 3V11M46 7H54"
+                stroke="#f4d99c" stroke-width="2"
+                stroke-linecap="round"/>
+        `,
+
+        documents: `
+            <path d="M9 28Q9 21 16 21H37L47 31H86
+                     Q92 31 92 38V86H9Z"
+                fill="url(#metal)"/>
+
+            <rect x="30" y="8" width="49" height="65"
+                rx="4" transform="rotate(9 54 40)"
+                fill="url(#paper)"/>
+
+            <rect x="21" y="12" width="49" height="65"
+                rx="4" transform="rotate(-7 45 44)"
+                fill="url(#ivory)"/>
+
+            <path d="M31 27L58 24M32 35L59 32
+                     M33 43L60 40M34 51L54 49"
+                stroke="#b49b72" stroke-width="2"
+                stroke-linecap="round"/>
+
+            <path d="M13 49H94L85 89H6Z"
+                fill="url(#gold)"/>
+
+            <path d="M17 53H88"
+                stroke="#fff0ca" stroke-width="1.5"/>
+
+            <rect x="37" y="65" width="26" height="11"
+                rx="3" fill="url(#ivory)"/>
+        `,
+
+        gallery: `
+            <g transform="rotate(12 54 43)">
+
+                <rect x="26" y="10" width="63" height="67"
+                    rx="5" fill="url(#gold)"/>
+
+                <rect x="32" y="16" width="51" height="55"
+                    rx="2" fill="#9d8968"/>
+
+                <circle cx="69" cy="30" r="8"
+                    fill="#f8e6b8"/>
+
+                <path d="M32 65L49 39L62 56L72 45L83 65V71H32Z"
+                    fill="#d7c29c"/>
+
+            </g>
+
+            <g transform="rotate(-9 41 59)">
+
+                <rect x="7" y="28" width="70" height="64"
+                    rx="5" fill="url(#ivory)"/>
+
+                <rect x="13" y="34" width="58" height="46"
+                    rx="2" fill="#748e88"/>
+
+                <circle cx="56" cy="45" r="7"
+                    fill="#f6dda1"/>
+
+                <path d="M13 75L33 49L47 66L57 55L71 75V80H13Z"
+                    fill="url(#gold)"/>
+
+                <path d="M30 86H54"
+                    stroke="#c0a778" stroke-width="2"
+                    stroke-linecap="round"/>
+
+            </g>
+        `
+
+    };
+
+    const destinations = {
+        "calendrier.html": "calendar",
+        "chants.html": "music",
+        "equipe.html": "team",
+        "documents.html": "documents",
+        "galerie.html": "gallery"
+    };
+
+    function updateHomepageIcons() {
+
+        document.querySelectorAll(
+            ".quick-links .quick-card"
+        ).forEach((card, index) => {
+
+            const box = card.querySelector(".icon-box");
+
+            if (!box) return;
+
+            if (box.querySelector(".homepage-art-icon")) return;
+
+            const href = card.getAttribute("href") || "";
+
+            const page = Object.keys(destinations).find(
+                name => href.includes(name)
+            );
+
+            const type = destinations[page];
+
+            if (!type || !artwork[type]) return;
+
+            const uid = "homepage-art-" + index;
+
+            const drawing = artwork[type].replace(
+                /url\(#(gold|ivory|metal|paper|shadow)\)/g,
+                (_, name) => `url(#${uid}-${name})`
+            );
+
+            box.innerHTML = `
+                <svg class="homepage-art-icon"
+                     viewBox="0 0 100 100"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+
+                    <defs>
+
+                        <linearGradient id="${uid}-gold"
+                            x1="0%" y1="0%"
+                            x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fff0c7"/>
+                            <stop offset="40%" stop-color="#e2c28a"/>
+                            <stop offset="75%" stop-color="#bd975a"/>
+                            <stop offset="100%" stop-color="#98713d"/>
+                        </linearGradient>
+
+                        <linearGradient id="${uid}-ivory"
+                            x1="0%" y1="0%"
+                            x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fffdf7"/>
+                            <stop offset="50%" stop-color="#f4e9d5"/>
+                            <stop offset="100%" stop-color="#cbb99a"/>
+                        </linearGradient>
+
+                        <linearGradient id="${uid}-metal"
+                            x1="0%" y1="0%"
+                            x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#d7ba84"/>
+                            <stop offset="100%" stop-color="#886437"/>
+                        </linearGradient>
+
+                        <linearGradient id="${uid}-paper"
+                            x1="0%" y1="0%"
+                            x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f9efd9"/>
+                            <stop offset="100%" stop-color="#d4c09d"/>
+                        </linearGradient>
+
+                        <linearGradient id="${uid}-shadow"
+                            x1="0%" y1="0%"
+                            x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#b69a6a"/>
+                            <stop offset="100%" stop-color="#705432"/>
+                        </linearGradient>
+
+                    </defs>
+
+                    ${drawing}
+
+                </svg>
+            `;
+
+        });
+
+    }
+
+    updateHomepageIcons();
+
+    window.addEventListener(
+        "pageshow",
+        updateHomepageIcons
+    );
+
+})();
+</script>
 </body>
 </html>
