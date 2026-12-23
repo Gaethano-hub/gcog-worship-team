@@ -5775,5 +5775,263 @@ if (sundayMemberPage.hidden) {
 }
 
 </style>
+  <style>
+/* CUSTOM SCULPTED ICONS */
+
+#memberPage#memberPage .menu .menu-item > svg {
+    width: 105px !important;
+    height: 105px !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    filter: drop-shadow(0 7px 7px #00000030) !important;
+}
+
+@media(max-width:800px) {
+    #memberPage#memberPage .menu .menu-item > svg {
+        width: 85px !important;
+        height: 85px !important;
+    }
+}
+</style>
+
+<script>
+(function () {
+
+const artwork = {
+
+users: `
+<circle cx="50" cy="29" r="13" fill="url(#gold)"/>
+<circle cx="23" cy="39" r="10" fill="url(#ivory)"/>
+<circle cx="77" cy="39" r="10" fill="url(#ivory)"/>
+<path d="M7 76V65Q23 45 39 65V76Z"
+fill="url(#gold)"/>
+<path d="M61 76V65Q77 45 93 65V76Z"
+fill="url(#gold)"/>
+<path d="M28 84V64Q50 37 72 64V84Z"
+fill="url(#ivory)"/>
+`,
+
+calendar: `
+<rect x="13" y="19" width="74" height="70" rx="12"
+fill="url(#ivory)"/>
+<path d="M13 31Q13 19 25 19H75Q87 19 87 31V40H13Z"
+fill="url(#gold)"/>
+<rect x="29" y="10" width="7" height="21" rx="3"
+fill="url(#metal)"/>
+<rect x="64" y="10" width="7" height="21" rx="3"
+fill="url(#metal)"/>
+${[0,1,2].map(r =>
+[0,1,2].map(c =>
+`<rect x="${26+c*18}" y="${48+r*11}"
+width="10" height="7" rx="2"
+fill="url(#gold)"/>`).join("")
+).join("")}
+`,
+
+music: `
+<path d="M37 23L82 12V65H72V31L47 38V77H37Z"
+fill="url(#gold)"/>
+<ellipse cx="29" cy="77" rx="18" ry="12"
+transform="rotate(-20 29 77)" fill="url(#gold)"/>
+<ellipse cx="64" cy="65" rx="18" ry="12"
+transform="rotate(-20 64 65)" fill="url(#gold)"/>
+<path d="M47 26L72 20" stroke="#fff5dc"
+stroke-width="3" stroke-linecap="round"/>
+`,
+
+announcement: `
+<path d="M12 39L36 35L80 14V77L36 57L12 53Z"
+fill="url(#ivory)"/>
+<path d="M36 35L80 14V77L36 57Z"
+fill="url(#gold)"/>
+<path d="M22 54L31 83Q36 90 44 83L36 57Z"
+fill="url(#metal)"/>
+<rect x="8" y="37" width="13" height="19" rx="5"
+fill="url(#gold)"/>
+<path d="M87 30L95 24M88 46H98M87 62L95 68"
+stroke="#e8c886" stroke-width="4"
+stroke-linecap="round"/>
+`,
+
+cake: `
+<ellipse cx="50" cy="87" rx="40" ry="7"
+fill="url(#gold)"/>
+<rect x="17" y="55" width="66" height="29" rx="7"
+fill="url(#ivory)"/>
+<rect x="27" y="34" width="46" height="23" rx="6"
+fill="url(#gold)"/>
+<path d="M17 62Q25 75 33 62Q41 75 49 62Q57 75 65 62Q74 75 83 62"
+fill="none" stroke="#c29a56" stroke-width="4"/>
+<rect x="47" y="18" width="6" height="17" rx="2"
+fill="url(#ivory)"/>
+<path d="M50 4Q62 18 50 20Q39 18 50 4Z"
+fill="url(#gold)"/>
+`,
+
+folder: `
+<path d="M9 29Q9 20 18 20H39L49 31H83Q91 31 91 40V80H9Z"
+fill="url(#metal)"/>
+<rect x="24" y="14" width="50" height="57" rx="5"
+fill="url(#ivory)" transform="rotate(5 49 42)"/>
+<path d="M32 29H65M32 38H65M32 47H56"
+stroke="#b49a70" stroke-width="3"/>
+<path d="M15 45H91L82 85H9Z"
+fill="url(#gold)"/>
+`,
+
+gallery: `
+<rect x="16" y="12" width="67" height="65" rx="7"
+transform="rotate(9 50 45)" fill="url(#gold)"/>
+<rect x="8" y="25" width="73" height="65" rx="8"
+fill="url(#ivory)"/>
+<rect x="15" y="32" width="59" height="51" rx="4"
+fill="#a58c61"/>
+<circle cx="58" cy="44" r="7" fill="#fff1cf"/>
+<path d="M15 76L35 48L50 67L61 56L74 76V83H15Z"
+fill="url(#gold)"/>
+`,
+
+profile: `
+<circle cx="50" cy="50" r="43"
+fill="url(#gold)"/>
+<circle cx="50" cy="50" r="36"
+fill="#8c7047"/>
+<circle cx="50" cy="37" r="15"
+fill="url(#ivory)"/>
+<path d="M23 75Q23 54 50 54Q77 54 77 75Q50 97 23 75Z"
+fill="url(#ivory)"/>
+`,
+
+prayer: `
+<path d="M50 18Q29 -1 17 21Q4 42 50 69Q96 42 83 21Q71 -1 50 18Z"
+fill="url(#gold)"/>
+<path d="M12 54L28 48L48 65L41 79L24 91Z"
+fill="url(#ivory)"/>
+<path d="M88 54L72 48L52 65L59 79L76 91Z"
+fill="url(#ivory)"/>
+<path d="M31 55L45 47Q50 44 55 50L70 64L58 78L39 65Z"
+fill="url(#gold)"/>
+`,
+
+sunday: `
+<rect x="13" y="19" width="74" height="70" rx="12"
+fill="url(#ivory)"/>
+<path d="M13 31Q13 19 25 19H75Q87 19 87 31V40H13Z"
+fill="url(#gold)"/>
+<rect x="29" y="10" width="7" height="21" rx="3"
+fill="url(#metal)"/>
+<rect x="64" y="10" width="7" height="21" rx="3"
+fill="url(#metal)"/>
+<circle cx="50" cy="63" r="19"
+fill="url(#gold)"/>
+<path d="M39 63L47 71L62 54"
+fill="none" stroke="#fff9eb"
+stroke-width="6" stroke-linecap="round"
+stroke-linejoin="round"/>
+`
+
+};
+
+const pages = {
+    "equipe.html": "users",
+    "calendrier.html": "calendar",
+    "chants.html": "music",
+    "annonces.html": "announcement",
+    "anniversaires.html": "cake",
+    "documents.html": "folder",
+    "galerie.html": "gallery",
+    "profil.html": "profile",
+    "priere.html": "prayer",
+    "dimanche.html": "sunday"
+};
+
+function updateIcons() {
+
+    document.querySelectorAll(
+        "#memberPage .menu .menu-item"
+    ).forEach((card, index) => {
+
+        if (card.querySelector(".premium-art-icon")) return;
+
+        const action = card.getAttribute("onclick") || "";
+
+        let type = Object.keys(pages).find(
+            page => action.includes(page)
+        );
+
+        type = pages[type];
+
+        if (card.id === "sundayMenuCard") {
+            type = "sunday";
+        }
+
+        if (!type || !artwork[type]) return;
+
+        const uid = "premium-" + index;
+
+        const drawing = artwork[type].replace(
+            /url\(#(gold|ivory|metal)\)/g,
+            (_, name) => `url(#${uid}-${name})`
+        );
+
+        const oldIcon = card.querySelector("svg, i");
+
+        if (oldIcon) oldIcon.remove();
+
+        card.insertAdjacentHTML("afterbegin", `
+            <svg class="premium-art-icon"
+                 viewBox="0 0 100 100"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+
+                <defs>
+                    <linearGradient id="${uid}-gold"
+                        x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fff1c8"/>
+                        <stop offset="40%" stop-color="#dfbd7c"/>
+                        <stop offset="75%" stop-color="#bd9451"/>
+                        <stop offset="100%" stop-color="#8c6633"/>
+                    </linearGradient>
+
+                    <linearGradient id="${uid}-ivory"
+                        x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="55%" stop-color="#f5ead4"/>
+                        <stop offset="100%" stop-color="#cbb99a"/>
+                    </linearGradient>
+
+                    <linearGradient id="${uid}-metal"
+                        x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#d8bb83"/>
+                        <stop offset="100%" stop-color="#806039"/>
+                    </linearGradient>
+                </defs>
+
+                ${drawing}
+
+            </svg>
+        `);
+
+    });
+}
+
+const menu = document.querySelector("#memberPage .menu");
+
+if (menu) {
+
+    updateIcons();
+
+    new MutationObserver(updateIcons).observe(menu, {
+        childList: true,
+        subtree: true
+    });
+
+}
+
+})();
+</script>
 </body>
 </html>
