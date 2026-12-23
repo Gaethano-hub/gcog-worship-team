@@ -711,3 +711,248 @@
   }, 60000);
 
 })();
+/* ==========================================
+   GCOG — PREMIUM HOMEPAGE CARDS
+========================================== */
+
+;(() => {
+
+  if (document.getElementById("gcogShortcuts")) return;
+
+  const style = document.createElement("style");
+
+  style.id = "gcogShortcuts";
+
+  const grid =
+    "html body main :is(#gcogShortcuts, .content) .quick-links";
+
+  const card = grid + " .quick-card";
+
+  style.textContent = `
+
+    /* CARD GRID */
+
+    ${grid} {
+      --tile: color-mix(
+        in srgb,
+        var(--teal, #103d43) 80%,
+        #100e14
+      );
+
+      grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+      gap: 14px;
+    }
+
+    /* LUXURY CARDS */
+
+    ${card} {
+      background: #103d43 !important;
+
+      background:
+        linear-gradient(
+          150deg,
+          color-mix(
+            in srgb,
+            var(--tile) 86%,
+            white
+          ),
+          var(--tile) 60%,
+          color-mix(
+            in srgb,
+            var(--tile) 76%,
+            black
+          )
+        ) !important;
+
+      border: 1px solid #cbaa67 !important;
+
+      border-radius: 18px;
+
+      box-shadow:
+        0 7px 16px #160e1826,
+        inset 0 1px #ffffff24 !important;
+
+      flex-direction: column;
+      align-items: center;
+
+      padding: 20px 12px 16px;
+
+      text-align: center;
+      gap: 13px;
+
+      grid-column: auto;
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+    }
+
+    /* GOLD ICON CIRCLES */
+
+    ${card} .icon-box {
+      display: grid;
+      place-items: center;
+
+      width: 58px;
+      height: 58px;
+
+      border-radius: 50%;
+
+      background:
+        linear-gradient(
+          135deg,
+          #fffbed,
+          #efd197
+        );
+
+      border: 1px solid #ffefc6;
+
+      box-shadow:
+        0 3px 10px #0003;
+
+      color: var(--tile) !important;
+    }
+
+    ${card} .icon-box svg {
+      width: 33px;
+      height: 33px;
+      stroke-width: 1.8;
+    }
+
+    /* TEXT ALIGNMENT */
+
+    ${card} .card-text {
+      display: flex;
+      flex-direction: column;
+
+      width: 100%;
+
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    /* CARD TITLES */
+
+    ${card} .card-text h2 {
+      color: #ffffff !important;
+
+      font-size: 19px;
+      line-height: 1.18;
+
+      font-weight: 700;
+
+      margin-bottom: 8px;
+    }
+
+    /* DESCRIPTIONS */
+
+    ${card} .card-text p {
+      color: #fff9ed !important;
+
+      font-size: 12px;
+      line-height: 1.45;
+
+      margin-bottom: 14px;
+    }
+
+    /* GOLD LINKS */
+
+    ${card} .card-link {
+      margin-top: auto;
+
+      padding-top: 11px;
+
+      border-top:
+        1px solid #f5d79855;
+
+      color: #ffe3aa !important;
+
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* HOVER EFFECT */
+
+    @media (hover: hover) {
+
+      ${card}:hover {
+        transform: translateY(-6px);
+
+        border-color:
+          #ffe3a1 !important;
+
+        box-shadow:
+          0 14px 28px #160e1838,
+          inset 0 1px #ffffff30 !important;
+      }
+
+    }
+
+    /* ACCESSIBILITY */
+
+    ${card}:focus-visible {
+      outline: 3px solid var(--tile);
+      outline-offset: 4px;
+    }
+
+    /* TABLETS */
+
+    @media (max-width: 1150px) {
+
+      ${grid} {
+        grid-template-columns:
+          repeat(3, minmax(0, 1fr));
+      }
+
+    }
+
+    /* MOBILE APPLICATION */
+
+    @media (max-width: 650px) {
+
+      ${grid} {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+      }
+
+      ${card} {
+        padding: 15px 9px;
+        gap: 10px;
+
+        border-radius: 16px;
+      }
+
+      ${card} .card-text h2 {
+        font-size: 17px;
+      }
+
+      ${card} .icon-box {
+        width: 50px;
+        height: 50px;
+      }
+
+      ${card} .icon-box svg {
+        width: 28px;
+        height: 28px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      ${card} {
+        transition: none !important;
+        transform: none !important;
+      }
+
+    }
+
+  `;
+
+  document.head.append(style);
+
+})();
