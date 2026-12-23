@@ -5473,5 +5473,93 @@ if (sundayMemberPage.hidden) {
     }
 }
 </style>
+  <style>
+/* ESPACE MEMBRE — MOBILE DESIGN ON DESKTOP */
+
+@media (min-width: 801px) {
+
+    html body #memberPage#memberPage .hero {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        min-height: 1050px !important;
+        padding-top: 420px !important;
+        background: var(--season-accent, var(--teal)) !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    html body #memberPage#memberPage .hero .photo,
+    html body #memberPage#memberPage .gcog-member-photo-container {
+        position: absolute !important;
+        inset: 0 0 auto 0 !important;
+        width: 100% !important;
+        height: 650px !important;
+        background-size: cover !important;
+        background-position: center top !important;
+
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            black 0%,
+            black 35%,
+            transparent 100%
+        ) !important;
+
+        mask-image: linear-gradient(
+            to bottom,
+            black 0%,
+            black 35%,
+            transparent 100%
+        ) !important;
+    }
+
+    html body #memberPage#memberPage .hero .overlay {
+        background: linear-gradient(
+            to bottom,
+            transparent 0%,
+            transparent 20%,
+            var(--season-accent, var(--teal)) 62%,
+            var(--season-bg, var(--dark)) 100%
+        ) !important;
+        pointer-events: none !important;
+    }
+
+    html body #memberPage#memberPage .hero-content {
+        width: 100% !important;
+        max-width: 850px !important;
+        padding: 30px 40px 65px !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        z-index: 3 !important;
+    }
+
+    html body #memberPage#memberPage .hero h1 {
+        font-size: clamp(55px, 6vw, 85px) !important;
+        line-height: 1.05 !important;
+    }
+
+    html body #memberPage#memberPage .hero .subtitle,
+    html body #memberPage#memberPage .hero .verse {
+        max-width: 650px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    html body #memberPage#memberPage .gold-line {
+        margin: 30px auto !important;
+    }
+
+    html body #memberPage#memberPage .sunday-preview {
+        width: 100% !important;
+        max-width: 480px !important;
+        margin: 30px auto 0 !important;
+        text-align: left !important;
+    }
+}
+</style>
 </body>
 </html>
