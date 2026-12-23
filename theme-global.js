@@ -1979,7 +1979,7 @@ if (!home) return;
     }
 
     const m =
-      "html:has(#memberFinish:not(:empty)) body #memberPage#memberPage";
+      "html body #memberPage#memberPage#memberPage";
 
     style.textContent = `
 
