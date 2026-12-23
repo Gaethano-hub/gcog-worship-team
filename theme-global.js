@@ -1581,3 +1581,373 @@ if (!home) return;
   }
 
 })();
+/* ==========================================
+   GCOG — ELEGANT MEMBER EXPERIENCE
+   Two-color palette & musical background
+========================================== */
+
+;(() => {
+
+  const studio = window.gcogFabricStudio;
+
+  if (!studio || studio.notesReady) return;
+
+  studio.notesReady = true;
+
+  function install(doc) {
+
+    if (
+      !doc.getElementById("memberPage") ||
+      doc.getElementById("memberNotes")
+    ) return;
+
+    const style = doc.createElement("style");
+
+    style.id = "memberNotes";
+
+    const m =
+      "html:has(#memberFinish:not(:empty)) body #memberPage";
+
+    /* MUSICAL STAFF AND NOTES */
+
+    const staff = `
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 640 200">
+
+        <defs>
+
+          <path
+            id="line"
+            d="M0 88 C180 88 180 18 320 54 S500 88 640 88"
+          />
+
+          <g id="note">
+
+            <ellipse
+              rx="12"
+              ry="8"
+              transform="rotate(-22)"
+            />
+
+            <path
+              d="M10 0V-47"
+              stroke="black"
+              stroke-width="4"
+            />
+
+          </g>
+
+        </defs>
+
+        <g stroke="black" fill="none">
+
+          <use href="#line"/>
+          <use href="#line" y="12"/>
+          <use href="#line" y="24"/>
+          <use href="#line" y="36"/>
+          <use href="#line" y="48"/>
+
+        </g>
+
+        <use href="#note" x="51" y="112"/>
+
+        <use href="#note" x="158" y="93"/>
+        <use href="#note" x="198" y="75"/>
+
+        <path d="M166 45l44-19v10l-44 19z"/>
+
+        <use href="#note" x="307" y="67"/>
+
+        <use href="#note" x="440" y="112"/>
+        <use href="#note" x="480" y="100"/>
+
+        <path d="M448 64l44-13v10l-44 13z"/>
+
+        <use href="#note" x="583" y="125"/>
+
+      </svg>
+    `;
+
+    const music =
+      'url("data:image/svg+xml,' +
+      encodeURIComponent(staff) +
+      '")';
+
+    style.textContent = `
+
+      /* ===================================
+         MATCHING HEADER AND FOOTER
+      =================================== */
+
+      ${m} :is(
+        header,
+        footer,
+        #cinematicNav
+      ) {
+
+        background: var(--fade) !important;
+
+        color: var(--tile) !important;
+
+        border-color: var(--tile) !important;
+
+      }
+
+      ${m} :is(
+        header,
+        footer,
+        #cinematicNav
+      ) :is(
+        .brand h2,
+        .brand span,
+        a,
+        button,
+        svg,
+        p,
+        small,
+        strong
+      ) {
+
+        color: var(--tile) !important;
+
+        border-color: currentColor !important;
+
+      }
+
+      ${m} #cinematicNav
+      a[aria-current="page"] {
+
+        background: transparent !important;
+
+        box-shadow:
+          inset 0 -2px var(--tile);
+
+      }
+
+      /* ===================================
+         LIGHTER SLIDESHOW
+      =================================== */
+
+      ${m} .hero {
+
+        background: var(--tile) !important;
+
+      }
+
+      ${m} .hero .gcog-theme-layer {
+
+        display: none !important;
+
+      }
+
+      ${m} .hero .photo,
+      ${m} .hero .gcog-managed-photo {
+
+        filter: none !important;
+
+        mask-image: none !important;
+
+        -webkit-mask-image: none !important;
+
+      }
+
+      ${m} .hero .photo.active,
+      ${m} .hero .gcog-managed-photo.is-active {
+
+        opacity: 1 !important;
+
+      }
+
+      /* SUBTLE SHADING BEHIND THE TEXT */
+
+      ${m} .hero .overlay {
+
+        background:
+
+          linear-gradient(
+            to top,
+            var(--fade),
+            transparent 84px
+          ),
+
+          linear-gradient(
+            90deg,
+            #100d11b8,
+            #100d117a 33%,
+            transparent 72%
+          ) !important;
+
+      }
+
+      /* ===================================
+         WELCOME TEXT
+      =================================== */
+
+      ${m} .hero .hero-content >
+      :is(
+        .eyebrow,
+        .reference,
+        .date
+      ),
+
+      ${m} .hero h1 #memberName {
+
+        color: white !important;
+
+      }
+
+      /* ===================================
+         HARMONIOUS DASHBOARD
+      =================================== */
+
+      ${m} .dashboard#cinematicDashboard,
+      ${m} .dashboard {
+
+        isolation: isolate;
+
+        background:
+
+          linear-gradient(
+            var(--fade),
+            var(--fade) 72%,
+            transparent
+          ),
+
+          linear-gradient(
+            var(--tile),
+            var(--tile)
+          ),
+
+          url("./worship-bottom.jpg")
+          center bottom / 100% auto
+          no-repeat !important;
+
+        background-blend-mode:
+          normal,
+          color,
+          normal !important;
+
+      }
+
+      /* ===================================
+         FADED MUSICAL NOTES
+      =================================== */
+
+      ${m} .dashboard::before {
+
+        content: "";
+
+        position: absolute;
+
+        inset: 0;
+
+        z-index: -1;
+
+        pointer-events: none;
+
+        background:
+
+          linear-gradient(
+            90deg,
+            transparent,
+            var(--tile) 12%,
+            transparent 45%,
+            transparent 55%,
+            var(--tile) 88%,
+            transparent
+          );
+
+        opacity: .14;
+
+        -webkit-mask:
+          ${music}
+          center top / 540px auto repeat;
+
+        mask:
+          ${music}
+          center top / 540px auto repeat;
+
+      }
+
+      /* ===================================
+         MATCHING ICON BACKGROUNDS
+      =================================== */
+
+      ${m} .menu-item > svg {
+
+        background: var(--fade) !important;
+
+        border-color: transparent !important;
+
+      }
+
+      /* ===================================
+         MOBILE APPLICATION
+      =================================== */
+
+      @media(max-width:800px) {
+
+        ${m} .hero .overlay {
+
+          background:
+
+            linear-gradient(
+              to top,
+              var(--fade),
+              transparent 58px
+            ),
+
+            linear-gradient(
+              transparent 60px,
+              #100d1166 160px,
+              var(--tile) 320px
+            ) !important;
+
+        }
+
+        ${m} .dashboard::before {
+
+          -webkit-mask-size: 340px auto;
+
+          mask-size: 340px auto;
+
+          opacity: .11;
+
+        }
+
+      }
+
+    `;
+
+    doc.head.append(style);
+
+  }
+
+  /* ADMIN PREVIEW SUPPORT */
+
+  const render = studio.preview;
+
+  studio.preview = (doc, config) => {
+
+    render(doc, config);
+
+    install(doc);
+
+  };
+
+  /* LIVE MEMBER PORTAL */
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => install(document)
+    );
+
+  } else {
+
+    install(document);
+
+  }
+
+})();
