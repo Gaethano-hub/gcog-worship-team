@@ -1201,3 +1201,383 @@ if (!home) return;
   document.head.append(style);
 
 })();
+/* ==========================================
+   GCOG — UNIFIED MEMBER EXPERIENCE
+========================================== */
+
+;(() => {
+
+  const studio = window.gcogFabricStudio;
+
+  if (!studio || studio.memberFinish) return;
+
+  studio.memberFinish = true;
+
+  function finish(doc) {
+
+    const page = doc.getElementById("memberPage");
+
+    if (!page) return;
+
+    /* RESTORE ICONS IN ADMIN PREVIEW */
+
+    if (
+      doc !== document &&
+      window.lucide?.createElement
+    ) {
+
+      page.querySelectorAll("i[data-lucide]")
+        .forEach(icon => {
+
+          const name =
+            icon.dataset.lucide.replace(
+              /(^|-)([a-z])/g,
+              (_, dash, c) => c.toUpperCase()
+            );
+
+          const shape =
+            window.lucide.icons?.[name];
+
+          if (shape) {
+            icon.replaceWith(
+              window.lucide.createElement(shape)
+            );
+          }
+
+        });
+
+    }
+
+    let css = doc.getElementById("memberFinish");
+
+    if (!css) {
+
+      css = doc.createElement("style");
+      css.id = "memberFinish";
+
+      doc.head.append(css);
+
+    }
+
+    const theme =
+      doc.defaultView.getComputedStyle(page);
+
+    if (!theme.getPropertyValue("--tile").trim()) {
+
+      css.textContent = "";
+      return;
+
+    }
+
+    const m = "html body #memberPage";
+
+    css.textContent = `
+
+      /* MATCH ACTIVE THEME */
+
+      ${m} {
+        --fade: ${theme.backgroundColor};
+      }
+
+      /* FULL WIDTH SLIDESHOW */
+
+      ${m} .hero {
+        padding-bottom: 85px;
+        background: #161319 !important;
+      }
+
+      ${m} .hero .photo {
+        background-size: cover !important;
+        background-position: center top !important;
+      }
+
+      ${m} .hero .gcog-member-photo-container {
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
+      }
+
+      ${m} .hero .gcog-managed-photo {
+        filter:
+          saturate(.85)
+          contrast(.98) !important;
+      }
+
+      ${m} .hero .gcog-managed-photo.is-active {
+        opacity: .92 !important;
+      }
+
+      /* SOFT PHOTOGRAPH BLENDING */
+
+      ${m} .hero .overlay {
+
+        background:
+
+          linear-gradient(
+            to top,
+            var(--fade),
+            transparent 85px
+          ),
+
+          linear-gradient(
+            90deg,
+            #100e18ed,
+            #100e18ad 37%,
+            #100e1812 85%
+          ) !important;
+
+      }
+
+      ${m} .hero .hero-content {
+        padding-bottom: 12px;
+      }
+
+      /* WELCOME AND SCRIPTURE */
+
+      ${m} .hero .hero-content >
+      :is(
+        .eyebrow,
+        .reference,
+        .date,
+        #memberName
+      ),
+
+      ${m} .hero .hero-content h1 #memberName {
+
+        color: #ffe3aa !important;
+
+        text-shadow:
+          0 1px 5px #0009 !important;
+
+      }
+
+      ${m} .hero .hero-content >
+      :is(h1,.verse,.subtitle) {
+
+        color: #ffffff !important;
+
+        text-shadow:
+          0 1px 6px #000b !important;
+
+      }
+
+      ${m} .hero .verse {
+        text-wrap: balance;
+      }
+
+      /* SEAMLESS DASHBOARD BACKGROUND */
+
+      ${m} .dashboard#cinematicDashboard,
+      ${m} .dashboard {
+
+        background:
+
+          linear-gradient(
+            var(--fade),
+            #fffaf2 65%,
+            var(--fade) 78%,
+            transparent
+          ),
+
+          linear-gradient(
+            var(--tile),
+            var(--tile)
+          ),
+
+          url("./worship-bottom.jpg")
+          center bottom / 100% auto
+          no-repeat !important;
+
+        background-blend-mode:
+          normal,
+          color,
+          normal !important;
+
+      }
+
+      /* MON ESPACE */
+
+      ${m} .dashboard .section-heading
+      :is(h2,p,.eyebrow) {
+
+        color: var(--tile) !important;
+
+      }
+
+      /* PREMIUM CARDS */
+
+      ${m} .dashboard .menu .menu-item {
+
+        background:
+
+          linear-gradient(
+            150deg,
+
+            color-mix(
+              in srgb,
+              var(--tile) 86%,
+              white
+            ),
+
+            var(--tile) 60%,
+
+            color-mix(
+              in srgb,
+              var(--tile) 76%,
+              black
+            )
+
+          ) !important;
+
+        box-shadow:
+
+          0 7px 16px #160e1826,
+          inset 0 1px #ffffff24 !important;
+
+        border:
+          1px solid #cbaa67 !important;
+
+        text-align: center;
+
+      }
+
+      ${m} .menu-item::before {
+        display: none;
+      }
+
+      /* CHAMPAGNE GOLD ICONS */
+
+      ${m} .menu-item > svg {
+
+        box-shadow:
+          0 3px 10px #0003;
+
+        border:
+          1px solid #ffefc6;
+
+      }
+
+      ${m} .menu-item h3 {
+        color: white !important;
+      }
+
+      ${m} .menu-item p {
+        color: #fff9ed !important;
+      }
+
+      /* MOBILE APPLICATION */
+
+      @media(max-width:800px) {
+
+        ${m} .hero {
+          padding-bottom: 60px;
+        }
+
+        ${m} .hero .overlay {
+
+          background:
+
+            linear-gradient(
+              to top,
+              var(--fade),
+              transparent 58px
+            ),
+
+            linear-gradient(
+              #100e1844,
+              #100e18d9 255px,
+              var(--tile) 420px
+            ) !important;
+
+        }
+
+        ${m} .hero .hero-content {
+          padding-top: 135px;
+        }
+
+        ${m} .hero
+        .gcog-member-photo-container {
+
+          mask-image:
+
+            linear-gradient(
+              black 55%,
+              transparent
+            ) !important;
+
+          -webkit-mask-image:
+
+            linear-gradient(
+              black 55%,
+              transparent
+            ) !important;
+
+        }
+
+      }
+
+    `;
+
+  }
+
+  /* CONNECT TO THE DESIGN MANAGER */
+
+  const preview = studio.preview;
+
+  studio.preview = function(doc, config) {
+
+    preview(doc, config);
+
+    finish(doc);
+
+  };
+
+  /* AUTOMATIC THEME SYNCHRONIZATION */
+
+  function start() {
+
+    if (!document.getElementById("memberPage")) {
+      return;
+    }
+
+    const watch = new MutationObserver(() => {
+
+      const sheet =
+        document.getElementById("gcogSeasonCSS");
+
+      if (!sheet) return;
+
+      watch.disconnect();
+
+      watch.observe(sheet, {
+        childList: true
+      });
+
+      finish(document);
+
+    });
+
+    const sheet =
+      document.getElementById("gcogSeasonCSS");
+
+    watch.observe(sheet || document.head, {
+      childList: true
+    });
+
+    finish(document);
+
+  }
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      start
+    );
+
+  } else {
+
+    start();
+
+  }
+
+})();
