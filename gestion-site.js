@@ -40,50 +40,50 @@
 
     aurora: {
       name: "Aurore céleste",
-      bg: "#392847",
-      gold: "#f2d9aa",
+      bg: "#E9E1F2",
+      gold: "#392847",
       symbol: "✦"
     },
 
     christmas: {
       name: "Noël",
-      bg: "#630e27",
-      gold: "#f9daa0",
+      bg: "#D1E3D7",
+      gold: "#104333",
       symbol: "❄"
     },
 
     easter: {
       name: "Pâques",
-      bg: "#ded2f3",
-      gold: "#493164",
+      bg: "#E5DCEF",
+      gold: "#49315D",
       symbol: "✧"
     },
 
     thanksgiving: {
       name: "Action de grâce",
-      bg: "#542e20",
-      gold: "#f6c990",
+      bg: "#FAE4CE",
+      gold: "#8E3019",
       symbol: "❧"
     },
 
     newyear: {
       name: "Nouvel An",
-      bg: "#f7eedf",
-      gold: "#720f27",
+      bg: "#F5E9D5",
+      gold: "#66122B",
       symbol: "✦"
     },
 
     love: {
       name: "Saint-Valentin",
-      bg: "#e1adba",
-      gold: "#621930",
+      bg: "#F7D7DD",
+      gold: "#731834",
       symbol: "♥"
     },
 
     birthday: {
       name: "Anniversaire",
-      bg: "#492067",
-      gold: "#ffe2a8",
+      bg: "#F7E7DC",
+      gold: "#803931",
       symbol: "✶"
     }
 
@@ -702,29 +702,6 @@
 
     const day = today();
 
-const seasonal = settings.home?.themeMode === "manual" ? undefined : (
-      Array.isArray(settings.seasons)
-        ? settings.seasons
-        : []
-    ).find(s =>
-      s.from &&
-      s.until &&
-      s.from <= day &&
-      s.until >= day
-    );
-
-    const theme =
-      themes[seasonal?.theme || p.theme] ||
-      themes.original;
-
-    const bg = seasonal
-      ? theme.bg
-      : color(p.bg, theme.bg);
-
-    const accent = seasonal
-      ? theme.gold
-      : color(p.accent, theme.gold);
-
     const root = key === "home"
       ? "main"
       : "#memberPage";
@@ -744,198 +721,16 @@ const seasonal = settings.home?.themeMode === "manual" ? undefined : (
     doc.querySelectorAll("[data-gs-extra]")
       .forEach(node => node.remove());
 
-    const intensity = number(
-      p.strength, 0, 100, 40
-    ) / 100;
-
-    const duration = number(
-      p.speed, 3, 30, 12
-    );
-
-    const brightness = number(
-      p.light, 40, 150, 100
-    );
-
+    const brightness = number(p.light, 40, 150, 100);
     const font = fonts[Number(p.font)] || "";
-
     css.textContent = `
-
-      ${bg ? `
-        ${root} {
-          background-color: ${bg} !important;
-        }
-
-        ${root} .hero {
-          isolation: isolate;
-          background-color: ${bg}38 !important;
-        }
-      ` : ""}
-
-      ${accent ? `
-        ${root} .gold-button {
-          background: ${accent} !important;
-          color: #102d31 !important;
-        }
-
-        ${root} .gold-line {
-          background: ${accent} !important;
-        }
-
-        ${root} .eyebrow,
-        ${root} .motto,
-        ${root} .reference {
-          color: ${accent} !important;
-        }
-      ` : ""}
-
-      ${p.font && font ? `
-        ${root} .hero-content,
-        ${root} .hero-content *,
-        ${root} h2 {
-          font-family: ${font} !important;
-        }
-      ` : ""}
-
-      ${p.light != null ? `
-        .photo-container,
-        #memberPage .gcog-member-photo-container,
-        #memberPage .hero > .photo {
-          filter: brightness(${brightness}%) !important;
-        }
-      ` : ""}
-
-      .gcog-theme-layer {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        overflow: hidden;
-        opacity: ${intensity};
-
-        background: linear-gradient(
-          115deg,
-          ${bg || "#103b40"}b0,
-          transparent 80%
-        );
-      }
-
-      .gcog-theme-layer::before {
-        content: "";
-        position: absolute;
-        inset: -40%;
-
-        background:
-          radial-gradient(
-            ellipse at 40% 68%,
-            transparent 41%,
-            ${accent || "#e5c580"}aa 41.3%,
-            transparent 42%
-          ),
-          radial-gradient(
-            ellipse at 40% 65%,
-            transparent 42%,
-            ${bg || "#087c73"} 46%,
-            transparent 54%
-          );
-
-        transform: rotate(-9deg);
-      }
-
-      .gcog-theme-layer i {
-        position: absolute;
-        font: 24px Georgia;
-        color: ${accent || "#ffffff"};
-      }
-
-      ${bg ? `
-        ${root} .hero-content {
-          position: relative;
-          z-index: 3;
-        }
-      ` : ""}
-
-      @keyframes gcogWave {
-
-        from {
-          transform: translate(-3%,-3%) rotate(-8deg);
-        }
-
-        to {
-          transform: translate(5%,7%) rotate(6deg);
-        }
-
-      }
-
-      @keyframes gcogSparkle {
-
-        0% {
-          opacity: .15;
-          transform: translateY(20px);
-        }
-
-        50% {
-          opacity: 1;
-        }
-
-        100% {
-          opacity: .2;
-          transform: translateY(-45px);
-        }
-
-      }
-
-      .gcog-event-banner {
-        position: relative;
-        z-index: 4;
-        padding: 17px;
-        text-align: center;
-        background: ${bg || "#103b40"};
-        color: white;
-        font: 600 15px/1.6 Arial;
-        overflow-wrap: anywhere;
-      }
-
-      .gcog-event-countdown {
-        display: block;
-        color: ${accent || "#f5d28a"};
-        font-size: 22px;
-        margin-top: 5px;
-      }
-
-      ${p.verse === "gold" ? `
-        #memberPage #dailyVerse {
-          border: 1px solid #e2bf79;
-          background: #08383bd9;
-          color: #fff !important;
-          border-radius: 20px;
-          padding: 22px;
-        }
-      ` : ""}
-
-      ${p.verse === "pearl" ? `
-        #memberPage #dailyVerse {
-          background: #fff8e9eb;
-          color: #103b40 !important;
-          padding: 22px;
-          border-radius: 20px;
-          font-style: italic;
-        }
-      ` : ""}
-
-      ${p.party ? `
-        [id*="birthday" i][id*="banner" i],
-        [class*="birthday" i][class*="card" i] {
-          border: 1px solid #e5be78 !important;
-          background: linear-gradient(
-            120deg,
-            ${p.party === "gold"
-              ? "#754422,#352515"
-              : "#034b43,#062b34"}
-          ) !important;
-          color: white !important;
-        }
-      ` : ""}
-
+      .gcog-event-banner {position:relative;z-index:4;padding:17px;text-align:center;background:var(--season-accent,#064638);color:var(--season-accent-ink,#fff);font:600 15px/1.6 Arial;overflow-wrap:anywhere;}
+      .gcog-event-countdown {display:block;font-size:22px;margin-top:5px;}
+      ${p.font && font ? `${root} .hero-content, ${root} .hero-content *, ${root} h2 {font-family:${font}!important;}` : ""}
+      ${p.light != null ? `.photo-container,#memberPage .gcog-member-photo-container {filter:brightness(${brightness}%)!important;}` : ""}
+      ${p.verse === "gold" ? `#memberPage #dailyVerse {background:var(--season-accent,#08383b);color:var(--season-accent-ink,#fff)!important;border-radius:20px;padding:22px;}` : ""}
+      ${p.verse === "pearl" ? `#memberPage #dailyVerse {background:var(--season-paper,#fff8e9);color:var(--season-ink,#103b40)!important;border-radius:20px;padding:22px;}` : ""}
+      ${p.party ? `[id*="birthday" i][id*="banner" i],[class*="birthday" i][class*="card" i] {background:var(--season-accent,#064638)!important;color:var(--season-accent-ink,#fff)!important;}` : ""}
     `;
 
     function extra(tag, cls, text = "") {
@@ -947,45 +742,6 @@ const seasonal = settings.home?.themeMode === "manual" ? undefined : (
       node.textContent = text;
 
       return node;
-    }
-
-    if (hero && bg) {
-
-      if (
-        doc.defaultView &&
-        doc.defaultView.getComputedStyle(hero).position
-          === "static"
-      ) {
-        hero.style.position = "relative";
-      }
-
-      const layer = extra(
-        "div",
-        "gcog-theme-layer"
-      );
-
-      layer.setAttribute("aria-hidden", "true");
-
-      if (theme.symbol) {
-
-        for (let i = 0; i < 22; i++) {
-
-          const star = extra(
-            "i",
-            "",
-            theme.symbol
-          );
-
-          star.style.left = (i * 47 % 97) + "%";
-          star.style.top = (i * 31 % 93) + "%";
-          star.style.animationDelay = -i + "s";
-
-          layer.append(star);
-
-        }
-      }
-
-      hero.append(layer);
     }
 
     /* ANNOUNCEMENT BANNER */
@@ -1796,7 +1552,7 @@ const seasonal = settings.home?.themeMode === "manual" ? undefined : (
     ["auto", "Automatique — Calendrier saisonnier"]
   ]
 );
-    help("Un seul thème pour tout le site. Chaque page conserve ses propres plis de soie. Le sélecteur ci-dessous change uniquement l’aperçu.");
+    help("Un seul thème pour tout le site. Les couleurs sont coordonnées sur tout le site. Le sélecteur ci-dessous change uniquement l’aperçu.");
 
     showPageSelector();
 
@@ -1847,7 +1603,7 @@ p.themeMode = "manual";
     const engine=window.gcogFabricStudio;
     if(engine){
       const gallery=element("details");
-      gallery.append(element("summary","","Aperçu des 20 fonds de soie"));
+      gallery.append(element("summary","","Aperçu des couleurs par page"));
       const list=element("div","gs-themes");
       const names={index:"Accueil",membre:"Espace membre",dimanche:"Dimanche",chants:"Chants",calendrier:"Calendrier",galerie:"Galerie",equipe:"Équipe",anniversaires:"Anniversaires",communaute:"Communauté",documents:"Documents",inspiration:"Inspiration",croissance:"Croissance",priere:"Prière",annonces:"Annonces",profil:"Profil",connexion:"Connexion",histoire:"Histoire",ministere:"Ministère",presences:"Présences",admin:"Administration"};
       for(const [slug,label] of Object.entries(names)){
@@ -1900,11 +1656,7 @@ p.themeMode = "manual";
 
 
 
-    control(
-      panel, local, "strength",
-      "Intensité du filtre",
-      "range", 40, [0, 100]
-    );
+
 
 
 
@@ -2355,7 +2107,13 @@ p.themeMode = "manual";
 
     restore("Dernier brouillon", draft.config);
 
-    restore("Design original", {});
+    panel.append(button("Design original", () => change(() => {
+      config.home ||= {};
+      config.home.theme = "original";
+      config.home.themeMode = "manual";
+      delete config.home.bg;
+      delete config.home.accent;
+    }, true)));
 
     versions.forEach(version => {
 
@@ -2850,258 +2608,5 @@ p.themeMode = "manual";
     );
 
   });
-
-})();
-/* =========================================
-   GCOG — COMPLETE THEME COLOR CORRECTION
-========================================= */
-
-;(() => {
-
-  if (window.gcogColorFix) return;
-
-  window.gcogColorFix = true;
-
-  const watched = new WeakSet();
-
-  function watch(doc) {
-
-    if (!doc?.head || watched.has(doc)) return;
-
-    watched.add(doc);
-
-    const fix = doc.createElement("style");
-
-    fix.id = "gcog-color-fix";
-
-    doc.head.append(fix);
-
-    function update() {
-
-      const source = doc.querySelector(
-        "style#gcogCustomDesign,style#gcog-design-css"
-      );
-
-      const match = source?.textContent.match(
-        /(main|#memberPage)\s*\{\s*background-color\s*:\s*(#[0-9a-f]{6})\s*!important/i
-      );
-
-      if (!match) {
-
-        fix.textContent = "";
-
-        return;
-      }
-
-      const [, root, c] = match;
-
-      const dark = "#" + c.slice(1)
-        .match(/../g)
-        .map(v =>
-          Math.round(parseInt(v, 16) * 0.45)
-            .toString(16)
-            .padStart(2, "0")
-        )
-        .join("");
-
-      fix.textContent = `
-
-        html:root,
-        html body {
-          --teal: ${c} !important;
-          --dark: ${dark} !important;
-        }
-
-        html body {
-          background: ${dark} !important;
-        }
-
-        html body ${root} {
-
-          background: linear-gradient(
-            145deg,
-            ${dark},
-            ${c} 45%,
-            ${dark}
-          ) !important;
-
-        }
-
-        /* ANIMATED BACKGROUND */
-
-        html body #gcogAurora {
-
-          background: linear-gradient(
-            125deg,
-            ${dark},
-            ${c},
-            ${dark}
-          ) !important;
-
-        }
-
-        html body #gcogAurora .gcog-aurora-light {
-
-          background: radial-gradient(
-            ellipse,
-            ${c},
-            transparent 70%
-          ) !important;
-
-        }
-
-        /* HOME SLIDESHOW */
-
-        html body main
-        .photo-container.gcog-managed::after {
-
-          background: linear-gradient(
-            90deg,
-            ${dark}66,
-            transparent 72%
-          ) !important;
-
-        }
-
-        /* HOMEPAGE CARDS */
-
-        html body main .quick-card,
-        html body main .verse-card {
-
-          background: linear-gradient(
-            135deg,
-            ${c}cc,
-            ${dark}dd
-          ) !important;
-
-        }
-
-        html body main .about::after {
-
-          background: linear-gradient(
-            ${dark}88,
-            ${c}33
-          ) !important;
-
-        }
-
-        /* MEMBER SPACE */
-
-        html body #memberPage .hero {
-
-          background-color: ${c} !important;
-
-        }
-
-        html body #memberPage .hero .overlay {
-
-          background:
-
-            linear-gradient(
-              90deg,
-              ${dark}ed,
-              ${c}99 40%,
-              transparent 90%
-            ),
-
-            linear-gradient(
-              0deg,
-              ${dark},
-              transparent 40%
-            )
-
-          !important;
-
-        }
-
-        html body #memberPage .dashboard {
-
-          background:
-
-            linear-gradient(
-              ${dark},
-              ${c}dd,
-              ${dark}bb
-            ),
-
-            url("worship-bottom.jpg")
-            center bottom / cover no-repeat
-
-          !important;
-
-        }
-
-        /* TEXT VISIBILITY */
-
-        html body ${root} .hero-content {
-
-          text-shadow:
-            0 2px 7px #0009;
-
-        }
-
-        /* MOBILE */
-
-        @media(max-width:850px) {
-
-          html body #memberPage .hero .overlay,
-
-          html body main
-          .photo-container.gcog-managed::after {
-
-            background: linear-gradient(
-              0deg,
-              ${dark}ea,
-              ${c}66 55%,
-              transparent
-            ) !important;
-
-          }
-
-        }
-
-      `;
-    }
-
-    new MutationObserver(changes => {
-
-      if (
-        changes.some(m =>
-          m.target !== fix &&
-          !fix.contains(m.target)
-        )
-      ) {
-        update();
-      }
-
-    }).observe(doc.head, {
-
-      childList: true,
-      subtree: true,
-      characterData: true
-
-    });
-
-    update();
-
-  }
-
-  watch(document);
-
-  document.addEventListener("load", e => {
-
-    const frame = e.target;
-
-    if (
-      frame.matches?.(
-        "#gcogStudio iframe,#gsStudio iframe"
-      )
-    ) {
-
-      watch(frame.contentDocument);
-
-    }
-
-  }, true);
 
 })();
