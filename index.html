@@ -3176,5 +3176,206 @@ document.querySelectorAll('#navigation a').forEach(link => {
 </style>
     <script src="./homepage-manager.js?v=1"></script>
     <script src="./gestion-site.js?v=1"></script>
+    <script>
+/* PAROLE D'INSPIRATION DE LA SEMAINE */
+
+(function () {
+
+    const weeklyVerses = [
+
+        // LOUANGE ET ADORATION
+
+        ["Que tout ce qui respire loue l’Éternel ! Louez l’Éternel !", "Psaume 150:6"],
+
+        ["Servez l’Éternel, avec joie, venez avec allégresse en sa présence !", "Psaume 100:2"],
+
+        ["Chantez à l’Éternel un cantique nouveau ! Chantez à l’Éternel, vous tous, habitants de la terre !", "Psaume 96:1"],
+
+        ["Je bénirai l’Éternel en tout temps ; sa louange sera toujours dans ma bouche.", "Psaume 34:2"],
+
+        ["Mon âme, bénis l’Éternel, et n’oublie aucun de ses bienfaits !", "Psaume 103:2"],
+
+        ["Louez l’Éternel, car il est bon, car sa miséricorde dure à toujours !", "Psaume 136:1"],
+
+        ["Venez, prosternons-nous et humilions-nous, fléchissons le genou devant l’Éternel, notre créateur !", "Psaume 95:6"],
+
+        ["Chantez-lui, chantez en son honneur ! Parlez de toutes ses merveilles !", "Psaume 105:2"],
+
+        ["L’Éternel est grand et très digne de louange, et sa grandeur est insondable.", "Psaume 145:3"],
+
+        ["Que ma bouche soit remplie de tes louanges, que chaque jour elle te glorifie !", "Psaume 71:8"],
+
+        // FOI ET CONFIANCE
+
+        ["Je puis tout par celui qui me fortifie.", "Philippiens 4:13"],
+
+        ["Car rien n’est impossible à Dieu.", "Luc 1:37"],
+
+        ["L’Éternel est mon berger : je ne manquerai de rien.", "Psaume 23:1"],
+
+        ["Recommande ton sort à l’Éternel, mets en lui ta confiance, et il agira.", "Psaume 37:5"],
+
+        ["Car nous marchons par la foi et non par la vue.", "2 Corinthiens 5:7"],
+
+        ["Confie-toi en l’Éternel de tout ton cœur, et ne t’appuie pas sur ta sagesse.", "Proverbes 3:5"],
+
+        ["Car nous sommes ouvriers avec Dieu. Vous êtes le champ de Dieu, l’édifice de Dieu.", "1 Corinthiens 3:9"],
+
+        ["L’Éternel est ma lumière et mon salut : de qui aurais-je crainte ?", "Psaume 27:1"],
+
+        ["Toutes choses sont possibles à celui qui croit.", "Marc 9:23"],
+
+        ["Ta parole est une lampe à mes pieds, et une lumière sur mon sentier.", "Psaume 119:105"],
+
+        // AMOUR ET UNITÉ
+
+        ["Que tout ce que vous faites se fasse avec charité !", "1 Corinthiens 16:14"],
+
+        ["Voici, oh ! qu’il est agréable, qu’il est doux pour des frères de demeurer ensemble !", "Psaume 133:1"],
+
+        ["Aimez-vous les uns les autres, comme je vous ai aimés.", "Jean 15:12"],
+
+        ["Par amour fraternel, soyez pleins d’affection les uns pour les autres ; par honneur, usez de prévenances réciproques.", "Romains 12:10"],
+
+        ["Portez les fardeaux les uns des autres, et vous accomplirez ainsi la loi de Christ.", "Galates 6:2"],
+
+        ["Mais par-dessus toutes ces choses revêtez-vous de la charité, qui est le lien de la perfection.", "Colossiens 3:14"],
+
+        ["Nous l’aimons, parce qu’il nous a aimés le premier.", "1 Jean 4:19"],
+
+        ["Heureux ceux qui procurent la paix, car ils seront appelés fils de Dieu !", "Matthieu 5:9"],
+
+        ["Soyez bons les uns envers les autres, compatissants, vous pardonnant réciproquement, comme Dieu vous a pardonné en Christ.", "Éphésiens 4:32"],
+
+        ["Deux valent mieux qu’un, parce qu’ils retirent un bon salaire de leur travail.", "Ecclésiaste 4:9"],
+
+        // PRIÈRE ET GRATITUDE
+
+        ["Priez sans cesse.", "1 Thessaloniciens 5:17"],
+
+        ["Rendez grâces en toutes choses, car c’est à votre égard la volonté de Dieu en Jésus-Christ.", "1 Thessaloniciens 5:18"],
+
+        ["Persévérez dans la prière, veillez-y avec actions de grâces.", "Colossiens 4:2"],
+
+        ["Réjouissez-vous toujours dans le Seigneur ; je le répète, réjouissez-vous.", "Philippiens 4:4"],
+
+        ["Approchez-vous de Dieu, et il s’approchera de vous.", "Jacques 4:8"],
+
+        ["Invoque-moi, et je te répondrai ; je t’annoncerai de grandes choses, des choses cachées, que tu ne connais pas.", "Jérémie 33:3"],
+
+        ["Réjouissez-vous en espérance. Soyez patients dans l’affliction. Persévérez dans la prière.", "Romains 12:12"],
+
+        ["Déchargez-vous sur lui de tous vos soucis, car lui-même prend soin de vous.", "1 Pierre 5:7"],
+
+        ["Que la paix de Christ règne dans vos cœurs.", "Colossiens 3:15"],
+
+        ["Fais de l’Éternel tes délices, et il te donnera ce que ton cœur désire.", "Psaume 37:4"],
+
+        // SERVICE ET ENCOURAGEMENT
+
+        ["Ayez du zèle, et non de la paresse. Soyez fervents d’esprit. Servez le Seigneur.", "Romains 12:11"],
+
+        ["Tout ce que vous faites, faites-le de bon cœur, comme pour le Seigneur et non pour des hommes.", "Colossiens 3:23"],
+
+        ["Ne nous lassons pas de faire le bien ; car nous moissonnerons au temps convenable, si nous ne nous relâchons pas.", "Galates 6:9"],
+
+        ["Fortifiez-vous dans le Seigneur, et par sa force toute-puissante.", "Éphésiens 6:10"],
+
+        ["Il donne de la force à celui qui est fatigué, et il augmente la vigueur de celui qui tombe en défaillance.", "Ésaïe 40:29"],
+
+        ["L’Éternel combattra pour vous ; et vous, gardez le silence.", "Exode 14:14"],
+
+        ["Dieu est pour nous un refuge et un appui, un secours qui ne manque jamais dans la détresse.", "Psaume 46:2"],
+
+        ["Que votre cœur ne se trouble point. Croyez en Dieu, et croyez en moi.", "Jean 14:1"],
+
+        ["Il guérit ceux qui ont le cœur brisé, et il panse leurs blessures.", "Psaume 147:3"],
+
+        ["Ceux qui sèment avec larmes moissonneront avec chants d’allégresse.", "Psaume 126:5"],
+
+        ["Ma grâce te suffit, car ma puissance s’accomplit dans la faiblesse.", "2 Corinthiens 12:9"],
+
+        ["C’est ici la journée que l’Éternel a faite : qu’elle soit pour nous un sujet d’allégresse et de joie !", "Psaume 118:24"]
+
+    ];
+
+    function updateWeeklyVerse() {
+
+        const card = document.querySelector(".verse-card");
+
+        if (!card) return;
+
+        const quote = card.querySelector("blockquote");
+        const reference = card.querySelector("small");
+
+        if (!quote || !reference) return;
+
+        // Date actuelle à Boston
+
+        const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/New_York",
+            year: "numeric",
+            month: "numeric",
+            day: "numeric"
+        }).formatToParts(new Date());
+
+        const get = type => Number(
+            parts.find(part => part.type === type).value
+        );
+
+        const today = Date.UTC(
+            get("year"),
+            get("month") - 1,
+            get("day")
+        );
+
+        // Premier dimanche du cycle : 20 décembre 2026
+
+        const start = Date.UTC(2026, 11, 20);
+
+        const week = Math.floor(
+            (today - start) / (7 * 86400000)
+        );
+
+        const index =
+            ((week % weeklyVerses.length)
+            + weeklyVerses.length)
+            % weeklyVerses.length;
+
+        const [verse, citation] = weeklyVerses[index];
+
+        const newQuote = `« ${verse} »`;
+
+        if (quote.textContent !== newQuote) {
+            quote.textContent = newQuote;
+        }
+
+        if (reference.textContent !== citation) {
+            reference.textContent = citation;
+        }
+    }
+
+    updateWeeklyVerse();
+
+    // Vérification automatique chaque minute
+
+    setInterval(updateWeeklyVerse, 60000);
+
+    window.addEventListener(
+        "pageshow",
+        updateWeeklyVerse
+    );
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+            if (!document.hidden) {
+                updateWeeklyVerse();
+            }
+        }
+    );
+
+})();
+</script>
 </body>
 </html>
