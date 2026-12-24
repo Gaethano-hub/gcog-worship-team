@@ -3683,5 +3683,230 @@ initializeMusicPage();
 </style>
 
 <script src="./aurora.js?v=3"></script>
+    <script>
+(() => {
+
+    const manualButton = document.getElementById('addProgram');
+
+    if (!manualButton || document.getElementById('scanProgramme')) {
+        return;
+    }
+
+    const actions = document.createElement('div');
+
+    actions.style.cssText = `
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+    `;
+
+    manualButton.before(actions);
+    actions.appendChild(manualButton);
+
+    const scanButton = document.createElement('button');
+
+    scanButton.id = 'scanProgramme';
+    scanButton.type = 'button';
+    scanButton.className = 'gold-button admin-only';
+    scanButton.hidden = true;
+
+    scanButton.innerHTML = `
+        <i data-lucide="scan-line"></i>
+        Scanner un programme
+    `;
+
+    actions.appendChild(scanButton);
+
+    const photoInput = document.createElement('input');
+
+    photoInput.type = 'file';
+    photoInput.accept = 'image/*';
+    photoInput.hidden = true;
+
+    actions.appendChild(photoInput);
+
+    scanButton.addEventListener('click', () => {
+
+        if (!isAdmin || !dataReady || saving) return;
+
+        photoInput.value = '';
+        photoInput.click();
+
+    });
+
+    async function prepareImage(file) {
+
+        const url = URL.createObjectURL(file);
+
+        try {
+
+            const img = new Image();
+
+            await new Promise((resolve, reject) => {
+
+                img.onload = resolve;
+
+                img.onerror = () => reject(
+                    new Error("Format d'image non compatible.")
+                );
+
+                img.src = url;
+
+            });
+
+            const scale = Math.min(
+                1,
+                2400 / Math.max(img.width, img.height)
+            );
+
+            const canvas = document.createElement('canvas');
+
+            canvas.width = Math.max(
+                1, Math.round(img.width * scale)
+            );
+
+            canvas.height = Math.max(
+                1, Math.round(img.height * scale)
+            );
+
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#ffffff';
+
+            ctx.fillRect(
+                0, 0, canvas.width, canvas.height
+            );
+
+            ctx.drawImage(
+                img, 0, 0, canvas.width, canvas.height
+            );
+
+            return canvas.toDataURL('image/jpeg', 0.92);
+
+        } finally {
+
+            URL.revokeObjectURL(url);
+
+        }
+
+    }
+
+    photoInput.addEventListener('change', async () => {
+
+        const file = photoInput.files[0];
+
+        if (!file || !isAdmin || !dataReady || saving) return;
+
+        scanButton.disabled = true;
+        manualButton.disabled = true;
+
+        scanButton.textContent = 'Analyse en cours...';
+
+        try {
+
+            const image = await prepareImage(file);
+
+            const { data, error } = await db.functions.invoke(
+                'scan-programme',
+                {
+                    body: { image }
+                }
+            );
+
+            if (error) {
+
+                let message = error.message;
+
+                try {
+
+                    const details = await error.context.json();
+
+                    message = details.error || message;
+
+                } catch (_) {}
+
+                throw new Error(message);
+
+            }
+
+            if (!data?.success || !data.programme) {
+
+                throw new Error(
+                    data?.error || 'Analyse impossible.'
+                );
+
+            }
+
+            const programme = data.programme;
+
+            const date =
+                typeof programme.date === 'string' &&
+                /^\d{4}-\d{2}-\d{2}$/.test(programme.date)
+                    ? programme.date
+                    : '';
+
+            openEditor('program', {
+
+                title: programme.title || 'Culte du dimanche',
+
+                service_date: date,
+
+                description: data.transcription ||
+                    programme.items.join('\n'),
+
+                published: false
+
+            });
+
+            document.getElementById(
+                'field_service_date'
+            ).value = date;
+
+            document.getElementById(
+                'editorTitle'
+            ).textContent = 'Vérifier le programme';
+
+            const message = document.getElementById(
+                'editorMessage'
+            );
+
+            const warnings = Array.isArray(programme.warnings)
+                ? programme.warnings.join(' • ')
+                : '';
+
+            message.textContent =
+                'Vérifiez la date et le texte avant de publier.' +
+                (warnings ? ' Attention : ' + warnings : '');
+
+            message.hidden = false;
+
+        } catch (error) {
+
+            showMessage(
+                'Erreur du scanner : ' + error.message,
+                true
+            );
+
+        } finally {
+
+            scanButton.disabled = false;
+            manualButton.disabled = false;
+
+            scanButton.innerHTML = `
+                <i data-lucide="scan-line"></i>
+                Scanner un programme
+            `;
+
+            refreshIcons();
+
+        }
+
+    });
+
+    refreshIcons();
+
+})();
+</script>
 </body>
 </html>
