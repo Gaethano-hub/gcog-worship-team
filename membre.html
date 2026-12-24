@@ -6033,5 +6033,744 @@ if (menu) {
 
 })();
 </script>
+  <style>
+/* WEEKLY SUNDAY REMINDER */
+
+#memberPage#memberPage #weeklySundayReminder {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto 45px;
+    padding: 0;
+    color: var(--season-ink, var(--ivory));
+}
+
+#weeklySundayReminder .weekly-heading {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+#weeklySundayReminder .weekly-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--season-gold, var(--gold));
+    font-weight: 600;
+}
+
+#weeklySundayReminder .weekly-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+#weeklySundayReminder .weekly-date {
+    font-size: 12px;
+    text-transform: capitalize;
+    opacity: .85;
+}
+
+#weeklySundayReminder .weekly-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#weeklySundayReminder .weekly-grid.single {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin: auto;
+}
+
+#weeklySundayReminder .weekly-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 23px;
+    padding: 28px 24px;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.17),
+        rgba(255,255,255,.035)
+    );
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.3),
+        0 10px 30px rgba(0,0,0,.15);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+#weeklySundayReminder .weekly-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    color: var(--season-gold, var(--gold));
+}
+
+#weeklySundayReminder .weekly-icon svg {
+    width: 38px;
+    height: 38px;
+    stroke-width: 1.4;
+}
+
+#weeklySundayReminder .weekly-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 12px 0;
+}
+
+#weeklySundayReminder .weekly-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+#weeklySundayReminder .sunday-colors {
+    justify-content: center;
+    gap: 22px;
+    margin: 25px 0;
+}
+
+#weeklySundayReminder .sunday-swatch {
+    width: 65px;
+    height: 65px;
+}
+
+#weeklySundayReminder .sunday-color-name {
+    font-size: 12px;
+}
+
+#weeklySundayReminder .weekly-arrival {
+    padding: 15px;
+    margin: 20px 0;
+    border-top: 1px solid rgba(255,255,255,.15);
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+#weeklySundayReminder .weekly-arrival strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    color: var(--season-gold, var(--gold));
+    margin-top: 5px;
+}
+
+#weeklySundayReminder .weekly-status {
+    display: inline-block;
+    padding: 8px 15px;
+    margin: 10px 0;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 600;
+    background: rgba(212,180,119,.12);
+    border: 1px solid rgba(212,180,119,.35);
+}
+
+#weeklySundayReminder .weekly-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 11px 18px;
+    border-radius: 30px;
+    border: 1px solid var(--season-gold, var(--gold));
+    color: var(--season-gold, var(--gold));
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#weeklySundayReminder .weekly-link svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* Hide the previous preview only when
+   the new reminder is successfully displayed */
+
+#memberPage.gcog-weekly-ready #sundayPreview {
+    display: none !important;
+}
+
+@media(max-width: 800px) {
+
+    #weeklySundayReminder .weekly-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #weeklySundayReminder .weekly-card {
+        padding: 25px 18px;
+    }
+
+    #weeklySundayReminder .weekly-card h3 {
+        font-size: 28px;
+    }
+
+    #memberPage#memberPage #weeklySundayReminder {
+        margin-bottom: 35px;
+    }
+
+}
+</style>
+
+<script>
+/* PERSONALIZED SUNDAY DASHBOARD */
+
+(function () {
+
+    const page = document.getElementById('memberPage');
+
+    if (!page) return;
+
+    let started = false;
+    let loading = false;
+
+    function make(tag, className, text) {
+
+        const node = document.createElement(tag);
+
+        if (className) node.className = className;
+
+        if (text !== undefined) {
+            node.textContent = text;
+        }
+
+        return node;
+
+    }
+
+    function icon(name) {
+
+        const node = make('i');
+
+        node.setAttribute('data-lucide', name);
+
+        return node;
+
+    }
+
+    function link(text, schedule) {
+
+        const node = make('a', 'weekly-link');
+
+        node.href = 'dimanche.html?id=' +
+            encodeURIComponent(schedule.id);
+
+        node.append(
+            document.createTextNode(text),
+            icon('arrow-right')
+        );
+
+        return node;
+
+    }
+
+    function createCard(iconName, label, title) {
+
+        const card = make('article', 'weekly-card');
+
+        const iconBox = make('div', 'weekly-icon');
+
+        iconBox.append(icon(iconName));
+
+        card.append(
+
+            iconBox,
+
+            make('div', 'weekly-label', label),
+
+            make('h3', '', title)
+
+        );
+
+        return card;
+
+    }
+
+    function clearReminder() {
+
+        document.getElementById(
+            'weeklySundayReminder'
+        )?.remove();
+
+        page.classList.remove('gcog-weekly-ready');
+
+    }
+
+    async function refreshWeeklyReminder() {
+
+        if (loading || page.hidden) return;
+
+        loading = true;
+
+        try {
+
+            /* Identify the logged-in member */
+
+            const {
+                data: { user },
+                error: authError
+            } = await db.auth.getUser();
+
+            if (authError || !user) {
+
+                clearReminder();
+
+                return;
+
+            }
+
+            /* Retrieve the next published service */
+
+            const {
+                data: schedule,
+                error: scheduleError
+            } = await db
+
+                .from('sunday_schedules')
+
+                .select(
+                    'id, service_date, arrival_time, title_fr'
+                )
+
+                .eq('published', true)
+
+                .gte('service_date', sundayToday())
+
+                .order('service_date', {
+                    ascending: true
+                })
+
+                .limit(1)
+
+                .maybeSingle();
+
+            if (scheduleError) throw scheduleError;
+
+            if (!schedule) {
+
+                clearReminder();
+
+                return;
+
+            }
+
+            /* Retrieve colors and team assignments */
+
+            const [outfitResult, teamResult] =
+                await Promise.all([
+
+                    db.from('sunday_outfits')
+
+                        .select(`
+                            position,
+                            outfit:outfit_library(
+                                id,
+                                name_fr,
+                                name_en,
+                                item_type,
+                                hex_code,
+                                image_url
+                            )
+                        `)
+
+                        .eq('schedule_id', schedule.id)
+
+                        .order('position'),
+
+                    db.rpc('get_sunday_team', {
+                        p_schedule_id: schedule.id
+                    })
+
+                ]);
+
+            if (outfitResult.error) {
+                throw outfitResult.error;
+            }
+
+            const outfits = (outfitResult.data || [])
+
+                .map(row => row.outfit)
+
+                .filter(Boolean);
+
+            /* Only show the current member's assignment */
+
+            const personal = teamResult.error
+
+                ? null
+
+                : (teamResult.data || []).find(
+                    person => person.member_id === user.id
+                );
+
+            const reminder = make('section');
+
+            reminder.id = 'weeklySundayReminder';
+
+            const heading = make('div', 'weekly-heading');
+
+            heading.append(
+
+                make(
+                    'div',
+                    'weekly-label',
+                    'Ensemble dans la louange'
+                ),
+
+                make(
+                    'h2',
+                    '',
+                    'Préparation du dimanche'
+                ),
+
+                make(
+                    'div',
+                    'weekly-date',
+                    sundayFormatDate(schedule.service_date)
+                )
+
+            );
+
+            reminder.append(heading);
+
+            const grid = make(
+                'div',
+                personal
+                    ? 'weekly-grid'
+                    : 'weekly-grid single'
+            );
+
+            /* WEEKLY OUTFIT REMINDER */
+
+            const colorsCard = createCard(
+
+                'shirt',
+
+                'Tenue du prochain culte',
+
+                'Couleurs de la semaine'
+
+            );
+
+            if (outfits.length) {
+
+                const palette = make(
+                    'div',
+                    'sunday-colors'
+                );
+
+                outfits.forEach(outfit => {
+
+                    palette.append(
+                        createSundaySwatch(outfit)
+                    );
+
+                });
+
+                colorsCard.append(palette);
+
+                colorsCard.append(
+
+                    make(
+                        'p',
+                        '',
+                        'Préparons notre tenue dans un esprit d’unité et d’harmonie.'
+                    )
+
+                );
+
+            } else {
+
+                colorsCard.append(
+
+                    make(
+                        'p',
+                        '',
+                        'Les couleurs seront affichées dès leur publication.'
+                    )
+
+                );
+
+            }
+
+            colorsCard.append(
+
+                link(
+                    'Voir les inspirations',
+                    schedule
+                )
+
+            );
+
+            grid.append(colorsCard);
+
+            /* PERSONAL PARTICIPATION REMINDER */
+
+            if (personal) {
+
+                const reserve =
+                    personal.assignment === 'reserve';
+
+                const declined =
+                    personal.response === 'declined';
+
+                const confirmed =
+                    personal.response === 'confirmed';
+
+                const assignmentCard = createCard(
+
+                    'mic-vocal',
+
+                    'Votre participation',
+
+                    declined
+
+                        ? 'Votre affectation'
+
+                        : reserve
+
+                            ? 'Vous êtes réserviste !'
+
+                            : 'Vous êtes sélectionné(e) !'
+
+                );
+
+                assignmentCard.append(
+
+                    make(
+
+                        'p',
+
+                        '',
+
+                        declined
+
+                            ? 'Vous avez indiqué votre indisponibilité pour ce dimanche.'
+
+                            : reserve
+
+                                ? 'Vous avez été désigné(e) comme réserviste pour le prochain culte.'
+
+                                : 'Vous faites partie de l’équipe de backup pour le prochain culte.'
+
+                    )
+
+                );
+
+                const status = make(
+
+                    'span',
+
+                    'weekly-status',
+
+                    declined
+
+                        ? 'Indisponibilité signalée'
+
+                        : confirmed
+
+                            ? 'Participation confirmée'
+
+                            : 'Confirmation attendue'
+
+                );
+
+                assignmentCard.append(status);
+
+                if (!declined) {
+
+                    const arrival = make(
+                        'div',
+                        'weekly-arrival'
+                    );
+
+                    const time = String(
+                        schedule.arrival_time || '09:30'
+                    ).slice(0, 5).replace(':', 'h');
+
+                    arrival.append(
+
+                        make(
+                            'div',
+                            'weekly-label',
+                            'Heure d’arrivée'
+                        ),
+
+                        make(
+                            'strong',
+                            '',
+                            time
+                        )
+
+                    );
+
+                    assignmentCard.append(arrival);
+
+                }
+
+                assignmentCard.append(
+
+                    link(
+
+                        confirmed || declined
+
+                            ? 'Voir mon affectation'
+
+                            : 'Répondre à mon affectation',
+
+                        schedule
+
+                    )
+
+                );
+
+                grid.append(assignmentCard);
+
+            }
+
+            reminder.append(grid);
+
+            const dashboard = page.querySelector(
+                '.dashboard'
+            );
+
+            const sectionHeading = dashboard?.querySelector(
+                '.section-heading'
+            );
+
+            if (!dashboard) return;
+
+            const existing = document.getElementById(
+                'weeklySundayReminder'
+            );
+
+            if (existing) {
+
+                existing.replaceWith(reminder);
+
+            } else if (sectionHeading) {
+
+                sectionHeading.before(reminder);
+
+            } else {
+
+                dashboard.prepend(reminder);
+
+            }
+
+            page.classList.add('gcog-weekly-ready');
+
+            if (window.lucide) {
+
+                lucide.createIcons();
+
+            }
+
+            if (teamResult.error) {
+
+                console.warn(
+                    'Sunday assignment unavailable:',
+                    teamResult.error
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                'Weekly Sunday reminder:',
+                error
+            );
+
+            clearReminder();
+
+        } finally {
+
+            loading = false;
+
+        }
+
+    }
+
+    function initialize() {
+
+        if (started || page.hidden) return;
+
+        started = true;
+
+        refreshWeeklyReminder();
+
+        setInterval(
+            refreshWeeklyReminder,
+            60000
+        );
+
+        window.addEventListener(
+            'focus',
+            refreshWeeklyReminder
+        );
+
+        window.addEventListener(
+            'pageshow',
+            refreshWeeklyReminder
+        );
+
+        document.addEventListener(
+            'visibilitychange',
+            () => {
+
+                if (!document.hidden) {
+
+                    refreshWeeklyReminder();
+
+                }
+
+            }
+        );
+
+    }
+
+    if (!page.hidden) {
+
+        initialize();
+
+    } else {
+
+        const observer = new MutationObserver(() => {
+
+            if (!page.hidden) {
+
+                observer.disconnect();
+
+                initialize();
+
+            }
+
+        });
+
+        observer.observe(page, {
+
+            attributes: true,
+
+            attributeFilter: ['hidden']
+
+        });
+
+    }
+
+})();
+</script>
 </body>
 </html>
